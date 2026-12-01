@@ -342,7 +342,7 @@ window.INHALTE = {
             'Am 11. März 1990 setzt das kurz zuvor gewählte Parlament Litauens die sowjetische Verfassung außer Kraft und ruft die „Republik Litauen“ aus. Litauen ist die erste Sowjetrepublik, die diesen Schritt wagt. Lettland (4. Mai) und Estland (8. Mai 1990) folgen mit eigenen Erklärungen.',
             'Moskau fordert die baltischen Republiken zur Umkehr auf, verhängt eine <b>Wirtschaftsblockade</b> (wichtige Lieferungen werden gestoppt) und droht mit militärischem Eingreifen.',
           ],
-          frage: 'Schau auf die Karte: Welche Farbe haben die baltischen Republiken jetzt – und was bedeutet das?',
+          frage: 'Schau auf die Karte: Welche Farbe hat Litauen jetzt – und warum sind Lettland und Estland noch rot?',
           quellen: ['d-litauen'],
         },
         {
