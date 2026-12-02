@@ -1,0 +1,12 @@
+{
+  "name": "Zerfall der Sowjetunion",
+  "short_name": "UdSSR",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4eee3",
+  "theme_color": "#7a1f14",
+  "icons": [
+    { "src": "bilder/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "bilder/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

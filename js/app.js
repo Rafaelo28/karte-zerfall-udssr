@@ -505,7 +505,7 @@
     grenzeUdssr: ['linie l-udssr', 'Außengrenze der UdSSR'],
     innerdeutsch: ['linie l-de', 'Innerdeutsche Grenze'],
     krim: ['flaeche st-krim', 'Krim: seit 2014 von Russland besetzt'],
-    station: ['punkt', 'Station – zum Lesen antippen'],
+    station: ['punkt', 'Station (antippen)'],
   };
 
   function kartenKapitel(name) {
@@ -578,12 +578,9 @@
         h('p', { class: 'kicker' }, kap.kicker),
         h('h2', {}, kap.titel),
         (kap.intro || []).map((t) => h('p', { html: t })),
-        h('ul', { class: 'bedienhilfe' },
-          h('li', {}, h('strong', {}, 'Antippen: '), 'Nummern auf der Karte oder in der Zeitleiste öffnen eine Station.'),
-          h('li', {}, h('strong', {}, 'Länder antippen: '), 'zeigt einen Steckbrief der Republik.'),
-          h('li', {}, h('strong', {}, 'Zoomen: '), 'mit zwei Fingern oder mit den Knöpfen + und −.')),
+        h('p', { class: 'bedienhilfe' }, 'Tipp: Wenn du ein Land antippst, siehst du einen Steckbrief. Zoomen geht mit zwei Fingern.'),
         h('div', { class: 'knopf-reihe' },
-          h('button', { class: 'knopf primaer', type: 'button', onclick: () => waehle(0) }, 'Erste Station öffnen →'))));
+          h('button', { class: 'knopf primaer', type: 'button', onclick: () => waehle(0) }, 'Los geht’s'))));
     }
 
     function waehle(i) {
@@ -613,7 +610,8 @@
         h('p', { class: 'kicker' }, h('span', { class: 'kicker-nr' }, `Station ${i + 1}/${n}`), st.datumText),
         h('h2', {}, st.titel),
         st.ort ? h('p', { class: 'ort' }, h('span', { class: 'ort-icon', 'aria-hidden': 'true' }), st.ort) : null,
-        st.text.map((t) => h('p', { html: t })),
+        st.punkte ? h('ul', { class: 'punkte' }, st.punkte.map((t) => h('li', { html: t }))) : null,
+        (st.text || []).map((t) => h('p', { html: t })),
         st.zitat ? zitatBlock(st.zitat) : null,
         st.mehr ? h('details', { class: 'mehr' }, h('summary', {}, 'Mehr erfahren'), st.mehr.map((t) => h('p', { html: t }))) : null,
         st.frage ? h('p', { class: 'denkfrage' }, h('strong', {}, 'Nachgedacht: '), st.frage) : null,
@@ -622,7 +620,7 @@
           h('button', { class: 'knopf', type: 'button', disabled: i === 0, onclick: () => waehle(i - 1) }, '← Zurück'),
           h('span', { class: 'panel-pos' }, `${i + 1} / ${n}`),
           letzte && kap.weiter
-            ? h('a', { class: 'knopf primaer', href: kap.weiter.href }, kap.weiter.text + ' →')
+            ? h('a', { class: 'knopf primaer', href: kap.weiter.href }, kap.weiter.text)
             : h('button', { class: 'knopf primaer', type: 'button', disabled: letzte, onclick: () => waehle(i + 1) }, 'Weiter →')));
     }
 
@@ -659,8 +657,8 @@
           h('p', {}, S.leitfrage)),
         S.einleitung.map((t) => h('p', { class: 'lead', html: t })),
         h('div', { class: 'knopf-reihe' },
-          h('a', { class: 'knopf primaer gross', href: '#chronik' }, 'Zur Chronik 1985–1991 →'),
-          h('a', { class: 'knopf gross', href: '#quiz' }, 'Direkt zum Quiz'))),
+          h('a', { class: 'knopf primaer gross', href: '#chronik' }, 'Zur Chronik'),
+          h('a', { class: 'knopf gross', href: '#quiz' }, 'Zum Quiz'))),
 
       h('section', { class: 'block gorbi' },
         h('div', { class: 'gorbi-text' },
@@ -669,7 +667,7 @@
           G.zitat ? zitatBlock(G.zitat) : null,
           quellenZeile(G.quellen)),
         h('div', { class: 'lebenslauf' },
-          h('h3', {}, 'Lebenslauf in Stichworten'),
+          h('h3', {}, 'Lebenslauf'),
           h('ol', {}, G.lebenslauf.map(([wann, was]) =>
             h('li', {}, h('span', { class: 'll-wann' }, wann), h('span', { class: 'll-was', html: was })))))),
 
@@ -681,7 +679,7 @@
         quellenZeile(S.udssr.quellen)),
 
       h('section', { class: 'block' },
-        h('h2', {}, 'So ist das Exponat aufgebaut'),
+        h('h2', {}, 'Inhalt'),
         h('div', { class: 'kapitelraster' }, S.wegweiser.map((w, i) =>
           h('a', { class: 'kapitelkarte', href: '#' + w.ziel },
             h('span', { class: 'kk-nr' }, String(i + 1)),
@@ -692,9 +690,9 @@
         h('img', { src: 'bilder/qr-code.svg', alt: 'QR-Code zur Webadresse des Exponats', width: 160, height: 160 }),
         h('div', {},
           h('h2', {}, 'Auf dem eigenen Tablet öffnen'),
-          h('p', {}, 'QR-Code mit der Kamera scannen oder die Adresse eingeben:'),
+          h('p', {}, 'QR-Code scannen oder Adresse eingeben:'),
           h('p', { class: 'url' }, I.meta.url),
-          h('p', { class: 'klein' }, 'Eine Druckversion des QR-Codes gibt es unter ', h('a', { href: 'qr.html' }, 'qr.html'), '.'))),
+          h('p', { class: 'klein' }, h('a', { href: 'qr.html' }, 'QR-Code zum Ausdrucken')))),
     );
     return { el };
   }
@@ -717,7 +715,7 @@
             h('h3', {}, p.titel),
             p.text.map((t) => h('p', { html: t })),
             h('div', { class: 'ursache-fuss' },
-              p.station ? h('a', { class: 'karte-link', href: '#chronik/' + p.station }, 'Auf der Karte zeigen →') : null,
+              p.station ? h('a', { class: 'karte-link', href: '#chronik/' + p.station }, 'Auf der Karte') : null,
               quellenZeile(p.quellen))))))),
       h('section', { class: 'block forschung' },
         h('h2', {}, U.forschung.titel),
@@ -730,7 +728,7 @@
             s.quelle && !s.zitat ? quellenZeile([s.quelle]) : null,
             s.einordnung ? h('p', { class: 'klein', html: s.einordnung }) : null)))),
       h('section', { class: 'block aufgabe' },
-        h('h2', {}, 'Zum Nachdenken'),
+        h('h2', {}, 'Aufgaben'),
         h('ol', {}, U.aufgaben.map((a) => h('li', { html: a })))),
     );
     return { el };
@@ -769,8 +767,7 @@
         h('div', { class: 'baro-pole', id: 'baro-pole' },
           h('span', {}, S.barometer.links), h('span', {}, S.barometer.rechts)),
         h('p', { class: 'baro-ausgabe' }, 'Deine Position: ', wert),
-        h('ol', { class: 'baro-auftraege' }, S.barometer.auftraege.map((a) => h('li', { html: a }))),
-        h('p', { class: 'klein' }, 'Deine Einstellung wird nicht gespeichert und nicht übertragen.')),
+        h('ol', { class: 'baro-auftraege' }, S.barometer.auftraege.map((a) => h('li', { html: a })))),
     );
     return { el };
   }
@@ -783,7 +780,7 @@
     const el = h('div', { class: 'seite quellen' },
       h('header', { class: 'seitenkopf' },
         h('p', { class: 'kicker' }, 'Nachweise'),
-        h('h1', {}, 'Quellenverzeichnis'),
+        h('h1', {}, 'Quellen'),
         I.quellenIntro.map((t) => h('p', { class: 'lead', html: t }))),
       gruppen.map((g) => h('section', { class: 'block' },
         h('h2', {}, g.titel),
@@ -795,7 +792,7 @@
             q.details ? ['. ', q.details] : null,
             q.url ? ['. ', h('a', { href: q.url, target: '_blank', rel: 'noopener' }, kurzUrl(q.url))] : null,
             q.abruf ? ` (abgerufen am ${q.abruf})` : null,
-            q.hinweis ? h('span', { class: 'q-hinweis' }, ' – ' + q.hinweis) : null))))),
+            q.hinweis ? h('span', { class: 'q-hinweis' }, ' (' + q.hinweis + ')') : null))))),
     );
     return {
       el,
@@ -839,11 +836,11 @@
         h('header', { class: 'seitenkopf' },
           h('p', { class: 'kicker' }, 'Abschlussquiz'),
           h('h1', {}, 'Was weißt du jetzt?'),
-          h('p', { class: 'lead' }, 'Vier kurze Runden: Zuerst findest du die 15 Nachfolgestaaten der Sowjetunion auf der Karte, dann ordnest du Ereignisse und Ursachen und beantwortest zum Schluss ein paar Wissensfragen.')),
+          h('p', { class: 'lead' }, 'Vier kurze Runden.')),
         h('ol', { class: 'quiz-uebersicht' }, TEILE.map((t, i) =>
           h('li', {}, h('strong', {}, `${i + 1}. ${t}`), h('span', {}, Q.beschreibungen[i])))),
         h('div', { class: 'knopf-reihe' },
-          h('button', { class: 'knopf primaer gross', type: 'button', onclick: teil1 }, 'Quiz starten →')));
+          h('button', { class: 'knopf primaer gross', type: 'button', onclick: teil1 }, 'Quiz starten')));
     }
 
     // ---------------------------------------------- Teil 1: Staaten finden
@@ -864,7 +861,7 @@
       el.replaceChildren(kopf(0), h('div', { class: 'quiz-karte-wrap' },
         h('div', { class: 'quiz-leiste' }, aufgabe, h('div', { class: 'quiz-leiste-rechts' }, stand, weiterKnopf)),
         karte.box, rueck,
-        h('p', { class: 'klein' }, 'Tipp: Kleine Staaten wie Estland, Armenien oder Moldau findest du leichter, wenn du hineinzoomst.')));
+        h('p', { class: 'klein' }, 'Tipp: Für kleine Staaten hineinzoomen.')));
       for (const l of karte.repLabels.values()) l.minZ = 99;
       karte.aktualisiereLabels();
       neueAufgabe();
@@ -893,7 +890,7 @@
           p.classList.add('falsch');
           setTimeout(() => p.classList.remove('falsch'), 700);
           rueck.className = 'quiz-rueckmeldung schlecht';
-          rueck.textContent = `Nicht ganz – das ist ${I.republiken[id].name}.` + (versuche >= 2 ? '' : ' Versuch es noch einmal.');
+          rueck.textContent = `Nicht ganz, das ist ${I.republiken[id].name}.` + (versuche >= 2 ? '' : ' Versuch es nochmal.');
           if (versuche >= 2) aufloesen(false);
         }
       }
@@ -902,7 +899,7 @@
         karte.repEls.get(ziel).classList.add('loesung');
         zeigeLabel(ziel);
         rueck.className = 'quiz-rueckmeldung';
-        rueck.textContent = `${uebersprungen ? 'Übersprungen. ' : ''}Hier liegt ${I.republiken[ziel].name} (orange markiert).`;
+        rueck.textContent = `${uebersprungen ? 'Übersprungen. ' : ''}${I.republiken[ziel].name} ist orange markiert.`;
         naechste();
       }
       function zeigeLabel(id) {
@@ -917,8 +914,8 @@
         setTimeout(() => {
           if (n < reihenfolge.length) neueAufgabe();
           else {
-            aufgabe.replaceChildren(h('strong', {}, 'Geschafft!'), ` Du hast ${punkte[0]} von 15 Staaten auf Anhieb gefunden.`);
-            weiterKnopf.replaceWith(h('button', { class: 'knopf primaer', type: 'button', onclick: teil2 }, 'Weiter zu Runde 2 →'));
+            aufgabe.replaceChildren(h('strong', {}, 'Geschafft!'), ` ${punkte[0]} von 15 beim ersten Versuch.`);
+            weiterKnopf.replaceWith(h('button', { class: 'knopf primaer', type: 'button', onclick: teil2 }, 'Weiter zu Runde 2'));
           }
         }, 1100);
       }
@@ -940,8 +937,8 @@
       });
       el.replaceChildren(kopf(1),
         h('section', { class: 'quiz-block' },
-          h('h2', {}, 'Bring die Ereignisse in die richtige Reihenfolge'),
-          h('p', {}, 'Tippe die Ereignisse nacheinander an – zuerst das früheste, zuletzt das späteste.'),
+          h('h2', {}, 'Was war zuerst?'),
+          h('p', {}, 'Tippe die Ereignisse der Reihe nach an, das früheste zuerst.'),
           liste,
           h('div', { class: 'knopf-reihe' }, zurueck, pruefen),
           rueck));
@@ -977,19 +974,19 @@
         });
         punkte[1] = treffer;
         zurueck.disabled = true;
-        pruefen.replaceWith(h('button', { class: 'knopf primaer', type: 'button', onclick: teil3 }, 'Weiter zu Runde 3 →'));
+        pruefen.replaceWith(h('button', { class: 'knopf primaer', type: 'button', onclick: teil3 }, 'Weiter zu Runde 3'));
         rueck.className = 'quiz-rueckmeldung ' + (treffer === richtig.length ? 'gut' : '');
         rueck.replaceChildren(
-          h('p', {}, h('strong', {}, `${treffer} von ${richtig.length} an der richtigen Stelle.`), ' So ist die richtige Reihenfolge:'),
+          h('p', {}, h('strong', {}, `${treffer} von ${richtig.length} richtig.`), ' Die richtige Reihenfolge:'),
           h('ol', { class: 'loesung-liste' }, richtig.map((ev) => h('li', {}, h('strong', {}, ev.wann + ': '), ev.text))));
       }
     }
 
     // ---------------------------------------------- Teil 3: Ursachen einordnen
     function teil3() {
-      const KAT = { lang: 'langfristige Ursache', kurz: 'kurzfristige Ursache', ausloeser: 'Auslöser' };
+      const KAT = { lang: 'langfristig', kurz: 'kurzfristig', ausloeser: 'Auslöser' };
       let erledigt = 0;
-      const weiter = h('button', { class: 'knopf primaer', type: 'button', disabled: true, onclick: teil4 }, 'Weiter zu Runde 4 →');
+      const weiter = h('button', { class: 'knopf primaer', type: 'button', disabled: true, onclick: teil4 }, 'Weiter zu Runde 4');
       const karten = mischen(Q.einordnen).map((it) => {
         const rueck = h('p', { class: 'einordnen-rueck', 'aria-live': 'polite' });
         const knoepfe = Object.entries(KAT).map(([key, txt]) =>
@@ -1008,7 +1005,7 @@
             else if (k === key) b.classList.add('nicht-ok');
           });
           box.classList.add(ok ? 'gut' : 'schlecht');
-          rueck.innerHTML = `<strong>${ok ? 'Richtig.' : 'Eher nicht.'}</strong> ${it.erklaerung}`;
+          rueck.innerHTML = `<strong>${ok ? 'Richtig.' : 'Nein.'}</strong> ${it.erklaerung}`;
           erledigt++;
           if (erledigt === Q.einordnen.length) weiter.disabled = false;
         }
@@ -1017,9 +1014,7 @@
       el.replaceChildren(kopf(2),
         h('section', { class: 'quiz-block' },
           h('h2', {}, 'Ursache oder Auslöser?'),
-          h('p', {}, 'Ordne jede Aussage ein. ', h('strong', {}, 'Langfristige Ursachen'), ' wirkten über Jahrzehnte, ',
-            h('strong', {}, 'kurzfristige Ursachen'), ' entstanden in den Jahren ab 1985, der ',
-            h('strong', {}, 'Auslöser'), ' brachte das Fass zum Überlaufen.'),
+          h('p', {}, 'Langfristig = über Jahrzehnte, kurzfristig = ab 1985, Auslöser = der letzte Anstoß.'),
           h('div', { class: 'einordnen-raster' }, karten),
           h('div', { class: 'knopf-reihe' }, weiter)));
     }
@@ -1035,7 +1030,7 @@
         const f = Q.fragen[n];
         const rueck = h('div', { class: 'quiz-rueckmeldung', 'aria-live': 'polite' });
         const weiter = h('button', { class: 'knopf primaer', type: 'button', hidden: true, onclick: () => { n++; n < Q.fragen.length ? frage() : ergebnis(); } },
-          n < Q.fragen.length - 1 ? 'Nächste Frage →' : 'Zur Auswertung →');
+          n < Q.fragen.length - 1 ? 'Nächste Frage' : 'Auswertung');
         const optionen = mischen(f.antworten.map((a, i) => ({ a, richtig: i === 0 })));
         const knoepfe = optionen.map((o) => h('button', { class: 'antwort', type: 'button', onclick: () => antwort(o) }, o.a));
         box.replaceChildren(
@@ -1055,7 +1050,7 @@
           });
           rueck.className = 'quiz-rueckmeldung ' + (o.richtig ? 'gut' : 'schlecht');
           rueck.replaceChildren(h('p', {}, h('strong', {}, o.richtig ? 'Richtig! ' : 'Leider falsch. '), h('span', { html: f.erklaerung })),
-            f.station ? h('p', {}, h('a', { href: f.station }, 'Nachlesen →')) : null);
+            f.station ? h('p', {}, h('a', { href: f.station }, 'Nachlesen')) : null);
           weiter.hidden = false;
           weiter.focus({ preventScroll: true });
         }
@@ -1066,9 +1061,9 @@
       const summe = punkte.reduce((a, b) => a + b, 0);
       const max = maximal.reduce((a, b) => a + b, 0);
       const anteil = summe / max;
-      const urteil = anteil >= 0.85 ? 'Hervorragend – du bist Expertin oder Experte für das Ende der Sowjetunion!'
-        : anteil >= 0.6 ? 'Gut gemacht! Ein paar Details kannst du in der Chronik noch einmal nachlesen.'
-          : 'Ein guter Anfang. Schau dir die Chronik und die Ursachen noch einmal an und versuch es dann erneut.';
+      const urteil = anteil >= 0.85 ? 'Sehr gut!'
+        : anteil >= 0.6 ? 'Gut gemacht!'
+          : 'Schau dir die Chronik nochmal an und versuch es dann noch einmal.';
       el.replaceChildren(kopf(4),
         h('section', { class: 'quiz-block ergebnis' },
           h('h2', {}, 'Dein Ergebnis'),
@@ -1077,7 +1072,7 @@
           h('ul', { class: 'ergebnis-teile' }, TEILE.map((t, i) =>
             h('li', {}, h('span', {}, t), h('strong', {}, `${punkte[i]} / ${maximal[i]}`)))),
           h('div', { class: 'knopf-reihe' },
-            h('button', { class: 'knopf primaer', type: 'button', onclick: startbild }, 'Noch einmal spielen'),
+            h('button', { class: 'knopf primaer', type: 'button', onclick: startbild }, 'Nochmal spielen'),
             h('a', { class: 'knopf', href: '#sichtweisen' }, 'Zu den Sichtweisen'),
             h('a', { class: 'knopf', href: '#start' }, 'Zur Startseite'))));
     }
@@ -1100,7 +1095,7 @@
     quellen: quellenSeite,
   };
   const TITEL = {
-    start: 'Start', chronik: 'Chronik 1985–1991', ursachen: 'Ursachen', deutschland: 'Deutschland',
+    start: 'Start', chronik: 'Chronik', ursachen: 'Ursachen', deutschland: 'Deutschland',
     sichtweisen: 'Sichtweisen', ausblick: 'Ausblick', quiz: 'Quiz', quellen: 'Quellen',
   };
   const ansichten = {};
@@ -1124,7 +1119,7 @@
       if (ja) n.setAttribute('aria-current', 'page');
       else n.removeAttribute('aria-current');
     });
-    document.title = `${TITEL[name]} · Zerfall der Sowjetunion`;
+    document.title = `${TITEL[name]} | Zerfall der Sowjetunion`;
   }
 
   window.addEventListener('hashchange', route);
