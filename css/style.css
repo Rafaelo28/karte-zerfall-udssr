@@ -28,6 +28,9 @@
   --st-erklaert: #e3a33a;
   --st-unabh: #3b8a7f;
   --st-ddr: #9d8fbf;
+  --st-brd: #8fb0cf;
+  --st-gus: #3a6ea5;
+  --st-gus-nein: #d2c9b8;
   --quiz-land: #e6d9c2;
 
   --radius: 14px;
@@ -148,8 +151,10 @@ p { margin: 0 0 .9em; }
 .gradnetz { fill: none; stroke: var(--gradnetz); stroke-width: .6; }
 .land { fill: var(--land); }
 .ddr { fill: var(--st-ddr); cursor: pointer; }
-.ddr:hover { filter: brightness(1.08); }
 .ohne-ddr .ddr { display: none; }
+.de-gesamt { cursor: pointer; }
+.karte-svg:not(.ohne-ddr) .de-gesamt { fill: var(--st-brd); }
+.de-gesamt:hover, .ddr:hover { filter: brightness(1.06); }
 .kueste { fill: none; stroke: var(--kueste); stroke-width: .7; }
 .grenze { fill: none; stroke: var(--land-grenze); stroke-width: .7; }
 .grenze-neu { display: none; }
@@ -173,6 +178,9 @@ p { margin: 0 0 .9em; }
 .rep[data-status="erklaert"] { fill: var(--st-erklaert); }
 .rep[data-status="unabhaengig"] { fill: var(--st-unabh); }
 .rep:hover { filter: brightness(1.08); }
+.modus-gus .rep { fill: var(--st-gus-nein); }
+.modus-gus .rep.gus { fill: var(--st-gus); }
+.modus-gus .marker:not(.aktiv), .modus-gus .marker-ort { opacity: .3; }
 .treffer-flaeche { fill: none; stroke: transparent; stroke-width: 16; pointer-events: stroke; cursor: pointer; stroke-linejoin: round; }
 
 .modus-quiz .rep { fill: var(--quiz-land); }
@@ -239,6 +247,10 @@ p { margin: 0 0 .9em; }
 .sw.st-erklaert { background: var(--st-erklaert); }
 .sw.st-unabh { background: var(--st-unabh); }
 .sw.st-ddr { background: var(--st-ddr); }
+.sw.st-brd { background: var(--st-brd); }
+.sw.st-gus { background: var(--st-gus); }
+.sw.st-gus-nein { background: var(--st-gus-nein); }
+.sw.st-land { background: var(--land); border: 1px solid var(--land-grenze); }
 .sw.st-krim { background: repeating-linear-gradient(45deg, var(--st-unabh) 0 3px, #6a1d12 3px 5px); }
 .sw.linie { height: 0; border-top: 3px solid #5a1910; border-radius: 0; }
 .sw.l-de { border-top: 2.5px dashed #4f3d2e; }

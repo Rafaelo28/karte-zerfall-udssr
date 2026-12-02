@@ -111,6 +111,34 @@ window.INHALTE = {
       ['Ende', '3. Oktober 1990, Beitritt zur Bundesrepublik'],
     ],
     statusText: 'Staat im Ostblock',
+    farbe: 'st-ddr',
+  },
+
+  // ================================================================ BRD und Deutschland (Steckbrief)
+  // BRD: bis 3. Oktober 1990, danach „Deutschland“
+  brd: {
+    name: 'BRD',
+    langname: 'Bundesrepublik Deutschland',
+    felder: [
+      ['Hauptstadt', 'Bonn'],
+      ['Gegründet', '23. Mai 1949'],
+      ['Staatsform', 'parlamentarische Demokratie'],
+      ['Bundeskanzler', 'Helmut Kohl (seit 1982)'],
+      ['Bündnis', 'NATO (seit 1955)'],
+    ],
+    statusText: 'Staat im Westen',
+    farbe: 'st-brd',
+  },
+  deutschland: {
+    name: 'Deutschland',
+    langname: 'Bundesrepublik Deutschland',
+    felder: [
+      ['Hauptstadt', 'Berlin'],
+      ['Vereint seit', '3. Oktober 1990'],
+      ['Bündnis', 'NATO'],
+    ],
+    statusText: 'vereintes Deutschland',
+    farbe: 'st-land',
   },
 
   // ================================================================ Startseite
@@ -176,7 +204,7 @@ window.INHALTE = {
       startDatum: '1985-03-01',
       ansicht: null,
       zoom: 3,
-      legende: ['udssr', 'erklaert', 'unabhaengig', 'ddr', 'grenzeUdssr', 'station'],
+      legende: ['udssr', 'erklaert', 'unabhaengig', 'ddr', 'brd', 'grenzeUdssr', 'station'],
       weiter: { href: '#ursachen', text: 'Zu den Ursachen' },
       labels: [
         { text: 'CHINA', lon: 101, lat: 35, klasse: 'gross' },
@@ -381,21 +409,27 @@ window.INHALTE = {
         {
           id: 'belowesch', datum: '1991-12-08', datumText: '8. Dezember 1991', kurz: 'Belowesch',
           titel: 'Das Treffen in der Belowescher Heide', ort: 'bei Brest (Belarus)',
-          lon: 23.9, lat: 52.6, zoom: 3.4,
+          lon: 23.9, lat: 52.6, blickLon: 50, blickLat: 53, zoom: 1.35,
+          hervorheben: { ids: ['RUS', 'UKR', 'BLR'] },
+          legende: ['gus', 'gusNein', 'station'],
           punkte: [
             'Die Chefs von Russland, der Ukraine und Belarus treffen sich.',
             'Sie erklären die Sowjetunion für beendet und gründen die GUS (Gemeinschaft Unabhängiger Staaten).',
             'Gorbatschow ist nicht dabei. Er hat kaum noch Macht.',
+            'Auf der Karte: Blau sind die drei Gründungsstaaten. Die meisten anderen kommen zwei Wochen später dazu.',
           ],
           quellen: ['d-gus', 'd-chronik-1991'],
         },
         {
           id: 'alma-ata', datum: '1991-12-21', datumText: '21. Dezember 1991', kurz: 'GUS',
           titel: 'Elf Staaten in der GUS', ort: 'Alma-Ata (Kasachstan)',
-          lon: 76.95, lat: 43.24, zoom: 1.8, blickLon: 62, blickLat: 47,
+          lon: 76.95, lat: 43.24, zoom: 1.35, blickLon: 58, blickLat: 51,
+          hervorheben: { ids: ['RUS', 'UKR', 'BLR', 'ARM', 'AZE', 'KAZ', 'KGZ', 'MDA', 'TJK', 'TKM', 'UZB'] },
+          legende: ['gus', 'gusNein', 'station'],
           punkte: [
             'Acht weitere Republiken treten der GUS bei.',
             'Damit sind 11 der 15 Republiken dabei, alle außer Estland, Lettland, Litauen und Georgien.',
+            'Auf der Karte: Blau sind die Mitglieder der GUS, grau die Staaten, die nicht dabei sind.',
             'Kasachstan hatte erst am 16. Dezember als letzte Republik seine Unabhängigkeit erklärt.',
           ],
           quellen: ['d-gus', 'd-chronik-1991'],
@@ -427,12 +461,12 @@ window.INHALTE = {
       kicker: 'Kapitel 3',
       titel: 'Deutschland',
       intro: [
-        'Gorbatschows neue Politik war eine wichtige Voraussetzung für den friedlichen Mauerfall 1989 und die deutsche Einheit 1990. Die DDR ist auf der Karte lila. Tippe sie an, dann siehst du ihren Steckbrief.',
+        'Gorbatschows neue Politik war eine wichtige Voraussetzung für den friedlichen Mauerfall 1989 und die deutsche Einheit 1990. Auf der Karte ist die DDR lila und die BRD blau. Tippe sie an, dann siehst du einen Steckbrief.',
       ],
       startDatum: '1989-01-01',
       ansicht: { lon: 24, lat: 50.5, z: 1 },
       zoom: 3,
-      legende: ['udssr', 'erklaert', 'ddr', 'innerdeutsch', 'grenzeUdssr', 'station'],
+      legende: ['udssr', 'erklaert', 'ddr', 'brd', 'innerdeutsch', 'grenzeUdssr', 'station'],
       weiter: { href: '#sichtweisen', text: 'Zu den Sichtweisen' },
       labels: [
         { text: 'BRD', lon: 9.0, lat: 50.3, klasse: 'gross', bis: '1990-10-03' },

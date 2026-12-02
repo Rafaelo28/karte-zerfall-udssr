@@ -150,7 +150,10 @@
         sv('path', { class: 'gradnetz', d: d.gradnetz, ...nss }),
       );
       const kontext = sv('g', { class: 'kontext' });
-      for (const c of d.kontext) kontext.append(sv('path', { class: 'land', d: c.d }));
+      for (const c of d.kontext) {
+        const de = c.id === '276';
+        kontext.append(sv('path', { class: de ? 'land de-gesamt' : 'land', d: c.d, 'data-id': de ? 'DE' : null }));
+      }
       this.svg.append(kontext);
       this.svg.append(sv('g', { class: 'de-ebene' },
         sv('path', { class: 'ddr', d: d.deutschland.ddr, 'data-id': 'DDR', 'clip-path': `url(#${id}-de)` })));
@@ -424,6 +427,10 @@
       c.toggle('krim-besetzt', iso >= '2014-02-27');
       this.aktualisiereLabels();
     }
+    setHervorhebung(spec) {
+      this.svg.classList.toggle('modus-gus', !!spec);
+      for (const [k, p] of this.repEls) p.classList.toggle('gus', !!spec && spec.ids.includes(k));
+    }
     setModus(modus) {
       this.svg.classList.toggle('modus-quiz', modus === 'quiz');
     }
@@ -502,6 +509,9 @@
     erklaert: ['flaeche st-erklaert', 'Unabhängigkeit erklärt'],
     unabhaengig: ['flaeche st-unabh', 'Unabhängiger Staat'],
     ddr: ['flaeche st-ddr', 'DDR (bis 3. Oktober 1990)'],
+    brd: ['flaeche st-brd', 'BRD (bis 3. Oktober 1990)'],
+    gus: ['flaeche st-gus', 'Mitglied der GUS'],
+    gusNein: ['flaeche st-gus-nein', 'nicht in der GUS'],
     grenzeUdssr: ['linie l-udssr', 'Außengrenze der UdSSR'],
     innerdeutsch: ['linie l-de', 'Innerdeutsche Grenze'],
     krim: ['flaeche st-krim', 'Krim: seit 2014 von Russland besetzt'],
@@ -515,12 +525,20 @@
 
     const stand = h('div', { class: 'kartenstand', 'aria-live': 'polite' });
     const steck = h('div', { class: 'steckbrief', hidden: true });
-    const legendeInhalt = h('ul', {}, (kap.legende || []).map((key) => {
-      const [kl, txt] = LEGENDE[key];
-      return h('li', {}, h('span', { class: 'sw ' + kl, 'aria-hidden': 'true' }), txt);
-    }));
+    const legendeInhalt = h('ul', {});
     const legende = h('details', { class: 'legende', open: window.innerWidth >= 1300 && window.innerHeight >= 900 },
       h('summary', {}, 'Legende'), legendeInhalt);
+    let legendeJetzt = null;
+    function zeigeLegende(keys, aufklappen) {
+      if (legendeJetzt === keys) return;
+      legendeJetzt = keys;
+      legendeInhalt.replaceChildren(...(keys || []).map((key) => {
+        const [kl, txt] = LEGENDE[key];
+        return h('li', {}, h('span', { class: 'sw ' + kl, 'aria-hidden': 'true' }), txt);
+      }));
+      if (aufklappen && window.innerWidth > 700) legende.open = true;
+    }
+    let hervorhebung = null;
 
     const karte = new Karte(kap.karte, {
       label: kap.kartenLabel,
@@ -556,10 +574,10 @@
     function steckbrief(id) {
       if (!karte.datum) return;
       let kicker, name, felder, farbe, statusText;
-      if (id === 'DDR') {
-        const d = I.ddr;
+      if (id === 'DDR' || id === 'DE') {
+        const d = id === 'DDR' ? I.ddr : karte.datum < ENDE_DDR ? I.brd : I.deutschland;
         [kicker, name, felder] = [d.langname, d.name, d.felder];
-        [farbe, statusText] = ['st-ddr', d.statusText];
+        [farbe, statusText] = [d.farbe, d.statusText];
       } else {
         const r = I.republiken[id];
         if (!r) return;
@@ -567,6 +585,11 @@
         [kicker, name] = [r.ssr, r.name];
         felder = [['Hauptstadt', r.hauptstadt], ['Unabhängigkeit', r.erklaertText]];
         [farbe, statusText] = ['st-' + (status === 'unabhaengig' ? 'unabh' : status), STATUS_TEXT[status]];
+        if (hervorhebung) {
+          const dabei = hervorhebung.ids.includes(id);
+          felder = [...felder, ['GUS', dabei ? 'Mitglied' : 'nicht dabei']];
+          [farbe, statusText] = [dabei ? 'st-gus' : 'st-gus-nein', dabei ? 'Mitglied der GUS' : 'nicht in der GUS'];
+        }
       }
       steck.replaceChildren(
         h('button', { class: 'steck-zu', type: 'button', 'aria-label': 'Steckbrief schließen', onclick: () => { steck.hidden = true; } }, '×'),
@@ -582,6 +605,9 @@
     function intro() {
       aktiv = -1;
       karte.setAktiv(null);
+      hervorhebung = null;
+      karte.setHervorhebung(null);
+      zeigeLegende(kap.legende);
       setzeDatum(kap.startDatum);
       zlKnoepfe.forEach((b) => b.classList.remove('aktiv'));
       panel.replaceChildren(h('article', { class: 'station intro' },
@@ -598,6 +624,9 @@
       aktiv = i;
       const st = stationen[i];
       karte.setAktiv(st.id);
+      hervorhebung = st.hervorheben || null;
+      karte.setHervorhebung(hervorhebung);
+      zeigeLegende(st.legende || kap.legende, !!st.legende);
       setzeDatum(st.kartenDatum || st.datum);
       karte.zeige({ lon: st.blickLon ?? st.lon, lat: st.blickLat ?? st.lat, z: st.zoom || kap.zoom || 3 });
       steck.hidden = true;
