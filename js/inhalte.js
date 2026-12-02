@@ -4,6 +4,7 @@
    - Texte stehen in '…'. Ein Apostroph im Text bitte als ’ schreiben.
    - <b>…</b> = fett.
    - Stationen haben „punkte“ = Stichpunkte (eine Zeile pro Punkt).
+   - „kurzversion: true“ = erscheint auch in der Kurzversion (ca. 7 Minuten).
    - Quellen werden über ihre Kennung (z. B. 'd-izpb') verknüpft und
      automatisch nummeriert. Die Liste steht ganz unten.
    - Koordinaten: lon = Längengrad (Ost), lat = Breitengrad (Nord).
@@ -41,7 +42,7 @@ window.INHALTE = {
     EST: {
       name: 'Estland', ssr: 'Estnische SSR', hauptstadt: 'Tallinn',
       erklaert: '1990-05-08', unabhaengig: '1991-09-06',
-      erklaertText: '8. Mai 1990, endgültig am 20. August 1991',
+      erklaertText: 'Mai 1990, endgültig am 20. August 1991',
       klein: true, minZoom: { gesamt: 3.5, europa: 1.2 },
     },
     LVA: {
@@ -63,12 +64,12 @@ window.INHALTE = {
     },
     ARM: {
       name: 'Armenien', ssr: 'Armenische SSR', hauptstadt: 'Eriwan',
-      erklaert: '1991-09-23', erklaertText: '23. September 1991',
+      erklaert: '1991-09-23', erklaertText: 'September 1991',
       klein: true, minZoom: { gesamt: 4, europa: 2 },
     },
     AZE: {
       name: 'Aserbaidschan', ssr: 'Aserbaidschanische SSR', hauptstadt: 'Baku',
-      erklaert: '1991-08-30', erklaertText: '30. August 1991',
+      erklaert: '1991-10-18', erklaertText: '18. Oktober 1991',
       klein: true, minZoom: { gesamt: 3.5, europa: 1.8 },
     },
     KAZ: {
@@ -78,7 +79,7 @@ window.INHALTE = {
     },
     UZB: {
       name: 'Usbekistan', ssr: 'Usbekische SSR', hauptstadt: 'Taschkent',
-      erklaert: '1991-08-31', erklaertText: '31. August 1991',
+      erklaert: '1991-09-01', erklaertText: '1. September 1991',
       label: { gesamt: [65.2, 40.9] }, minZoom: { gesamt: 1.5 },
     },
     TKM: {
@@ -98,6 +99,9 @@ window.INHALTE = {
     },
   },
 
+  // Quellen für die Steckbriefe der Republiken
+  republikenQuellen: ['w-zerfall', 'd-bpb-putsch', 'd-litauen', 'd-izpb'],
+
   // ================================================================ DDR (Steckbrief)
   ddr: {
     name: 'DDR',
@@ -112,6 +116,7 @@ window.INHALTE = {
     ],
     statusText: 'Staat im Ostblock',
     farbe: 'st-ddr',
+    quellen: ['w-ddr', 'd-chronik-1994'],
   },
 
   // ================================================================ BRD und Deutschland (Steckbrief)
@@ -120,14 +125,15 @@ window.INHALTE = {
     name: 'BRD',
     langname: 'Bundesrepublik Deutschland',
     felder: [
-      ['Hauptstadt', 'Bonn'],
+      ['Regierungssitz', 'Bonn'],
       ['Gegründet', '23. Mai 1949'],
-      ['Staatsform', 'parlamentarische Demokratie'],
+      ['Staatsform', 'Demokratie'],
       ['Bundeskanzler', 'Helmut Kohl (seit 1982)'],
       ['Bündnis', 'NATO (seit 1955)'],
     ],
     statusText: 'Staat im Westen',
     farbe: 'st-brd',
+    quellen: ['w-brd', 'w-kohl'],
   },
   deutschland: {
     name: 'Deutschland',
@@ -139,6 +145,7 @@ window.INHALTE = {
     ],
     statusText: 'vereintes Deutschland',
     farbe: 'st-land',
+    quellen: ['qv-einigungsvertrag', 'w-brd'],
   },
 
   // ================================================================ Startseite
@@ -160,10 +167,10 @@ window.INHALTE = {
       text: [
         'Die Wirtschaft war eine Planwirtschaft (der Staat bestimmt, was hergestellt wird und was es kostet). Moskau kontrollierte auch die Staaten des Ostblocks, zum Beispiel die DDR.',
       ],
-      quellen: ['d-chronik-1991', 'd-schroeder'],
+      quellen: ['d-chronik-1991', 'w-sowjetunion', 'd-schroeder'],
     },
     wegweiser: [
-      { ziel: 'chronik', titel: 'Chronik', text: '18 Stationen von 1985 bis 1991 auf der Karte' },
+      { ziel: 'chronik', titel: 'Chronik', text: 'Stationen von 1985 bis 1991 auf der Karte' },
       { ziel: 'ursachen', titel: 'Ursachen', text: 'Warum ist die Sowjetunion zerfallen?' },
       { ziel: 'deutschland', titel: 'Deutschland', text: 'Mauerfall, Einheit und Truppenabzug' },
       { ziel: 'sichtweisen', titel: 'Sichtweisen', text: 'Wie wird Gorbatschow heute gesehen?' },
@@ -179,7 +186,7 @@ window.INHALTE = {
       'Gorbatschow kam aus einer Bauernfamilie im Süden Russlands, studierte Jura in Moskau und machte Karriere in der Partei. 1985 wurde er mit 54 Jahren Generalsekretär, also der mächtigste Politiker der Sowjetunion.',
       'Er wollte den Sozialismus nicht abschaffen, sondern verbessern. In Deutschland wurde „Gorbi“ zum Symbol für die Einheit, in Russland verbinden ihn viele vor allem mit dem Zerfall.',
     ],
-    quellen: ['d-lemo', 'd-izpb', 'd-riefer'],
+    quellen: ['d-lemo', 'w-gorbatschow', 'd-izpb', 'd-kas-borchard', 'd-riefer'],
     lebenslauf: [
       ['1931', 'geboren in Priwolnoje (Südrussland)'],
       ['1952', 'Eintritt in die KPdSU'],
@@ -195,7 +202,7 @@ window.INHALTE = {
     // -------------------------------------------------------------- Chronik
     chronik: {
       karte: 'gesamt',
-      kartenLabel: 'Karte der Sowjetunion mit 18 Stationen von 1985 bis 1991',
+      kartenLabel: 'Karte der Sowjetunion mit Stationen von 1985 bis 1991',
       kicker: 'Kapitel 1',
       titel: 'Chronik 1985 bis 1991',
       intro: [
@@ -221,7 +228,7 @@ window.INHALTE = {
       ],
       stationen: [
         {
-          id: 'gorbatschow', datum: '1985-03-11', datumText: '11. März 1985', kurz: 'Gorbatschow',
+          id: 'gorbatschow', kurzversion: true, datum: '1985-03-11', datumText: '11. März 1985', kurz: 'Gorbatschow',
           titel: 'Gorbatschow kommt an die Macht', ort: 'Moskau',
           lon: 37.62, lat: 55.75, zoom: 2.6,
           punkte: [
@@ -251,7 +258,7 @@ window.INHALTE = {
           quellen: ['d-gaidar'],
         },
         {
-          id: 'tschernobyl', datum: '1986-04-26', datumText: '26. April 1986', kurz: 'Tschernobyl',
+          id: 'tschernobyl', kurzversion: true, datum: '1986-04-26', datumText: '26. April 1986', kurz: 'Tschernobyl',
           titel: 'Die Katastrophe von Tschernobyl', ort: 'Tschernobyl (Ukraine)',
           lon: 30.1, lat: 51.39, zoom: 3.4,
           punkte: [
@@ -274,10 +281,10 @@ window.INHALTE = {
           lon: 76.95, lat: 43.24, zoom: 2.6,
           punkte: [
             'Moskau ersetzt den kasachischen Parteichef durch einen Russen.',
-            'In Alma-Ata protestieren Menschen dagegen. Die Proteste werden mit Gewalt beendet.',
-            'Es sind die ersten großen Unruhen unter Gorbatschow: Viele in den Republiken wollen nicht mehr von Moskau bestimmt werden.',
+            'Vom 17. bis 19. Dezember kommt es in Alma-Ata zu Unruhen. Es gibt Tote und Tausende Verhaftungen.',
+            'Es sind die ersten großen Unruhen unter Gorbatschow.',
           ],
-          quellen: ['d-izpb'],
+          quellen: ['w-scheltoksan', 'd-izpb'],
         },
         {
           id: 'bergkarabach', datum: '1988-02-20', datumText: 'Februar 1988', kurz: 'Bergkarabach',
@@ -319,12 +326,12 @@ window.INHALTE = {
           titel: 'Wahlen mit Auswahl', ort: 'Moskau',
           lon: 37.62, lat: 55.75, zoom: 3.2,
           punkte: [
-            'Im März 1989 können die Menschen zum ersten Mal zwischen mehreren Kandidaten wählen.',
-            'Auch Kritiker der Partei kommen ins neue Parlament.',
-            '1990 verliert die KPdSU ihr Machtmonopol (das Recht, allein zu regieren).',
-            'Im März 1990 wird Gorbatschow Präsident der Sowjetunion.',
+            'Am 26. März 1989 wird ein neues Parlament gewählt, der Kongress der Volksdeputierten.',
+            'Zum ersten Mal können die Menschen zwischen verschiedenen Kandidaten wählen.',
+            '292 der 2250 Abgeordneten gehören nicht der KPdSU an.',
+            '1990 verliert die KPdSU ihr Machtmonopol (das Recht, allein zu regieren). Im März 1990 wird Gorbatschow Präsident der Sowjetunion.',
           ],
-          quellen: ['d-lemo', 'd-izpb'],
+          quellen: ['w-wahl1989', 'w-maerz1989', 'w-zerfall', 'w-gorbatschow'],
         },
         {
           id: 'tiflis', datum: '1989-04-09', datumText: '9. April 1989', kurz: 'Tiflis',
@@ -335,7 +342,7 @@ window.INHALTE = {
             'Sowjetische Truppen beenden die Demonstration mit Gewalt. Mindestens 20 Menschen sterben.',
             'Genau zwei Jahre später, am 9. April 1991, erklärt Georgien seine Unabhängigkeit.',
           ],
-          quellen: ['d-tiflis'],
+          quellen: ['d-tiflis', 'w-zerfall'],
         },
         {
           id: 'baltischer-weg', datum: '1989-08-23', datumText: '23. August 1989', kurz: 'Baltischer Weg',
@@ -384,7 +391,7 @@ window.INHALTE = {
           quellen: ['d-referendum'],
         },
         {
-          id: 'putsch', datum: '1991-08-19', kartenDatum: '1991-08-31', datumText: '19. bis 21. August 1991', kurz: 'Augustputsch',
+          id: 'putsch', kurzversion: true, datum: '1991-08-19', kartenDatum: '1991-08-31', datumText: '19. bis 21. August 1991', kurz: 'Augustputsch',
           titel: 'Der Augustputsch', ort: 'Moskau',
           lon: 37.62, lat: 55.75, blickLon: 40, blickLat: 52, zoom: 1.6,
           punkte: [
@@ -418,10 +425,10 @@ window.INHALTE = {
             'Gorbatschow ist nicht dabei. Er hat kaum noch Macht.',
             'Auf der Karte: Blau sind die drei Gründungsstaaten. Die meisten anderen kommen zwei Wochen später dazu.',
           ],
-          quellen: ['d-gus', 'd-chronik-1991'],
+          quellen: ['d-gus', 'd-chronik-1991', 'w-zerfall', 'd-izpb'],
         },
         {
-          id: 'alma-ata', datum: '1991-12-21', datumText: '21. Dezember 1991', kurz: 'GUS',
+          id: 'alma-ata', kurzversion: true, datum: '1991-12-21', datumText: '21. Dezember 1991', kurz: 'GUS',
           titel: 'Elf Staaten in der GUS', ort: 'Alma-Ata (Kasachstan)',
           lon: 76.95, lat: 43.24, zoom: 1.35, blickLon: 58, blickLat: 51,
           hervorheben: { ids: ['RUS', 'UKR', 'BLR', 'ARM', 'AZE', 'KAZ', 'KGZ', 'MDA', 'TJK', 'TKM', 'UZB'] },
@@ -435,12 +442,12 @@ window.INHALTE = {
           quellen: ['d-gus', 'd-chronik-1991'],
         },
         {
-          id: 'ruecktritt', datum: '1991-12-25', datumText: '25. Dezember 1991', kurz: 'Ende der UdSSR',
+          id: 'ruecktritt', kurzversion: true, datum: '1991-12-25', datumText: '25. Dezember 1991', kurz: 'Ende der UdSSR',
           titel: 'Das Ende der Sowjetunion', ort: 'Kreml, Moskau',
           lon: 37.62, lat: 55.75, blickLon: 70, blickLat: 58, zoom: 1,
           punkte: [
             'Gorbatschow tritt im Fernsehen als Präsident zurück.',
-            'Über dem Kreml wird die Sowjetflagge eingeholt.',
+            'Russland übernimmt den Platz der Sowjetunion im UN-Sicherheitsrat.',
             'Offiziell endet die Sowjetunion am 31. Dezember 1991. Aus einem Staat sind 15 geworden.',
           ],
           zitat: {
@@ -449,7 +456,7 @@ window.INHALTE = {
             hinweis: 'übersetzt',
             quelle: 'qv-ruecktritt',
           },
-          quellen: ['d-chronik-1991', 'd-kas-altrichter', 'qv-ruecktritt'],
+          quellen: ['d-chronik-1991', 'd-kas-altrichter', 'w-zerfall', 'qv-ruecktritt'],
         },
       ],
     },
@@ -492,14 +499,14 @@ window.INHALTE = {
       stationen: [
         {
           id: 'breschnew-doktrin', datum: '1989-07-07', datumText: 'Juli und Oktober 1989', zeitText: '1989', kurz: 'Breschnew-Doktrin',
-          titel: 'Jedes Land seinen eigenen Weg', ort: 'Straßburg und Moskau',
-          lon: 7.75, lat: 48.58, blickLon: 16, blickLat: 50, zoom: 1.6,
+          titel: 'Jedes Land seinen eigenen Weg', ort: 'Bukarest',
+          lon: 26.1, lat: 44.43, blickLon: 20, blickLat: 49, zoom: 1.5,
           punkte: [
-            'Bisher galt die Breschnew-Doktrin: Moskau durfte in Ostblock-Staaten eingreifen, wenn dort der Sozialismus in Gefahr war, so wie 1968 in der Tschechoslowakei.',
-            'Im Juli 1989 rückt Gorbatschow in einer Rede in Straßburg davon ab.',
+            'Seit 1968 galt die Breschnew-Doktrin: Moskau durfte in Ostblock-Staaten eingreifen, wenn dort der Sozialismus in Gefahr war, so wie 1968 in der Tschechoslowakei.',
+            'Im Juli 1989 wird sie bei einem Treffen der Ostblock-Staaten in Bukarest offiziell beendet.',
             'Im Oktober sagt ein Sprecher des sowjetischen Außenministeriums, jetzt gelte die „Sinatra-Doktrin“, nach dem Lied „My Way“: Jedes Land geht seinen eigenen Weg.',
           ],
-          quellen: ['d-goertemaker'],
+          quellen: ['w-breschnew', 'd-goertemaker'],
         },
         {
           id: 'ostberlin', datum: '1989-10-06', datumText: '6. und 7. Oktober 1989', kurz: '40 Jahre DDR',
@@ -517,19 +524,19 @@ window.INHALTE = {
             hinweis: 'zitiert nach Borchard',
             quelle: 'd-kas-borchard',
           },
-          quellen: ['d-kas-borchard', 'd-breg-sozialismus'],
+          quellen: ['w-wende', 'd-kas-borchard', 'd-breg-sozialismus'],
         },
         {
-          id: 'mauerfall', datum: '1989-11-09', datumText: '9. November 1989', kurz: 'Mauerfall',
+          id: 'mauerfall', kurzversion: true, datum: '1989-11-09', datumText: '9. November 1989', kurz: 'Mauerfall',
           titel: 'Die Mauer fällt', ort: 'Berlin',
           lon: 13.4, lat: 52.52, blickLon: 12.5, blickLat: 51.3, zoom: 2.6,
           punkte: [
-            'Die Grenze in Berlin wird geöffnet, Zehntausende gehen in den Westen.',
-            'Die vielen sowjetischen Soldaten in der DDR bleiben in ihren Kasernen.',
-            'Anders als 1953, 1956 und 1968 greift Moskau nicht ein.',
+            'Nach einer Pressekonferenz werden am Abend die Grenzübergänge in Berlin geöffnet. Tausende gehen noch in der Nacht nach West-Berlin.',
+            'Die sowjetischen Soldaten in der DDR greifen nicht ein.',
+            'Anders war es 1953 in der DDR, 1956 in Ungarn und 1968 in der Tschechoslowakei: Dort schlugen sowjetische Truppen Aufstände nieder.',
             'Der deutschen Einheit stimmt Gorbatschow aber erst nach einigem Zögern zu.',
           ],
-          quellen: ['d-goertemaker', 'd-kas-borchard'],
+          quellen: ['w-mauer', 'd-goertemaker', 'w-17juni', 'w-ungarn', 'w-breschnew', 'd-kas-borchard'],
         },
         {
           id: 'kaukasus', datum: '1990-07-15', datumText: '15. und 16. Juli 1990', kurz: 'Kaukasus',
@@ -544,7 +551,7 @@ window.INHALTE = {
           quellen: ['d-breg-kaukasus', 'd-chronik-kaukasus'],
         },
         {
-          id: 'zwei-plus-vier', datum: '1990-09-12', kartenDatum: '1990-10-03', datumText: '12. September und 3. Oktober 1990', zeitText: '1990', kurz: '2+4-Vertrag',
+          id: 'zwei-plus-vier', kurzversion: true, datum: '1990-09-12', kartenDatum: '1990-10-03', datumText: '12. September und 3. Oktober 1990', zeitText: '1990', kurz: '2+4-Vertrag',
           titel: 'Zwei-plus-Vier-Vertrag und Einheit', ort: 'Moskau und Berlin',
           lon: 37.62, lat: 55.75, blickLon: 25, blickLat: 53, zoom: 1.3,
           punkte: [
@@ -626,13 +633,14 @@ window.INHALTE = {
           lon: 34.1, lat: 44.95, blickLat: 45.8, zoom: 2.8,
           punkte: [
             'Die Krim gehörte seit 1954 zur Ukraine.',
-            '2014 besetzt Russland die Halbinsel und annektiert sie (gliedert sie mit Gewalt ein). Das verstößt gegen das Völkerrecht.',
+            'Ende Februar 2014 besetzt Russland die Halbinsel. Am 18. März annektiert es sie (gliedert sie mit Gewalt ein).',
+            'Die UN-Vollversammlung erklärt die Abstimmung auf der Krim für ungültig.',
             'Im Osten der Ukraine beginnt ein Krieg, den Russland unterstützt.',
           ],
-          quellen: ['d-budapest', 'd-ukrainekrieg'],
+          quellen: ['w-krim', 'd-budapest', 'd-ukrainekrieg'],
         },
         {
-          id: 'krieg-2022', datum: '2022-02-24', datumText: '24. Februar 2022', kurz: 'Krieg 2022',
+          id: 'krieg-2022', kurzversion: true, datum: '2022-02-24', datumText: '24. Februar 2022', kurz: 'Krieg 2022',
           titel: 'Russlands Krieg gegen die Ukraine', ort: 'Ukraine',
           lon: 30.52, lat: 50.45, blickLon: 32, blickLat: 49, zoom: 2.2,
           punkte: [
@@ -673,7 +681,7 @@ window.INHALTE = {
         id: 'lang', titel: 'Langfristige Ursachen', info: 'über Jahrzehnte',
         punkte: [
           {
-            titel: 'Planwirtschaft',
+            titel: 'Planwirtschaft', kurzversion: true,
             text: ['Die Betriebe hatten kaum Gründe, sparsam zu sein oder Neues zu erfinden. Die Sowjetunion fiel technisch zurück.'],
             station: 'versorgung',
             quellen: ['d-schroeder'],
@@ -696,7 +704,7 @@ window.INHALTE = {
         id: 'kurz', titel: 'Kurzfristige Ursachen', info: 'ab 1985',
         punkte: [
           {
-            titel: 'Der Ölpreis fällt',
+            titel: 'Der Ölpreis fällt', kurzversion: true,
             text: ['Ab 1985/86 fehlten dem Staat etwa 20 Milliarden Dollar pro Jahr.'],
             station: 'oelpreis',
             quellen: ['d-gaidar'],
@@ -725,7 +733,7 @@ window.INHALTE = {
         id: 'ausloeser', titel: 'Auslöser', info: 'der letzte Anstoß',
         punkte: [
           {
-            titel: 'Der Augustputsch 1991',
+            titel: 'Der Augustputsch 1991', kurzversion: true,
             text: ['Der Putsch sollte die Union retten, beschleunigte aber ihr Ende. Danach erklärten fast alle Republiken ihre Unabhängigkeit.'],
             station: 'putsch',
             quellen: ['d-schroeder', 'd-bpb-putsch'],
@@ -769,10 +777,6 @@ window.INHALTE = {
         },
       ],
     },
-    aufgaben: [
-      'Welche drei Ursachen hältst du für am wichtigsten? Begründe.',
-      'War der Zerfall schon 1985 nicht mehr aufzuhalten?',
-    ],
   },
 
   // ================================================================ Sichtweisen
@@ -795,7 +799,7 @@ window.INHALTE = {
         quellen: ['qv-ruecktritt'],
       },
       {
-        perspektive: 'Der Westen',
+        perspektive: 'Der Westen', kurzversion: true,
         wer: 'Nobelkomitee',
         wann: 'Friedensnobelpreis, 1990',
         zitat: {
@@ -827,7 +831,7 @@ window.INHALTE = {
         quellen: ['qv-steinmeier', 'd-kas-borchard'],
       },
       {
-        perspektive: 'Russland heute',
+        perspektive: 'Russland heute', kurzversion: true,
         wer: 'Präsident Putin',
         wann: 'Rede, 2005',
         zitat: {
@@ -864,25 +868,38 @@ window.INHALTE = {
       'Ursache oder Auslöser?',
       '8 Wissensfragen',
     ],
+    beschreibungenKurz: [
+      '5 Staaten auf der Karte finden',
+      '4 Ereignisse ordnen',
+      'Ursache oder Auslöser?',
+      '3 Wissensfragen',
+    ],
+    staatenKurz: 5,
+    // Aufgaben am Ende des Quiz
+    aufgaben: [
+      'Welche drei Ursachen hältst du für am wichtigsten? Begründe.',
+      'War der Zerfall schon 1985 nicht mehr aufzuhalten?',
+    ],
     chronologie: [
-      { text: 'Gorbatschow wird Generalsekretär', wann: 'März 1985', datum: '1985-03-11' },
-      { text: 'Reaktorunfall in Tschernobyl', wann: 'April 1986', datum: '1986-04-26' },
+      { kurzversion: true, text: 'Gorbatschow wird Generalsekretär', wann: 'März 1985', datum: '1985-03-11' },
+      { kurzversion: true, text: 'Reaktorunfall in Tschernobyl', wann: 'April 1986', datum: '1986-04-26' },
       { text: 'Menschenkette „Baltischer Weg“', wann: 'August 1989', datum: '1989-08-23' },
-      { text: 'Fall der Berliner Mauer', wann: 'November 1989', datum: '1989-11-09' },
+      { kurzversion: true, text: 'Fall der Berliner Mauer', wann: 'November 1989', datum: '1989-11-09' },
       { text: 'Augustputsch in Moskau', wann: 'August 1991', datum: '1991-08-19' },
-      { text: 'Gründung der GUS', wann: 'Dezember 1991', datum: '1991-12-08' },
+      { kurzversion: true, text: 'Gründung der GUS', wann: 'Dezember 1991', datum: '1991-12-08' },
     ],
     einordnen: [
-      { text: 'Die Planwirtschaft bot kaum Anreize für Neues.', kategorie: 'lang', erklaerung: 'Das gab es schon seit Jahrzehnten.' },
+      { kurzversion: true, text: 'Die Planwirtschaft bot kaum Anreize für Neues.', kategorie: 'lang', erklaerung: 'Das gab es schon seit Jahrzehnten.' },
       { text: 'Das Baltikum gehörte nicht freiwillig zur Sowjetunion.', kategorie: 'lang', erklaerung: 'Das belastete die Union seit 1940.' },
       { text: 'Die Sowjetunion gab sehr viel Geld für das Militär aus.', kategorie: 'lang', erklaerung: 'Das ging über Jahrzehnte so.' },
-      { text: 'Der Ölpreis brach ein, dem Staat fehlten Milliarden.', kategorie: 'kurz', erklaerung: 'Das passierte ab 1985/86.' },
+      { kurzversion: true, text: 'Der Ölpreis brach ein, dem Staat fehlten Milliarden.', kategorie: 'kurz', erklaerung: 'Das passierte ab 1985/86.' },
       { text: 'Durch Glasnost wurden Missstände öffentlich.', kategorie: 'kurz', erklaerung: 'Glasnost begann 1985/86.' },
-      { text: 'Hardliner versuchten im August 1991, Gorbatschow zu stürzen.', kategorie: 'ausloeser', erklaerung: 'Der Putsch gab den letzten Anstoß.' },
+      { kurzversion: true, text: 'Hardliner versuchten im August 1991, Gorbatschow zu stürzen.', kategorie: 'ausloeser', erklaerung: 'Der Putsch gab den letzten Anstoß.' },
     ],
     // Die erste Antwort ist jeweils die richtige (sie wird beim Anzeigen gemischt).
     fragen: [
       {
+        kurzversion: true,
         frage: 'Was bedeutet „Glasnost“?',
         antworten: ['Offenheit', 'Umbau', 'Beschleunigung', 'Abrüstung'],
         erklaerung: '„Umbau“ ist Perestroika.',
@@ -907,12 +924,14 @@ window.INHALTE = {
         station: '#deutschland/abzug',
       },
       {
+        kurzversion: true,
         frage: 'Wie viele der 15 Republiken waren Ende 1991 in der GUS?',
         antworten: ['11', '15', '3', '8'],
         erklaerung: 'Alle außer den drei baltischen Staaten und Georgien.',
         station: '#chronik/alma-ata',
       },
       {
+        kurzversion: true,
         frage: 'Wer stellte sich 1991 auf einem Panzer gegen die Putschisten?',
         antworten: ['Boris Jelzin', 'Michail Gorbatschow', 'Wladimir Putin', 'Erich Honecker'],
         erklaerung: 'Jelzin war damals Präsident Russlands.',
@@ -935,7 +954,7 @@ window.INHALTE = {
 
   // ================================================================ Quellen
   quellenIntro: [
-    'Quellen sind Dokumente aus der Zeit selbst, zum Beispiel Reden oder Verträge. Darstellungen wurden später geschrieben, zum Beispiel von Historikern. Englische Zitate haben wir übersetzt. Alle Internetseiten wurden am 01.12.2026 abgerufen.',
+    'Quellen sind Dokumente aus der Zeit selbst, zum Beispiel Reden oder Verträge. Darstellungen wurden später geschrieben, zum Beispiel von Historikern oder in Lexika wie Wikipedia. Englische Zitate haben wir übersetzt.',
   ],
   quellenGruppen: [
     { id: 'quelle', titel: 'Quellen', info: 'Manche Quellen zitieren wir nach einer Darstellung („zitiert nach …“).' },
@@ -975,6 +994,14 @@ window.INHALTE = {
       details: 'nobelprize.org',
       url: 'https://www.nobelprize.org/prizes/peace/1990/summary/',
       abruf: '01.12.2026',
+    },
+    {
+      id: 'qv-einigungsvertrag', gruppe: 'quelle',
+      autor: 'Bundesrepublik Deutschland und DDR',
+      titel: 'Einigungsvertrag vom 31. August 1990, Artikel 2: „Hauptstadt Deutschlands ist Berlin.“',
+      details: 'Gesetze im Internet, Bundesministerium der Justiz',
+      url: 'https://www.gesetze-im-internet.de/einigvtr/art_2.html',
+      abruf: '02.12.2026',
     },
     {
       id: 'qv-steinmeier', gruppe: 'quelle',
@@ -1195,6 +1222,112 @@ window.INHALTE = {
       details: 'In: Aus Politik und Zeitgeschichte, Bundeszentrale für politische Bildung, 2017',
       url: 'https://www.bpb.de/shop/zeitschriften/apuz/248508/die-erzaehlung-vom-ende-der-sowjetunion-als-aussenpolitischer-referenzpunkt/',
       abruf: '01.12.2026',
+    },
+
+    {
+      id: 'w-zerfall', gruppe: 'darstellung',
+      autor: 'Wikipedia',
+      titel: 'Zerfall der Sowjetunion',
+      url: 'https://de.wikipedia.org/wiki/Zerfall_der_Sowjetunion',
+      abruf: '02.12.2026',
+    },
+    {
+      id: 'w-sowjetunion', gruppe: 'darstellung',
+      autor: 'Wikipedia',
+      titel: 'Sowjetunion',
+      url: 'https://de.wikipedia.org/wiki/Sowjetunion',
+      abruf: '02.12.2026',
+    },
+    {
+      id: 'w-gorbatschow', gruppe: 'darstellung',
+      autor: 'Wikipedia',
+      titel: 'Michail Sergejewitsch Gorbatschow',
+      url: 'https://de.wikipedia.org/wiki/Michail_Sergejewitsch_Gorbatschow',
+      abruf: '02.12.2026',
+    },
+    {
+      id: 'w-scheltoksan', gruppe: 'darstellung',
+      autor: 'Wikipedia',
+      titel: 'Scheltoksan-Unruhen',
+      url: 'https://de.wikipedia.org/wiki/Scheltoksan-Unruhen',
+      abruf: '02.12.2026',
+    },
+    {
+      id: 'w-wahl1989', gruppe: 'darstellung',
+      autor: 'Wikipedia',
+      titel: 'Wahl zum Kongress der Volksdeputierten der UdSSR 1989',
+      url: 'https://de.wikipedia.org/wiki/Wahl_zum_Kongress_der_Volksdeputierten_der_UdSSR_1989',
+      abruf: '02.12.2026',
+    },
+    {
+      id: 'w-maerz1989', gruppe: 'darstellung',
+      autor: 'Wikipedia',
+      titel: 'März 1989',
+      url: 'https://de.wikipedia.org/wiki/M%C3%A4rz_1989',
+      abruf: '02.12.2026',
+    },
+    {
+      id: 'w-breschnew', gruppe: 'darstellung',
+      autor: 'Wikipedia',
+      titel: 'Breschnew-Doktrin',
+      url: 'https://de.wikipedia.org/wiki/Breschnew-Doktrin',
+      abruf: '02.12.2026',
+    },
+    {
+      id: 'w-wende', gruppe: 'darstellung',
+      autor: 'Wikipedia',
+      titel: 'Wende und friedliche Revolution in der DDR',
+      url: 'https://de.wikipedia.org/wiki/Wende_und_friedliche_Revolution_in_der_DDR',
+      abruf: '02.12.2026',
+    },
+    {
+      id: 'w-mauer', gruppe: 'darstellung',
+      autor: 'Wikipedia',
+      titel: 'Berliner Mauer',
+      url: 'https://de.wikipedia.org/wiki/Berliner_Mauer',
+      abruf: '02.12.2026',
+    },
+    {
+      id: 'w-17juni', gruppe: 'darstellung',
+      autor: 'Wikipedia',
+      titel: 'Aufstand vom 17. Juni 1953',
+      url: 'https://de.wikipedia.org/wiki/Aufstand_vom_17._Juni_1953',
+      abruf: '02.12.2026',
+    },
+    {
+      id: 'w-ungarn', gruppe: 'darstellung',
+      autor: 'Wikipedia',
+      titel: 'Ungarischer Volksaufstand',
+      url: 'https://de.wikipedia.org/wiki/Ungarischer_Volksaufstand',
+      abruf: '02.12.2026',
+    },
+    {
+      id: 'w-ddr', gruppe: 'darstellung',
+      autor: 'Wikipedia',
+      titel: 'Deutsche Demokratische Republik',
+      url: 'https://de.wikipedia.org/wiki/Deutsche_Demokratische_Republik',
+      abruf: '02.12.2026',
+    },
+    {
+      id: 'w-brd', gruppe: 'darstellung',
+      autor: 'Wikipedia',
+      titel: 'Geschichte der Bundesrepublik Deutschland (bis 1990)',
+      url: 'https://de.wikipedia.org/wiki/Geschichte_der_Bundesrepublik_Deutschland_(bis_1990)',
+      abruf: '02.12.2026',
+    },
+    {
+      id: 'w-kohl', gruppe: 'darstellung',
+      autor: 'Wikipedia',
+      titel: 'Helmut Kohl',
+      url: 'https://de.wikipedia.org/wiki/Helmut_Kohl',
+      abruf: '02.12.2026',
+    },
+    {
+      id: 'w-krim', gruppe: 'darstellung',
+      autor: 'Wikipedia',
+      titel: 'Annexion der Krim 2014',
+      url: 'https://de.wikipedia.org/wiki/Annexion_der_Krim_2014',
+      abruf: '02.12.2026',
     },
 
     // ---------------------------------------------------------------- Karte

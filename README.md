@@ -7,6 +7,10 @@ Digitales Exponat für unser Geschichtsprojekt (Klasse 10).
 - Online: <https://rafaelo28.github.io/karte-zerfall-udssr/>
 - QR-Code zum Ausdrucken: <https://rafaelo28.github.io/karte-zerfall-udssr/qr.html>
 
+## Zwei Versionen
+
+Beim Öffnen wählt man zwischen der **Kurzversion** (ca. 7 Minuten, 8 Stationen, kurzes Quiz) und der **ausführlichen Version** (ca. 25 Minuten, alles). Wechseln geht jederzeit oben in der Kopfzeile.
+
 ## Inhalt
 
 - **Chronik:** 18 Stationen von 1985 bis 1991 auf der Karte
@@ -19,7 +23,7 @@ Digitales Exponat für unser Geschichtsprojekt (Klasse 10).
 
 ## Texte ändern
 
-Alle Texte stehen in `js/inhalte.js`. Die Datei kann man auf GitHub direkt über den Stift bearbeiten.
+Alle Texte stehen in `js/inhalte.js`. Die Datei kann man auf GitHub direkt über den Stift bearbeiten. Was `kurzversion: true` hat, erscheint auch in der Kurzversion.
 
 ## Offline
 

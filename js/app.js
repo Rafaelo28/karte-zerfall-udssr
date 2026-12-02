@@ -13,6 +13,15 @@
   const ENDE_DDR = '1990-10-03';
   const NEUE_GRENZEN = '1993-01-01';
 
+  // ------------------------------------------------------------ Version (kurz / ausführlich)
+  const MODUS_KEY = 'udssr-version';
+  let modus = null;
+  try { modus = sessionStorage.getItem(MODUS_KEY); } catch (_) { /* z. B. privater Modus */ }
+  if (modus !== 'kurz' && modus !== 'lang') modus = null;
+  // Elemente mit „kurzversion: true“ erscheinen auch in der Kurzversion
+  const imModus = (x) => modus !== 'kurz' || !!x.kurzversion;
+  const stationDa = (kap, id) => I.kapitel[kap].stationen.some((st) => st.id === id && imModus(st));
+
   // ------------------------------------------------------------ DOM-Helfer
   function setze(el, attrs) {
     if (!attrs) return;
@@ -520,7 +529,7 @@
 
   function kartenKapitel(name) {
     const kap = I.kapitel[name];
-    const stationen = kap.stationen;
+    const stationen = kap.stationen.filter(imModus);
     let aktiv = -1;
 
     const stand = h('div', { class: 'kartenstand', 'aria-live': 'polite' });
@@ -573,16 +582,16 @@
 
     function steckbrief(id) {
       if (!karte.datum) return;
-      let kicker, name, felder, farbe, statusText;
+      let kicker, name, felder, farbe, statusText, quellen;
       if (id === 'DDR' || id === 'DE') {
         const d = id === 'DDR' ? I.ddr : karte.datum < ENDE_DDR ? I.brd : I.deutschland;
         [kicker, name, felder] = [d.langname, d.name, d.felder];
-        [farbe, statusText] = [d.farbe, d.statusText];
+        [farbe, statusText, quellen] = [d.farbe, d.statusText, d.quellen];
       } else {
         const r = I.republiken[id];
         if (!r) return;
         const status = statusAm(id, karte.datum);
-        [kicker, name] = [r.ssr, r.name];
+        [kicker, name, quellen] = [r.ssr, r.name, I.republikenQuellen];
         felder = [['Hauptstadt', r.hauptstadt], ['Unabhängigkeit', r.erklaertText]];
         [farbe, statusText] = ['st-' + (status === 'unabhaengig' ? 'unabh' : status), STATUS_TEXT[status]];
         if (hervorhebung) {
@@ -598,7 +607,8 @@
         h('dl', {},
           felder.map(([dt, dd]) => [h('dt', {}, dt), h('dd', {}, dd)]),
           h('dt', {}, 'Am ' + datumLang(karte.datum)),
-          h('dd', {}, h('span', { class: 'sw flaeche ' + farbe, 'aria-hidden': 'true' }), statusText)));
+          h('dd', {}, h('span', { class: 'sw flaeche ' + farbe, 'aria-hidden': 'true' }), statusText)),
+        quellenZeile(quellen));
       steck.hidden = false;
     }
 
@@ -702,7 +712,7 @@
       h('section', { class: 'block gorbi' },
         h('div', { class: 'gorbi-text' },
           h('h2', {}, G.titel),
-          G.text.map((t) => h('p', { html: t })),
+          (modus === 'kurz' ? G.text.slice(0, 1) : G.text).map((t) => h('p', { html: t })),
           G.zitat ? zitatBlock(G.zitat) : null,
           quellenZeile(G.quellen)),
         h('div', { class: 'lebenslauf' },
@@ -750,13 +760,13 @@
         h('section', { class: 'ursachen-spalte u-' + g.id },
           h('h2', {}, g.titel),
           h('p', { class: 'spalten-info' }, g.info),
-          g.punkte.map((p) => h('article', { class: 'ursache' },
+          g.punkte.filter(imModus).map((p) => h('article', { class: 'ursache' },
             h('h3', {}, p.titel),
             p.text.map((t) => h('p', { html: t })),
             h('div', { class: 'ursache-fuss' },
-              p.station ? h('a', { class: 'karte-link', href: '#chronik/' + p.station }, 'Auf der Karte') : null,
+              p.station && stationDa('chronik', p.station) ? h('a', { class: 'karte-link', href: '#chronik/' + p.station }, 'Auf der Karte') : null,
               quellenZeile(p.quellen))))))),
-      h('section', { class: 'block forschung' },
+      modus === 'kurz' ? null : h('section', { class: 'block forschung' },
         h('h2', {}, U.forschung.titel),
         U.forschung.intro.map((t) => h('p', { html: t })),
         h('div', { class: 'stimmen-raster' }, U.forschung.stimmen.map((s) =>
@@ -766,9 +776,8 @@
             (s.text || []).map((t) => h('p', { html: t })),
             s.quelle && !s.zitat ? quellenZeile([s.quelle]) : null,
             s.einordnung ? h('p', { class: 'klein', html: s.einordnung }) : null)))),
-      h('section', { class: 'block aufgabe' },
-        h('h2', {}, 'Aufgaben'),
-        h('ol', {}, U.aufgaben.map((a) => h('li', { html: a })))),
+      h('div', { class: 'knopf-reihe seite-weiter' },
+        h('a', { class: 'knopf primaer', href: '#deutschland' }, 'Weiter zu Deutschland')),
     );
     return { el };
   }
@@ -789,7 +798,7 @@
         h('p', { class: 'kicker' }, S.kicker),
         h('h1', {}, S.titel),
         S.intro.map((t) => h('p', { class: 'lead', html: t }))),
-      h('div', { class: 'sicht-raster' }, S.stimmen.map((s) =>
+      h('div', { class: 'sicht-raster' }, S.stimmen.filter(imModus).map((s) =>
         h('article', { class: 'sicht' },
           h('header', {},
             h('span', { class: 'sicht-perspektive' }, s.perspektive),
@@ -807,6 +816,8 @@
           h('span', {}, S.barometer.links), h('span', {}, S.barometer.rechts)),
         h('p', { class: 'baro-ausgabe' }, 'Deine Position: ', wert),
         h('ol', { class: 'baro-auftraege' }, S.barometer.auftraege.map((a) => h('li', { html: a })))),
+      h('div', { class: 'knopf-reihe seite-weiter' },
+        h('a', { class: 'knopf primaer', href: '#ausblick' }, 'Weiter zum Ausblick')),
     );
     return { el };
   }
@@ -858,7 +869,12 @@
     const TEILE = ['Staaten finden', 'Reihenfolge', 'Ursachen einordnen', 'Wissensfragen'];
     const el = h('div', { class: 'seite quiz' });
     let punkte = [0, 0, 0, 0];
-    let maximal = [15, Q.chronologie.length, Q.einordnen.length, Q.fragen.length];
+    const STAATEN = modus === 'kurz' ? (Q.staatenKurz || 5) : Object.keys(I.republiken).length;
+    const CHRONO = Q.chronologie.filter(imModus);
+    const EINORDNEN = Q.einordnen.filter(imModus);
+    const FRAGEN = Q.fragen.filter(imModus);
+    const BESCHR = modus === 'kurz' ? Q.beschreibungenKurz : Q.beschreibungen;
+    const maximal = [STAATEN, CHRONO.length, EINORDNEN.length, FRAGEN.length];
     let karte = null;
 
     function kopf(teil) {
@@ -877,14 +893,14 @@
           h('h1', {}, 'Was weißt du jetzt?'),
           h('p', { class: 'lead' }, 'Vier kurze Runden.')),
         h('ol', { class: 'quiz-uebersicht' }, TEILE.map((t, i) =>
-          h('li', {}, h('strong', {}, `${i + 1}. ${t}`), h('span', {}, Q.beschreibungen[i])))),
+          h('li', {}, h('strong', {}, `${i + 1}. ${t}`), h('span', {}, BESCHR[i])))),
         h('div', { class: 'knopf-reihe' },
           h('button', { class: 'knopf primaer gross', type: 'button', onclick: teil1 }, 'Quiz starten')));
     }
 
     // ---------------------------------------------- Teil 1: Staaten finden
     function teil1() {
-      const reihenfolge = mischen(Object.keys(I.republiken));
+      const reihenfolge = mischen(Object.keys(I.republiken)).slice(0, STAATEN);
       let n = 0;
       let versuche = 0;
       const aufgabe = h('p', { class: 'quiz-aufgabe', 'aria-live': 'polite' });
@@ -909,7 +925,7 @@
         versuche = 0;
         const id = reihenfolge[n];
         aufgabe.replaceChildren('Tippe auf: ', h('strong', {}, I.republiken[id].name));
-        stand.textContent = `${n + 1} / 15 · ${punkte[0]} Punkte`;
+        stand.textContent = `${n + 1} / ${STAATEN} · ${punkte[0]} Punkte`;
         weiterKnopf.disabled = false;
       }
       function tippe(id) {
@@ -949,11 +965,11 @@
       function naechste() {
         weiterKnopf.disabled = true;
         n++;
-        stand.textContent = `${Math.min(n, 15)} / 15 · ${punkte[0]} Punkte`;
+        stand.textContent = `${Math.min(n, STAATEN)} / ${STAATEN} · ${punkte[0]} Punkte`;
         setTimeout(() => {
           if (n < reihenfolge.length) neueAufgabe();
           else {
-            aufgabe.replaceChildren(h('strong', {}, 'Geschafft!'), ` ${punkte[0]} von 15 beim ersten Versuch.`);
+            aufgabe.replaceChildren(h('strong', {}, 'Geschafft!'), ` ${punkte[0]} von ${STAATEN} beim ersten Versuch.`);
             weiterKnopf.replaceWith(h('button', { class: 'knopf primaer', type: 'button', onclick: teil2 }, 'Weiter zu Runde 2'));
           }
         }, 1100);
@@ -962,7 +978,7 @@
 
     // ---------------------------------------------- Teil 2: Reihenfolge
     function teil2() {
-      const ereignisse = mischen(Q.chronologie);
+      const ereignisse = mischen(CHRONO);
       const auswahl = [];
       const liste = h('ol', { class: 'reihen-liste' });
       const rueck = h('div', { class: 'quiz-rueckmeldung', 'aria-live': 'polite' });
@@ -1002,7 +1018,7 @@
         rueck.replaceChildren();
       }
       function auswerten() {
-        const richtig = Q.chronologie.slice().sort((a, b) => a.datum.localeCompare(b.datum));
+        const richtig = CHRONO.slice().sort((a, b) => a.datum.localeCompare(b.datum));
         let treffer = 0;
         auswahl.forEach((ev, i) => {
           const k = knoepfe.find((x) => x.ev === ev);
@@ -1026,7 +1042,7 @@
       const KAT = { lang: 'langfristig', kurz: 'kurzfristig', ausloeser: 'Auslöser' };
       let erledigt = 0;
       const weiter = h('button', { class: 'knopf primaer', type: 'button', disabled: true, onclick: teil4 }, 'Weiter zu Runde 4');
-      const karten = mischen(Q.einordnen).map((it) => {
+      const karten = mischen(EINORDNEN).map((it) => {
         const rueck = h('p', { class: 'einordnen-rueck', 'aria-live': 'polite' });
         const knoepfe = Object.entries(KAT).map(([key, txt]) =>
           h('button', { class: 'knopf klein-knopf', type: 'button', onclick: () => antwort(key) }, txt));
@@ -1046,7 +1062,7 @@
           box.classList.add(ok ? 'gut' : 'schlecht');
           rueck.innerHTML = `<strong>${ok ? 'Richtig.' : 'Nein.'}</strong> ${it.erklaerung}`;
           erledigt++;
-          if (erledigt === Q.einordnen.length) weiter.disabled = false;
+          if (erledigt === EINORDNEN.length) weiter.disabled = false;
         }
         return box;
       });
@@ -1066,14 +1082,14 @@
       frage();
 
       function frage() {
-        const f = Q.fragen[n];
+        const f = FRAGEN[n];
         const rueck = h('div', { class: 'quiz-rueckmeldung', 'aria-live': 'polite' });
-        const weiter = h('button', { class: 'knopf primaer', type: 'button', hidden: true, onclick: () => { n++; n < Q.fragen.length ? frage() : ergebnis(); } },
-          n < Q.fragen.length - 1 ? 'Nächste Frage' : 'Auswertung');
+        const weiter = h('button', { class: 'knopf primaer', type: 'button', hidden: true, onclick: () => { n++; n < FRAGEN.length ? frage() : ergebnis(); } },
+          n < FRAGEN.length - 1 ? 'Nächste Frage' : 'Auswertung');
         const optionen = mischen(f.antworten.map((a, i) => ({ a, richtig: i === 0 })));
         const knoepfe = optionen.map((o) => h('button', { class: 'antwort', type: 'button', onclick: () => antwort(o) }, o.a));
         box.replaceChildren(
-          h('p', { class: 'frage-zaehler' }, `Frage ${n + 1} von ${Q.fragen.length}`),
+          h('p', { class: 'frage-zaehler' }, `Frage ${n + 1} von ${FRAGEN.length}`),
           h('h2', { class: 'frage' }, f.frage),
           h('div', { class: 'antworten' }, knoepfe),
           rueck,
@@ -1113,11 +1129,56 @@
           h('div', { class: 'knopf-reihe' },
             h('button', { class: 'knopf primaer', type: 'button', onclick: startbild }, 'Nochmal spielen'),
             h('a', { class: 'knopf', href: '#sichtweisen' }, 'Zu den Sichtweisen'),
-            h('a', { class: 'knopf', href: '#start' }, 'Zur Startseite'))));
+            h('a', { class: 'knopf', href: '#start' }, 'Zur Startseite'))),
+        h('section', { class: 'quiz-block aufgaben-block' },
+          h('h2', {}, 'Aufgaben'),
+          h('ol', {}, Q.aufgaben.map((a) => h('li', { html: a })))));
     }
 
     startbild();
     return { el };
+  }
+
+  // ======================================================================
+  // Auswahl: Kurzversion oder ausführliche Version
+  // ======================================================================
+  function auswahlSeite() {
+    const anzahl = (kurz) => Object.values(I.kapitel).reduce((n, k) => n + k.stationen.filter((st) => !kurz || st.kurzversion).length, 0);
+    const karte = (wert, titel, dauer, text) =>
+      h('button', { class: 'auswahl-karte' + (modus === wert ? ' gewaehlt' : ''), type: 'button', onclick: () => setzeModus(wert) },
+        h('span', { class: 'auswahl-dauer' }, dauer),
+        h('strong', {}, titel),
+        h('span', { class: 'auswahl-text' }, text));
+    const el = h('div', { class: 'seite auswahl' },
+      h('header', { class: 'seitenkopf' },
+        h('p', { class: 'kicker' }, I.start.kicker),
+        h('h1', {}, I.start.titel),
+        h('div', { class: 'leitfrage' },
+          h('span', { class: 'leitfrage-label' }, 'Leitfrage'),
+          h('p', {}, I.start.leitfrage))),
+      h('h2', {}, 'Wie viel Zeit hast du?'),
+      h('div', { class: 'auswahl-raster' },
+        karte('kurz', 'Kurzversion', 'ca. 7 Minuten', `Das Wichtigste: ${anzahl(true)} Stationen auf der Karte, die wichtigsten Ursachen und ein kurzes Quiz.`),
+        karte('lang', 'Ausführliche Version', 'ca. 25 Minuten', `Alles: ${anzahl(false)} Stationen, alle Ursachen und Sichtweisen und das ganze Quiz.`)),
+      h('p', { class: 'klein' }, 'Die Version kannst du oben jederzeit wechseln.'));
+    return { el };
+  }
+
+  const pill = h('a', { class: 'modus-pill', href: '#auswahl', title: 'Version wechseln', hidden: true });
+  document.querySelector('.kopf .marke').after(pill);
+  function zeigeModusPill() {
+    pill.hidden = !modus;
+    pill.replaceChildren(h('span', {}, modus === 'kurz' ? 'Kurzversion' : 'Ausführlich'), h('span', { class: 'pill-aendern' }, 'ändern'));
+  }
+
+  function setzeModus(m) {
+    modus = m;
+    try { sessionStorage.setItem(MODUS_KEY, m); } catch (_) { /* egal */ }
+    for (const k of Object.keys(ansichten)) delete ansichten[k];
+    aktuell = null;
+    zeigeModusPill();
+    if (location.hash === '#start') route();
+    else location.hash = '#start';
   }
 
   // ======================================================================
@@ -1142,6 +1203,19 @@
 
   function route() {
     const [kap, sub] = (location.hash.slice(1) || 'start').split('/');
+    if (kap === 'auswahl' || (!modus && kap === 'start')) {
+      main.replaceChildren(auswahlSeite().el);
+      document.body.dataset.kapitel = 'auswahl';
+      aktuell = 'auswahl';
+      window.scrollTo(0, 0);
+      document.querySelectorAll('[data-nav]').forEach((n) => { n.classList.remove('aktiv'); n.removeAttribute('aria-current'); });
+      document.title = 'Version wählen | Zerfall der Sowjetunion';
+      return;
+    }
+    if (!modus) {
+      modus = 'lang'; // direkter Link auf ein Kapitel: ausführliche Version
+      zeigeModusPill();
+    }
     const name = BAUER[kap] ? kap : 'start';
     if (!ansichten[name]) ansichten[name] = BAUER[name]();
     const a = ansichten[name];
@@ -1162,5 +1236,6 @@
   }
 
   window.addEventListener('hashchange', route);
+  zeigeModusPill();
   route();
 })();
