@@ -173,7 +173,7 @@ window.INHALTE = {
       { ziel: 'chronik', titel: 'Chronik', text: 'Stationen von 1985 bis 1991 auf der Karte' },
       { ziel: 'ursachen', titel: 'Ursachen', text: 'Warum ist die Sowjetunion zerfallen?' },
       { ziel: 'deutschland', titel: 'Deutschland', text: 'Mauerfall, Einheit und Truppenabzug' },
-      { ziel: 'sichtweisen', titel: 'Sichtweisen', text: 'Wie wird Gorbatschow heute gesehen?' },
+      { ziel: 'sichtweisen', titel: 'Sichtweisen', text: 'Wie werden Gorbatschow und das Ende der UdSSR gesehen?' },
       { ziel: 'ausblick', titel: 'Ausblick', text: 'Was davon bis heute nachwirkt' },
       { ziel: 'quiz', titel: 'Quiz', text: 'Staaten finden und Fragen beantworten' },
       { ziel: 'quellen', titel: 'Quellen', text: 'Alle Belege' },
@@ -581,7 +581,7 @@ window.INHALTE = {
       kicker: 'Kapitel 5',
       titel: 'Ausblick bis heute',
       intro: [
-        'Was passierte nach 1991? Fünf Stationen bis heute. Die Karte zeigt jetzt die heutigen Staaten.',
+        'Was passierte nach 1991? Die Karte zeigt jetzt die heutigen Staaten.',
       ],
       startDatum: '1994-01-01',
       ansicht: { lon: 27, lat: 51, z: 1 },
@@ -781,9 +781,9 @@ window.INHALTE = {
   // ================================================================ Sichtweisen
   sichtweisen: {
     kicker: 'Kapitel 4',
-    titel: 'Wie wird Gorbatschow gesehen?',
+    titel: 'Wie werden Gorbatschow und das Ende der Sowjetunion gesehen?',
     intro: [
-      'Das hängt davon ab, wen man fragt. Fünf Sichtweisen im Vergleich.',
+      'Das hängt davon ab, wen man fragt. Vergleiche die Sichtweisen.',
     ],
     stimmen: [
       {

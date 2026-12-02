@@ -16,7 +16,7 @@ Beim Öffnen wählt man zwischen der **Kurzversion** (ca. 7 Minuten, 8 Stationen
 - **Chronik:** 18 Stationen von 1985 bis 1991 auf der Karte
 - **Ursachen:** langfristig, kurzfristig, Auslöser
 - **Deutschland:** vom Mauerfall bis zum Truppenabzug 1994
-- **Sichtweisen:** Wie wird Gorbatschow gesehen?
+- **Sichtweisen:** Wie werden Gorbatschow und das Ende der Sowjetunion gesehen?
 - **Ausblick:** Folgen bis heute
 - **Quiz:** Staaten finden, Ereignisse ordnen, Wissensfragen
 - **Quellen**
