@@ -1127,8 +1127,8 @@
           h('ul', { class: 'ergebnis-teile' }, TEILE.map((t, i) =>
             h('li', {}, h('span', {}, t), h('strong', {}, `${punkte[i]} / ${maximal[i]}`)))),
           h('div', { class: 'knopf-reihe' },
-            h('button', { class: 'knopf primaer', type: 'button', onclick: startbild }, 'Nochmal spielen'),
-            h('a', { class: 'knopf', href: '#sichtweisen' }, 'Zu den Sichtweisen'),
+            h('a', { class: 'knopf primaer', href: '#quellen' }, 'Weiter zu den Quellen'),
+            h('button', { class: 'knopf', type: 'button', onclick: startbild }, 'Nochmal spielen'),
             h('a', { class: 'knopf', href: '#start' }, 'Zur Startseite'))),
         h('section', { class: 'quiz-block aufgaben-block' },
           h('h2', {}, 'Aufgaben'),

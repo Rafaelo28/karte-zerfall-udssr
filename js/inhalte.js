@@ -516,11 +516,10 @@ window.INHALTE = {
             'Die DDR feiert ihren 40. Jahrestag, Gorbatschow ist Ehrengast.',
             'Gleichzeitig fliehen Tausende über Ungarn in den Westen, in Leipzig wird demonstriert.',
             'Honecker lehnt Reformen ab. Er hatte gesagt: „Den Sozialismus in seinem Lauf hält weder Ochs noch Esel auf.“',
-            'Der bekannte Satz „Wer zu spät kommt, den bestraft das Leben“ ist so nicht belegt.',
           ],
           zitat: {
             text: '„Ich glaube, Gefahren lauern nur auf jene, die nicht auf das Leben reagieren.“',
-            wer: 'Das hat Gorbatschow am 6. Oktober 1989 in Ost-Berlin wirklich gesagt.',
+            wer: 'Michail Gorbatschow, 6. Oktober 1989',
             hinweis: 'zitiert nach Borchard',
             quelle: 'd-kas-borchard',
           },
@@ -938,10 +937,10 @@ window.INHALTE = {
         station: '#chronik/putsch',
       },
       {
-        frage: '„Wer zu spät kommt, den bestraft das Leben.“ Was stimmt?',
-        antworten: ['Der Satz ist so nicht belegt.', 'Gorbatschow sagte ihn im Bundestag.', 'Der Satz stammt von Honecker.', 'Er steht im Zwei-plus-Vier-Vertrag.'],
-        erklaerung: 'Gorbatschow sagte: „Gefahren lauern nur auf jene, die nicht auf das Leben reagieren.“',
-        station: '#deutschland/ostberlin',
+        frage: 'Wann trat die DDR der Bundesrepublik bei?',
+        antworten: ['3. Oktober 1990', '9. November 1989', '12. September 1990', '31. August 1994'],
+        erklaerung: 'Am 9. November 1989 fiel die Mauer, am 3. Oktober 1990 war Deutschland wiedervereinigt.',
+        station: '#deutschland/zwei-plus-vier',
       },
       {
         frage: 'Wofür bekam Gorbatschow 1990 den Friedensnobelpreis?',
