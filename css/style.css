@@ -27,7 +27,7 @@
   --st-udssr: #c0533f;
   --st-erklaert: #e3a33a;
   --st-unabh: #3b8a7f;
-  --st-ddr: #d3c5ab;
+  --st-ddr: #9d8fbf;
   --quiz-land: #e6d9c2;
 
   --radius: 14px;
@@ -147,7 +147,8 @@ p { margin: 0 0 .9em; }
 .meer { fill: var(--meer); }
 .gradnetz { fill: none; stroke: var(--gradnetz); stroke-width: .6; }
 .land { fill: var(--land); }
-.ddr { fill: var(--st-ddr); }
+.ddr { fill: var(--st-ddr); cursor: pointer; }
+.ddr:hover { filter: brightness(1.08); }
 .ohne-ddr .ddr { display: none; }
 .kueste { fill: none; stroke: var(--kueste); stroke-width: .7; }
 .grenze { fill: none; stroke: var(--land-grenze); stroke-width: .7; }
@@ -237,7 +238,7 @@ p { margin: 0 0 .9em; }
 .sw.st-udssr { background: var(--st-udssr); }
 .sw.st-erklaert { background: var(--st-erklaert); }
 .sw.st-unabh { background: var(--st-unabh); }
-.sw.st-ddr { background: var(--st-ddr); border: 1px solid #b4a689; }
+.sw.st-ddr { background: var(--st-ddr); }
 .sw.st-krim { background: repeating-linear-gradient(45deg, var(--st-unabh) 0 3px, #6a1d12 3px 5px); }
 .sw.linie { height: 0; border-top: 3px solid #5a1910; border-radius: 0; }
 .sw.l-de { border-top: 2.5px dashed #4f3d2e; }
@@ -247,6 +248,7 @@ p { margin: 0 0 .9em; }
   position: absolute; right: 12px; bottom: 12px; width: min(300px, calc(100% - 24px));
   background: var(--flaeche); border-radius: var(--radius); box-shadow: 0 8px 30px rgba(30, 20, 10, .22);
   padding: 14px 16px 12px; border: 1px solid var(--linie); z-index: 2;
+  max-height: calc(100% - 24px); overflow-y: auto; overscroll-behavior: contain;
 }
 .steckbrief h3 { margin: 0 0 6px; font-size: 1.3rem; }
 .steck-kicker { margin: 0; font-size: .85rem; color: var(--grau); padding-right: 36px; }

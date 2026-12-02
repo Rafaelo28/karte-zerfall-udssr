@@ -153,7 +153,7 @@
       for (const c of d.kontext) kontext.append(sv('path', { class: 'land', d: c.d }));
       this.svg.append(kontext);
       this.svg.append(sv('g', { class: 'de-ebene' },
-        sv('path', { class: 'ddr', d: d.deutschland.ddr, 'clip-path': `url(#${id}-de)` })));
+        sv('path', { class: 'ddr', d: d.deutschland.ddr, 'data-id': 'DDR', 'clip-path': `url(#${id}-de)` })));
 
       const reps = sv('g', { class: 'republiken' });
       const treffer = sv('g', { class: 'treffer' });
@@ -554,18 +554,28 @@
     }
 
     function steckbrief(id) {
-      const r = I.republiken[id];
-      if (!r || !karte.datum) return;
-      const status = statusAm(id, karte.datum);
+      if (!karte.datum) return;
+      let kicker, name, felder, farbe, statusText;
+      if (id === 'DDR') {
+        const d = I.ddr;
+        [kicker, name, felder] = [d.langname, d.name, d.felder];
+        [farbe, statusText] = ['st-ddr', d.statusText];
+      } else {
+        const r = I.republiken[id];
+        if (!r) return;
+        const status = statusAm(id, karte.datum);
+        [kicker, name] = [r.ssr, r.name];
+        felder = [['Hauptstadt', r.hauptstadt], ['Unabhängigkeit', r.erklaertText]];
+        [farbe, statusText] = ['st-' + (status === 'unabhaengig' ? 'unabh' : status), STATUS_TEXT[status]];
+      }
       steck.replaceChildren(
         h('button', { class: 'steck-zu', type: 'button', 'aria-label': 'Steckbrief schließen', onclick: () => { steck.hidden = true; } }, '×'),
-        h('p', { class: 'steck-kicker' }, r.ssr),
-        h('h3', {}, r.name),
+        h('p', { class: 'steck-kicker' }, kicker),
+        h('h3', {}, name),
         h('dl', {},
-          h('dt', {}, 'Hauptstadt'), h('dd', {}, r.hauptstadt),
-          h('dt', {}, 'Unabhängigkeit'), h('dd', {}, r.erklaertText),
+          felder.map(([dt, dd]) => [h('dt', {}, dt), h('dd', {}, dd)]),
           h('dt', {}, 'Am ' + datumLang(karte.datum)),
-          h('dd', {}, h('span', { class: 'sw flaeche st-' + (status === 'unabhaengig' ? 'unabh' : status), 'aria-hidden': 'true' }), STATUS_TEXT[status])));
+          h('dd', {}, h('span', { class: 'sw flaeche ' + farbe, 'aria-hidden': 'true' }), statusText)));
       steck.hidden = false;
     }
 
@@ -874,7 +884,7 @@
         weiterKnopf.disabled = false;
       }
       function tippe(id) {
-        if (n >= reihenfolge.length) return;
+        if (n >= reihenfolge.length || !I.republiken[id]) return;
         const ziel = reihenfolge[n];
         const p = karte.repEls.get(id);
         if (p.classList.contains('richtig') || p.classList.contains('loesung')) return;

@@ -98,6 +98,21 @@ window.INHALTE = {
     },
   },
 
+  // ================================================================ DDR (Steckbrief)
+  ddr: {
+    name: 'DDR',
+    langname: 'Deutsche Demokratische Republik',
+    felder: [
+      ['Hauptstadt', 'Ost-Berlin'],
+      ['Gegründet', '7. Oktober 1949'],
+      ['Partei', 'SED (Sozialistische Einheitspartei Deutschlands)'],
+      ['Parteichef', 'Erich Honecker (bis Oktober 1989)'],
+      ['Sowjetische Soldaten', 'rund 380.000, Abzug bis 1994'],
+      ['Ende', '3. Oktober 1990, Beitritt zur Bundesrepublik'],
+    ],
+    statusText: 'Staat im Ostblock',
+  },
+
   // ================================================================ Startseite
   start: {
     kicker: 'Geschichte, Klasse 10',
@@ -161,7 +176,7 @@ window.INHALTE = {
       startDatum: '1985-03-01',
       ansicht: null,
       zoom: 3,
-      legende: ['udssr', 'erklaert', 'unabhaengig', 'grenzeUdssr', 'station'],
+      legende: ['udssr', 'erklaert', 'unabhaengig', 'ddr', 'grenzeUdssr', 'station'],
       weiter: { href: '#ursachen', text: 'Zu den Ursachen' },
       labels: [
         { text: 'CHINA', lon: 101, lat: 35, klasse: 'gross' },
@@ -412,7 +427,7 @@ window.INHALTE = {
       kicker: 'Kapitel 3',
       titel: 'Deutschland',
       intro: [
-        'Gorbatschows neue Politik war eine wichtige Voraussetzung für den friedlichen Mauerfall 1989 und die deutsche Einheit 1990. Auf der Karte ist die DDR bis zum 3. Oktober 1990 grau.',
+        'Gorbatschows neue Politik war eine wichtige Voraussetzung für den friedlichen Mauerfall 1989 und die deutsche Einheit 1990. Die DDR ist auf der Karte lila. Tippe sie an, dann siehst du ihren Steckbrief.',
       ],
       startDatum: '1989-01-01',
       ansicht: { lon: 24, lat: 50.5, z: 1 },
