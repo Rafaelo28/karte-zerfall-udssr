@@ -20,7 +20,18 @@
     .url { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1rem; word-break: break-all; margin-top: 16px; }
     .hinweis { color: #6f655a; font-size: .95rem; }
     .knopf { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 20px; border-radius: 999px; background: #7a1f14; color: #fff; text-decoration: none; font-weight: 600; margin: 24px 6px 0; border: 0; font-family: inherit; font-size: 1rem; line-height: 1.2; cursor: pointer; }
-    @media print { body { background: #fff; } .karte { box-shadow: none; } .knopf { display: none; } }
+    @page { size: A4; margin: 18mm; }
+    @media print {
+      body { background: #fff; }
+      main { padding: 0; }
+      .karte { box-shadow: none; background: #fff; padding: 10mm 0 0; }
+      h1 { font-size: 34pt; }
+      .frage { font-size: 16pt; }
+      img { width: 110mm; padding: 0; }
+      .url { font-size: 14pt; }
+      .hinweis { font-size: 12pt; }
+      .knopf { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -33,7 +44,6 @@
       <img src="bilder/qr-code.svg" alt="QR-Code zur Webadresse des Exponats">
       <p class="url">rafaelo28.github.io/karte-zerfall-udssr</p>
       <p class="hinweis">Mit der Kamera scannen. Karte, Chronik und Quiz.</p>
-      <button class="knopf" type="button" onclick="window.print()">Drucken</button>
       <a class="knopf" href="./">Zum Exponat</a>
     </div>
   </main>
