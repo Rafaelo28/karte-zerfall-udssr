@@ -601,7 +601,9 @@
       zlKnoepfe[i].scrollIntoView({ block: 'nearest', inline: 'center', behavior: BEWEGUNG ? 'smooth' : 'auto' });
       panel.replaceChildren(stationsArtikel(st, i));
       panel.scrollTop = 0;
-      history.replaceState(null, '', `#${name}/${st.id}`);
+      try {
+        history.replaceState(null, '', `#${name}/${st.id}`);
+      } catch (_) { /* z. B. in eingebetteten Vorschauen nicht erlaubt */ }
     }
 
     function stationsArtikel(st, i) {
