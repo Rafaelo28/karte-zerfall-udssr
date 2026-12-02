@@ -891,7 +891,7 @@ window.INHALTE = {
   quellenGruppen: [
     { id: 'quelle', titel: 'Quellen', info: 'Manche Quellen zitieren wir nach einer Darstellung („zitiert nach …“).' },
     { id: 'darstellung', titel: 'Darstellungen' },
-    { id: 'karte', titel: 'Karte' },
+    { id: 'karte', titel: 'Karte und Icon' },
   ],
   quellen: [
     // ---------------------------------------------------------------- Quellen
@@ -1165,6 +1165,14 @@ window.INHALTE = {
       details: 'ISC-Lizenz',
       url: 'https://github.com/topojson/world-atlas',
       abruf: '01.12.2026',
+    },
+    {
+      id: 'k-lucide', gruppe: 'karte',
+      autor: 'Lucide Contributors',
+      titel: 'Lucide Icons, Icon „map“ (Version 0.460.0)',
+      details: 'ISC-Lizenz',
+      url: 'https://lucide.dev/icons/map',
+      abruf: '02.12.2026',
     },
   ],
 };

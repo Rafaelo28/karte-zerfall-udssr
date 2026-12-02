@@ -72,7 +72,7 @@ p { margin: 0 0 .9em; }
   backdrop-filter: saturate(1.2) blur(6px);
 }
 .marke { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; flex: none; }
-.marke-icon { width: 36px; height: 36px; }
+.marke-icon { width: 32px; height: 32px; }
 .marke-text { display: flex; flex-direction: column; line-height: 1.15; }
 .marke-text strong { font-family: var(--serif); font-size: 1.08rem; }
 .marke-text small { color: var(--grau); font-size: .78rem; }
