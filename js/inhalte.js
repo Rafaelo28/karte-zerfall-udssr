@@ -212,7 +212,7 @@ window.INHALTE = {
       ansicht: null,
       zoom: 3,
       legende: ['udssr', 'erklaert', 'unabhaengig', 'ddr', 'brd', 'grenzeUdssr', 'station'],
-      weiter: { href: '#ursachen', text: 'Zu den Ursachen' },
+      weiter: { href: '#ursachen', text: 'Weiter zu den Ursachen' },
       labels: [
         { text: 'CHINA', lon: 101, lat: 35, klasse: 'gross' },
         { text: 'MONGOLEI', lon: 103, lat: 46.6, klasse: 'gross' },
@@ -474,7 +474,7 @@ window.INHALTE = {
       ansicht: { lon: 24, lat: 50.5, z: 1 },
       zoom: 3,
       legende: ['udssr', 'erklaert', 'ddr', 'brd', 'innerdeutsch', 'grenzeUdssr', 'station'],
-      weiter: { href: '#sichtweisen', text: 'Zu den Sichtweisen' },
+      weiter: { href: '#sichtweisen', text: 'Weiter zu den Sichtweisen' },
       labels: [
         { text: 'BRD', lon: 9.0, lat: 50.3, klasse: 'gross', bis: '1990-10-03' },
         { text: 'DDR', lon: 12.4, lat: 52.0, klasse: 'gross', bis: '1990-10-03' },
@@ -587,7 +587,7 @@ window.INHALTE = {
       ansicht: { lon: 27, lat: 51, z: 1 },
       zoom: 2.6,
       legende: ['unabhaengig', 'krim', 'station'],
-      weiter: { href: '#quiz', text: 'Zum Quiz' },
+      weiter: { href: '#quiz', text: 'Weiter zum Quiz' },
       labels: [
         { text: 'DEUTSCHLAND', lon: 10.3, lat: 50.9, klasse: 'gross' },
         { text: 'POLEN', lon: 19.4, lat: 52.2, klasse: 'gross' },

@@ -626,7 +626,8 @@
         (kap.intro || []).map((t) => h('p', { html: t })),
         h('p', { class: 'bedienhilfe' }, 'Tipp: Wenn du ein Land antippst, siehst du einen Steckbrief. Zoomen geht mit zwei Fingern.'),
         h('div', { class: 'knopf-reihe' },
-          h('button', { class: 'knopf primaer', type: 'button', onclick: () => waehle(0) }, 'Los geht’s'))));
+          h('button', { class: 'knopf primaer', type: 'button', onclick: () => waehle(0) }, 'Los geht’s'),
+          kap.weiter ? h('a', { class: 'knopf', href: kap.weiter.href }, kap.weiter.text) : null)));
     }
 
     function waehle(i) {
