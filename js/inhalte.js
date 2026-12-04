@@ -69,7 +69,7 @@ window.INHALTE = {
     },
     AZE: {
       name: 'Aserbaidschan', ssr: 'Aserbaidschanische SSR', hauptstadt: 'Baku',
-      erklaert: '1991-08-30', erklaertText: '30. August 1991',
+      erklaert: '1991-10-18', erklaertText: '18. Oktober 1991',
       klein: true, minZoom: { gesamt: 3.5, europa: 1.8 },
     },
     KAZ: {
@@ -349,7 +349,7 @@ window.INHALTE = {
           titel: 'Der Baltische Weg', ort: 'Von Tallinn über Riga bis Vilnius',
           lon: 24.11, lat: 56.95, blickLon: 24.6, blickLat: 57.2, zoom: 4.6,
           punkte: [
-            'Rund zwei Millionen Menschen bilden eine Menschenkette, über 600 Kilometer lang, von Tallinn über Riga bis Vilnius.',
+            'Über zwei Millionen Menschen bilden eine mehr als 600 Kilometer lange Menschenkette von Tallinn über Riga bis Vilnius.',
             'Das Datum ist kein Zufall: Genau 50 Jahre vorher hatten Hitler und Stalin ihren Pakt geschlossen.',
             'In einem geheimen Zusatzprotokoll teilten sie Osteuropa auf. Danach wurden die baltischen Staaten Teil der Sowjetunion.',
             'Die Botschaft: Wir gehören nicht freiwillig zur UdSSR.',
@@ -448,7 +448,7 @@ window.INHALTE = {
           punkte: [
             'Gorbatschow tritt im Fernsehen als Präsident zurück.',
             'Russland übernimmt den Platz der Sowjetunion im UN-Sicherheitsrat.',
-            'Am 26. Dezember 1991 erklärt der Oberste Sowjet die Sowjetunion für aufgelöst. Aus einem Staat sind 15 geworden.',
+            'Am 26. Dezember 1991 endet die Sowjetunion. Aus einem Staat sind 15 geworden.',
           ],
           zitat: {
             text: '„Ich beende meine Tätigkeit im Amt des Präsidenten der UdSSR.“',
@@ -753,7 +753,7 @@ window.INHALTE = {
         {
           these: 'Tschernobyl',
           zitat: {
-            text: '„Die Kernschmelze von Tschernobyl […] war, noch mehr als die von mir begonnene Perestroika, vielleicht die Hauptursache für den Zusammenbruch der Sowjetunion.“',
+            text: '„Die Kernschmelze von Tschernobyl […] war, noch mehr als die von mir begonnene Perestroika, vielleicht die Hauptursache für den Zusammenbruch der Sowjetunion fünf Jahre später.“',
             wer: 'Michail Gorbatschow, 2006', hinweis: 'übersetzt', quelle: 'qv-gorbi-2006',
           },
           einordnung: 'Er hat ein Interesse daran, nicht seine eigenen Reformen verantwortlich zu machen.',
@@ -764,7 +764,7 @@ window.INHALTE = {
             text: '„Die Chronologie des Zusammenbruchs der Sowjetunion lässt sich bis zum 13. September 1985 zurückverfolgen.“',
             wer: 'Jegor Gaidar, Wirtschaftsexperte, 2007', hinweis: 'übersetzt', quelle: 'd-gaidar',
           },
-          einordnung: 'Als Wirtschaftsexperte sieht er vor allem wirtschaftliche Gründe. 1992 war er selbst kurz russischer Regierungschef und verantwortlich für harte Wirtschaftsreformen.',
+          einordnung: 'Als Wirtschaftsexperte sieht er vor allem wirtschaftliche Gründe. Anfang der 1990er-Jahre war er selbst kurz amtierender Regierungschef Russlands.',
         },
         {
           these: 'Glasnost',
