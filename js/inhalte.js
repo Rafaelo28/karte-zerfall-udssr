@@ -41,8 +41,8 @@ window.INHALTE = {
     },
     EST: {
       name: 'Estland', ssr: 'Estnische SSR', hauptstadt: 'Tallinn',
-      erklaert: '1990-05-08', unabhaengig: '1991-09-06',
-      erklaertText: 'Mai 1990, endgültig am 20. August 1991',
+      erklaert: '1990-03-30', unabhaengig: '1991-09-06',
+      erklaertText: '30. März 1990, endgültig am 20. August 1991',
       klein: true, minZoom: { gesamt: 3.5, europa: 1.2 },
     },
     LVA: {
@@ -69,7 +69,7 @@ window.INHALTE = {
     },
     AZE: {
       name: 'Aserbaidschan', ssr: 'Aserbaidschanische SSR', hauptstadt: 'Baku',
-      erklaert: '1991-10-18', erklaertText: '18. Oktober 1991',
+      erklaert: '1991-08-30', erklaertText: '30. August 1991',
       klein: true, minZoom: { gesamt: 3.5, europa: 1.8 },
     },
     KAZ: {
@@ -79,7 +79,7 @@ window.INHALTE = {
     },
     UZB: {
       name: 'Usbekistan', ssr: 'Usbekische SSR', hauptstadt: 'Taschkent',
-      erklaert: '1991-09-01', erklaertText: '1. September 1991',
+      erklaert: '1991-08-31', erklaertText: '31. August 1991',
       label: { gesamt: [65.2, 40.9] }, minZoom: { gesamt: 1.5 },
     },
     TKM: {
@@ -268,7 +268,7 @@ window.INHALTE = {
             'Die Vertuschung wird scharf kritisiert. Danach berichten die Medien offener.',
           ],
           zitat: {
-            text: '„Die Kernschmelze von Tschernobyl […] war […] vielleicht die Hauptursache für den Zusammenbruch der Sowjetunion fünf Jahre später.“',
+            text: '„Die Kernschmelze von Tschernobyl […] war, noch mehr als die von mir begonnene Perestroika, vielleicht die Hauptursache für den Zusammenbruch der Sowjetunion fünf Jahre später.“',
             wer: 'Michail Gorbatschow, 2006',
             hinweis: 'übersetzt',
             quelle: 'qv-gorbi-2006',
@@ -327,7 +327,7 @@ window.INHALTE = {
           lon: 37.62, lat: 55.75, zoom: 3.2,
           punkte: [
             'Am 26. März 1989 wird ein neues Parlament gewählt, der Kongress der Volksdeputierten.',
-            'Zum ersten Mal können die Menschen zwischen verschiedenen Kandidaten wählen.',
+            'In den meisten Wahlkreisen können die Menschen zum ersten Mal zwischen mehreren Kandidaten wählen. Ein Drittel der Sitze vergeben aber Organisationen wie die KPdSU.',
             '292 der 2250 Abgeordneten gehören nicht der KPdSU an.',
             '1990 verliert die KPdSU ihr Machtmonopol (das Recht, allein zu regieren). Im März 1990 wird Gorbatschow Präsident der Sowjetunion.',
           ],
@@ -349,12 +349,12 @@ window.INHALTE = {
           titel: 'Der Baltische Weg', ort: 'Von Tallinn über Riga bis Vilnius',
           lon: 24.11, lat: 56.95, blickLon: 24.6, blickLat: 57.2, zoom: 4.6,
           punkte: [
-            'Hunderttausende Menschen bilden eine Menschenkette, rund 600 Kilometer lang, von Tallinn über Riga bis Vilnius.',
+            'Rund zwei Millionen Menschen bilden eine Menschenkette, über 600 Kilometer lang, von Tallinn über Riga bis Vilnius.',
             'Das Datum ist kein Zufall: Genau 50 Jahre vorher hatten Hitler und Stalin ihren Pakt geschlossen.',
             'In einem geheimen Zusatzprotokoll teilten sie Osteuropa auf. Danach wurden die baltischen Staaten Teil der Sowjetunion.',
             'Die Botschaft: Wir gehören nicht freiwillig zur UdSSR.',
           ],
-          quellen: ['d-baltischer-weg', 'd-litauen'],
+          quellen: ['d-baltischer-weg', 'w-baltischer-weg', 'd-litauen'],
         },
         {
           id: 'litauen', datum: '1990-03-11', datumText: '11. März 1990', kurz: 'Litauen',
@@ -362,10 +362,10 @@ window.INHALTE = {
           lon: 25.28, lat: 54.69, blickLat: 55.6, zoom: 4.2,
           punkte: [
             'Litauen erklärt als erste Sowjetrepublik seine Unabhängigkeit.',
-            'Lettland und Estland folgen im Mai 1990.',
+            'Estland folgt am 30. März, Lettland am 4. Mai 1990.',
             'Moskau antwortet mit einer Wirtschaftsblockade (wichtige Lieferungen werden gestoppt) und droht mit dem Militär.',
           ],
-          quellen: ['d-litauen'],
+          quellen: ['d-litauen', 'w-zerfall'],
         },
         {
           id: 'vilnius-1991', datum: '1991-01-13', datumText: '13. Januar 1991', kurz: 'Blutsonntag',
@@ -408,7 +408,7 @@ window.INHALTE = {
           lon: 30.52, lat: 50.45, zoom: 2.8,
           punkte: [
             'Die Ukraine hatte schon im August ihre Unabhängigkeit erklärt.',
-            'Jetzt stimmen mehr als 90 Prozent der Menschen dafür.',
+            'Jetzt stimmen mehr als 90 Prozent der Wähler dafür.',
             'Ohne die Ukraine hat eine neue Union kaum noch eine Chance.',
           ],
           quellen: ['d-gus', 'd-izpb'],
@@ -448,7 +448,7 @@ window.INHALTE = {
           punkte: [
             'Gorbatschow tritt im Fernsehen als Präsident zurück.',
             'Russland übernimmt den Platz der Sowjetunion im UN-Sicherheitsrat.',
-            'Offiziell endet die Sowjetunion am 31. Dezember 1991. Aus einem Staat sind 15 geworden.',
+            'Am 26. Dezember 1991 erklärt der Oberste Sowjet die Sowjetunion für aufgelöst. Aus einem Staat sind 15 geworden.',
           ],
           zitat: {
             text: '„Ich beende meine Tätigkeit im Amt des Präsidenten der UdSSR.“',
@@ -722,7 +722,7 @@ window.INHALTE = {
           },
           {
             titel: 'Unabhängigkeitsbewegungen',
-            text: ['Ab 1990 erklärten sich immer mehr Republiken für souverän (ihre eigenen Gesetze gehen vor), sogar Russland unter Boris Jelzin.'],
+            text: ['Ab 1988 erklärten sich immer mehr Republiken für souverän (ihre eigenen Gesetze gehen vor), zuerst Estland, 1990 sogar Russland unter Boris Jelzin.'],
             station: 'litauen',
             quellen: ['d-schroeder', 'd-izpb'],
           },
@@ -739,7 +739,7 @@ window.INHALTE = {
           },
           {
             titel: 'Das Nein der Ukraine',
-            text: ['Im Dezember 1991 stimmte die Ukraine für die Unabhängigkeit. Eine Woche später war die Sowjetunion aufgelöst.'],
+            text: ['Im Dezember 1991 stimmte die Ukraine für die Unabhängigkeit. Eine Woche später erklärten Russland, die Ukraine und Belarus die Sowjetunion für beendet.'],
             station: 'ukraine-referendum',
             quellen: ['d-gus'],
           },
@@ -753,7 +753,7 @@ window.INHALTE = {
         {
           these: 'Tschernobyl',
           zitat: {
-            text: '„Die Kernschmelze von Tschernobyl […] war […] vielleicht die Hauptursache für den Zusammenbruch der Sowjetunion.“',
+            text: '„Die Kernschmelze von Tschernobyl […] war, noch mehr als die von mir begonnene Perestroika, vielleicht die Hauptursache für den Zusammenbruch der Sowjetunion.“',
             wer: 'Michail Gorbatschow, 2006', hinweis: 'übersetzt', quelle: 'qv-gorbi-2006',
           },
           einordnung: 'Er hat ein Interesse daran, nicht seine eigenen Reformen verantwortlich zu machen.',
@@ -764,7 +764,7 @@ window.INHALTE = {
             text: '„Die Chronologie des Zusammenbruchs der Sowjetunion lässt sich bis zum 13. September 1985 zurückverfolgen.“',
             wer: 'Jegor Gaidar, Wirtschaftsexperte, 2007', hinweis: 'übersetzt', quelle: 'd-gaidar',
           },
-          einordnung: 'Als Wirtschaftsexperte sieht er vor allem wirtschaftliche Gründe.',
+          einordnung: 'Als Wirtschaftsexperte sieht er vor allem wirtschaftliche Gründe. 1992 war er selbst kurz russischer Regierungschef und verantwortlich für harte Wirtschaftsreformen.',
         },
         {
           these: 'Glasnost',
@@ -912,7 +912,7 @@ window.INHALTE = {
       },
       {
         frage: 'Wo stimmte Gorbatschow 1990 zu, dass Deutschland in der NATO bleiben darf?',
-        antworten: ['In Moskau und im Kaukasus', 'In Ost-Berlin', 'In Washington', 'In Bonn'],
+        antworten: ['In Moskau und im Kaukasus', 'In Ost-Berlin', 'In Warschau', 'In Bonn'],
         erklaerung: 'Beim Treffen mit Kohl und Genscher im Juli 1990.',
         station: '#deutschland/kaukasus',
       },
@@ -1254,9 +1254,10 @@ window.INHALTE = {
     {
       id: 'w-wahl1989', gruppe: 'darstellung',
       autor: 'Wikipedia',
-      titel: 'Wahl zum Kongress der Volksdeputierten der UdSSR 1989',
-      url: 'https://de.wikipedia.org/wiki/Wahl_zum_Kongress_der_Volksdeputierten_der_UdSSR_1989',
-      abruf: '02.12.2026',
+      titel: '1989 Soviet Union legislative election',
+      details: 'englische Wikipedia',
+      url: 'https://en.wikipedia.org/wiki/1989_Soviet_Union_legislative_election',
+      abruf: '04.12.2026',
     },
     {
       id: 'w-maerz1989', gruppe: 'darstellung',
@@ -1327,6 +1328,13 @@ window.INHALTE = {
       titel: 'Annexion der Krim 2014',
       url: 'https://de.wikipedia.org/wiki/Annexion_der_Krim_2014',
       abruf: '02.12.2026',
+    },
+    {
+      id: 'w-baltischer-weg', gruppe: 'darstellung',
+      autor: 'Wikipedia',
+      titel: 'Baltischer Weg',
+      url: 'https://de.wikipedia.org/wiki/Baltischer_Weg',
+      abruf: '04.12.2026',
     },
 
     // ---------------------------------------------------------------- Karte
