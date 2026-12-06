@@ -9,7 +9,7 @@
   const SVGNS = 'http://www.w3.org/2000/svg';
   const main = document.getElementById('inhalt');
   const BEWEGUNG = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const ENDE_UDSSR = '1991-12-25';
+  const ENDE_UDSSR = '1991-12-26';
   const ENDE_DDR = '1990-10-03';
   const NEUE_GRENZEN = '1993-01-01';
 
@@ -51,6 +51,10 @@
     haenge(el, kinder);
     return el;
   }
+  const punkteText = (n) => (n === 1 ? '1 Punkt' : `${n} Punkte`);
+  const gross = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+  const landImSatz = (id) => I.republiken[id].mitArtikel || I.republiken[id].name;
+  const endetMitSatzzeichen = (t) => /[.!?…]["“”»«']*$/.test(String(t));
   function mischen(liste) {
     const a = liste.slice();
     for (let i = a.length - 1; i > 0; i--) {
@@ -161,17 +165,20 @@
       const kontext = sv('g', { class: 'kontext' });
       for (const c of d.kontext) {
         const de = c.id === '276';
-        kontext.append(sv('path', { class: de ? 'land de-gesamt' : 'land', d: c.d, 'data-id': de ? 'DE' : null }));
+        kontext.append(sv('path', {
+          class: de ? 'land de-gesamt' : 'land', d: c.d, 'data-id': de ? 'DE' : null,
+          tabindex: de ? 0 : null, role: de ? 'button' : null, 'aria-label': de ? 'Deutschland: Steckbrief' : null,
+        }));
       }
       this.svg.append(kontext);
       this.svg.append(sv('g', { class: 'de-ebene' },
-        sv('path', { class: 'ddr', d: d.deutschland.ddr, 'data-id': 'DDR', 'clip-path': `url(#${id}-de)` })));
+        sv('path', { class: 'ddr', d: d.deutschland.ddr, 'data-id': 'DDR', 'clip-path': `url(#${id}-de)`, tabindex: 0, role: 'button', 'aria-label': 'DDR: Steckbrief' })));
 
       const reps = sv('g', { class: 'republiken' });
       const treffer = sv('g', { class: 'treffer' });
       for (const [k, r] of Object.entries(d.republiken)) {
         const info = I.republiken[k];
-        const p = sv('path', { class: 'rep', d: r.d, 'data-id': k });
+        const p = sv('path', { class: 'rep', d: r.d, 'data-id': k, tabindex: 0, role: 'button', 'aria-label': info.name });
         reps.append(p);
         this.repEls.set(k, p);
         // Größere Trefferfläche für kleine Staaten (Baltikum, Kaukasus, Moldau)
@@ -213,6 +220,14 @@
       this.svg.addEventListener('click', (e) => {
         const t = e.target.closest('[data-id]');
         if (t && this.opts.onRepublik) this.opts.onRepublik(t.dataset.id, e);
+      });
+      this.svg.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        const t = e.target.closest('[data-id]');
+        if (t && this.opts.onRepublik) {
+          e.preventDefault();
+          this.opts.onRepublik(t.dataset.id, e);
+        }
       });
     }
 
@@ -591,7 +606,7 @@
         const r = I.republiken[id];
         if (!r) return;
         const status = statusAm(id, karte.datum);
-        [kicker, name, quellen] = [r.ssr, r.name, I.republikenQuellen];
+        [kicker, name, quellen] = [status === 'unabhaengig' ? 'ehemals ' + r.ssr : r.ssr, r.name, [...I.republikenQuellen, ...(r.quellen || [])]];
         felder = [['Hauptstadt', r.hauptstadt], ['Unabhängigkeit', r.erklaertText]];
         [farbe, statusText] = ['st-' + (status === 'unabhaengig' ? 'unabh' : status), STATUS_TEXT[status]];
         if (hervorhebung) {
@@ -687,6 +702,13 @@
         if (sub) {
           const i = stationen.findIndex((s) => s.id === sub);
           if (i >= 0 && i !== aktiv) waehle(i);
+          const voll = i < 0 && kap.stationen.find((s) => s.id === sub);
+          if (voll) {
+            intro();
+            panel.prepend(h('div', { class: 'hinweis-box' },
+              h('p', {}, '„', voll.titel, '“ gibt es nur in der ausführlichen Version.'),
+              h('button', { class: 'knopf', type: 'button', onclick: () => setzeModus('lang', `#${name}/${voll.id}`) }, 'Zur ausführlichen Version')));
+          }
         }
       },
     };
@@ -715,7 +737,7 @@
           h('h2', {}, G.titel),
           (modus === 'kurz' ? G.text.slice(0, 1) : G.text).map((t) => h('p', { html: t })),
           G.zitat ? zitatBlock(G.zitat) : null,
-          quellenZeile(G.quellen)),
+          quellenZeile(modus === 'kurz' && G.quellenKurz ? G.quellenKurz : G.quellen)),
         h('div', { class: 'lebenslauf' },
           h('h3', {}, 'Lebenslauf'),
           h('ol', {}, G.lebenslauf.map(([wann, was]) =>
@@ -790,9 +812,12 @@
     const S = I.sichtweisen;
     const wert = h('output', { class: 'baro-wert' }, S.barometer.stufen[2]);
     const regler = h('input', {
-      type: 'range', min: 0, max: 4, step: 1, value: 2, id: 'baro',
+      type: 'range', min: 0, max: 4, step: 1, value: 2, id: 'baro', 'aria-valuetext': S.barometer.stufen[2],
       'aria-describedby': 'baro-pole',
-      oninput: () => { wert.textContent = S.barometer.stufen[+regler.value]; },
+      oninput: () => {
+        wert.textContent = S.barometer.stufen[+regler.value];
+        regler.setAttribute('aria-valuetext', S.barometer.stufen[+regler.value]);
+      },
     });
     const el = h('div', { class: 'seite sichtweisen' },
       h('header', { class: 'seitenkopf' },
@@ -840,8 +865,8 @@
           h('li', { id: 'q-' + q.id, value: QNR.get(q.id) },
             q.autor ? h('span', { class: 'q-autor' }, q.autor + ': ') : null,
             h('cite', {}, q.titel),
-            q.details ? ['. ', q.details] : null,
-            q.url ? ['. ', h('a', { href: q.url, target: '_blank', rel: 'noopener' }, kurzUrl(q.url))] : null,
+            q.details ? [endetMitSatzzeichen(q.titel) ? ' ' : '. ', q.details] : null,
+            q.url ? [endetMitSatzzeichen(q.details || q.titel) ? ' ' : '. ', h('a', { href: q.url, target: '_blank', rel: 'noopener' }, kurzUrl(q.url))] : null,
             q.abruf ? ` (abgerufen am ${q.abruf})` : null,
             q.hinweis ? h('span', { class: 'q-hinweis' }, ' (' + q.hinweis + ')') : null))))),
     );
@@ -926,7 +951,7 @@
         versuche = 0;
         const id = reihenfolge[n];
         aufgabe.replaceChildren('Tippe auf: ', h('strong', {}, I.republiken[id].name));
-        stand.textContent = `${n + 1} / ${STAATEN} · ${punkte[0]} Punkte`;
+        stand.textContent = `${n + 1} / ${STAATEN} · ${punkteText(punkte[0])}`;
         weiterKnopf.disabled = false;
       }
       function tippe(id) {
@@ -939,14 +964,14 @@
           p.classList.add('richtig');
           zeigeLabel(id);
           rueck.className = 'quiz-rueckmeldung gut';
-          rueck.textContent = versuche === 0 ? `Richtig! Das ist ${I.republiken[id].name}.` : `Jetzt stimmt’s: ${I.republiken[id].name}.`;
+          rueck.textContent = versuche === 0 ? `Richtig! Das ist ${landImSatz(id)}.` : `Jetzt stimmt’s, das ist ${landImSatz(id)}.`;
           naechste();
         } else {
           versuche++;
           p.classList.add('falsch');
           setTimeout(() => p.classList.remove('falsch'), 700);
           rueck.className = 'quiz-rueckmeldung schlecht';
-          rueck.textContent = `Nicht ganz, das ist ${I.republiken[id].name}.` + (versuche >= 2 ? '' : ' Versuch es nochmal.');
+          rueck.textContent = `Nicht ganz, das ist ${landImSatz(id)}.` + (versuche >= 2 ? '' : ' Versuch es nochmal.');
           if (versuche >= 2) aufloesen(false);
         }
       }
@@ -955,7 +980,7 @@
         karte.repEls.get(ziel).classList.add('loesung');
         zeigeLabel(ziel);
         rueck.className = 'quiz-rueckmeldung';
-        rueck.textContent = `${uebersprungen ? 'Übersprungen. ' : ''}${I.republiken[ziel].name} ist orange markiert.`;
+        rueck.textContent = `${uebersprungen ? 'Übersprungen. ' : ''}${gross(landImSatz(ziel))} ist orange markiert.`;
         naechste();
       }
       function zeigeLabel(id) {
@@ -966,11 +991,11 @@
       function naechste() {
         weiterKnopf.disabled = true;
         n++;
-        stand.textContent = `${Math.min(n, STAATEN)} / ${STAATEN} · ${punkte[0]} Punkte`;
+        stand.textContent = `${Math.min(n, STAATEN)} / ${STAATEN} · ${punkteText(punkte[0])}`;
         setTimeout(() => {
           if (n < reihenfolge.length) neueAufgabe();
           else {
-            aufgabe.replaceChildren(h('strong', {}, 'Geschafft!'), ` ${punkte[0]} von ${STAATEN} beim ersten Versuch.`);
+            aufgabe.replaceChildren(h('strong', {}, punkte[0] > 0 ? 'Geschafft!' : 'Runde 1 ist vorbei.'), ` ${punkte[0]} von ${STAATEN} beim ersten Versuch.`);
             weiterKnopf.replaceWith(h('button', { class: 'knopf primaer', type: 'button', onclick: teil2 }, 'Weiter zu Runde 2'));
           }
         }, 1100);
@@ -1041,6 +1066,7 @@
     // ---------------------------------------------- Teil 3: Ursachen einordnen
     function teil3() {
       const KAT = { lang: 'langfristig', kurz: 'kurzfristig', ausloeser: 'Auslöser' };
+      const KAT_SATZ = { lang: 'eine langfristige Ursache', kurz: 'eine kurzfristige Ursache', ausloeser: 'der Auslöser' };
       let erledigt = 0;
       const weiter = h('button', { class: 'knopf primaer', type: 'button', disabled: true, onclick: teil4 }, 'Weiter zu Runde 4');
       const karten = mischen(EINORDNEN).map((it) => {
@@ -1061,7 +1087,7 @@
             else if (k === key) b.classList.add('nicht-ok');
           });
           box.classList.add(ok ? 'gut' : 'schlecht');
-          rueck.innerHTML = `<strong>${ok ? 'Richtig.' : 'Nein.'}</strong> ${it.erklaerung}`;
+          rueck.innerHTML = `<strong>${ok ? 'Richtig.' : `Nein, das ist ${KAT_SATZ[it.kategorie]}.`}</strong> ${it.erklaerung}`;
           erledigt++;
           if (erledigt === EINORDNEN.length) weiter.disabled = false;
         }
@@ -1105,7 +1131,9 @@
             else if (optionen[i] === o) b.classList.add('nicht-ok');
           });
           rueck.className = 'quiz-rueckmeldung ' + (o.richtig ? 'gut' : 'schlecht');
-          rueck.replaceChildren(h('p', {}, h('strong', {}, o.richtig ? 'Richtig! ' : 'Leider falsch. '), h('span', { html: f.erklaerung })),
+          rueck.replaceChildren(h('p', {},
+            o.richtig ? h('strong', {}, 'Richtig! ') : [h('strong', {}, 'Leider falsch. '), 'Richtig ist: ', h('strong', {}, f.antworten[0]), '. '],
+            h('span', { html: f.erklaerung })),
             f.station ? h('p', {}, h('a', { href: f.station }, 'Nachlesen')) : null);
           weiter.hidden = false;
           weiter.focus({ preventScroll: true });
@@ -1133,7 +1161,7 @@
             h('a', { class: 'knopf', href: '#start' }, 'Zur Startseite'))),
         h('section', { class: 'quiz-block aufgaben-block' },
           h('h2', {}, 'Aufgaben'),
-          h('ol', {}, Q.aufgaben.map((a) => h('li', { html: a })))));
+          h('ol', {}, (modus === 'kurz' && Q.aufgabenKurz ? Q.aufgabenKurz : Q.aufgaben).map((a) => h('li', { html: a })))));
     }
 
     startbild();
@@ -1165,6 +1193,9 @@
     return { el };
   }
 
+  const kopfzeile = document.querySelector('.kopf');
+  new ResizeObserver(() => document.documentElement.style.setProperty('--kopf-h', kopfzeile.offsetHeight + 'px')).observe(kopfzeile);
+
   const pill = h('a', { class: 'modus-pill', href: '#auswahl', title: 'Version wechseln', hidden: true });
   document.querySelector('.kopf .marke').after(pill);
   function zeigeModusPill() {
@@ -1172,14 +1203,14 @@
     pill.replaceChildren(h('span', {}, modus === 'kurz' ? 'Kurzversion' : 'Ausführlich'), h('span', { class: 'pill-aendern' }, 'ändern'));
   }
 
-  function setzeModus(m) {
+  function setzeModus(m, ziel = '#start') {
     modus = m;
     try { sessionStorage.setItem(MODUS_KEY, m); } catch (_) { /* egal */ }
     for (const k of Object.keys(ansichten)) delete ansichten[k];
     aktuell = null;
     zeigeModusPill();
-    if (location.hash === '#start') route();
-    else location.hash = '#start';
+    if (location.hash === ziel) route();
+    else location.hash = ziel;
   }
 
   // ======================================================================

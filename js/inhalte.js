@@ -22,10 +22,11 @@ window.INHALTE = {
     RUS: {
       name: 'Russland', ssr: 'Russische SFSR', hauptstadt: 'Moskau',
       erklaertText: 'erklärte sich 1990 für souverän; übernahm 1991 den Platz der UdSSR, z. B. im UN-Sicherheitsrat',
+      quellen: ['d-izpb'],
       label: { gesamt: [96, 63], europa: [41, 57.2] },
     },
     UKR: {
-      name: 'Ukraine', ssr: 'Ukrainische SSR', hauptstadt: 'Kiew (heute Kyjiw)',
+      name: 'Ukraine', mitArtikel: 'die Ukraine', ssr: 'Ukrainische SSR', hauptstadt: 'Kiew (heute Kyjiw)',
       erklaert: '1991-08-24', erklaertText: '24. August 1991',
       label: { europa: [31.5, 49.2] },
     },
@@ -41,21 +42,21 @@ window.INHALTE = {
     },
     EST: {
       name: 'Estland', ssr: 'Estnische SSR', hauptstadt: 'Tallinn',
-      erklaert: '1990-03-30', unabhaengig: '1991-09-06',
-      erklaertText: '30. März 1990, endgültig am 20. August 1991',
+      erklaert: '1991-08-20', unabhaengig: '1991-09-06',
+      erklaertText: '20. August 1991 (Übergangszeit dorthin ab 30. März 1990)', quellen: ['w-est1990', 'd-litauen'],
       klein: true, minZoom: { gesamt: 3.5, europa: 1.2 },
     },
     LVA: {
       name: 'Lettland', ssr: 'Lettische SSR', hauptstadt: 'Riga',
       erklaert: '1990-05-04', unabhaengig: '1991-09-06',
-      erklaertText: '4. Mai 1990, endgültig am 21. August 1991',
+      erklaertText: '4. Mai 1990, endgültig am 21. August 1991', quellen: ['d-litauen'],
       klein: true, minZoom: { gesamt: 3.5, europa: 1.2 },
     },
     LTU: {
       name: 'Litauen', ssr: 'Litauische SSR', hauptstadt: 'Vilnius',
       erklaert: '1990-03-11', unabhaengig: '1991-09-06',
-      erklaertText: '11. März 1990 (als erste Republik)',
-      klein: true, minZoom: { gesamt: 3.5, europa: 1.2 },
+      erklaertText: '11. März 1990 (als erste Republik)', quellen: ['d-litauen'],
+      klein: true, minZoom: { gesamt: 3.5, europa: 1.2 }, label: { gesamt: [23.3, 55.5] },
     },
     GEO: {
       name: 'Georgien', ssr: 'Georgische SSR', hauptstadt: 'Tiflis (Tbilissi)',
@@ -64,17 +65,17 @@ window.INHALTE = {
     },
     ARM: {
       name: 'Armenien', ssr: 'Armenische SSR', hauptstadt: 'Eriwan',
-      erklaert: '1991-09-23', erklaertText: 'September 1991',
+      erklaert: '1991-09-23', erklaertText: '23. September 1991 (nach einer Volksabstimmung)', quellen: ['w-arm1991'],
       klein: true, minZoom: { gesamt: 4, europa: 2 },
     },
     AZE: {
       name: 'Aserbaidschan', ssr: 'Aserbaidschanische SSR', hauptstadt: 'Baku',
-      erklaert: '1991-10-18', erklaertText: '18. Oktober 1991',
-      klein: true, minZoom: { gesamt: 3.5, europa: 1.8 },
+      erklaert: '1991-08-30', erklaertText: '30. August 1991 (Erklärung), 18. Oktober 1991 (Verfassungsakt)', quellen: ['w-aze1991'],
+      klein: true, minZoom: { gesamt: 3.5, europa: 1.8 }, label: { gesamt: [48.75, 40.05] },
     },
     KAZ: {
-      name: 'Kasachstan', ssr: 'Kasachische SSR', hauptstadt: 'Alma-Ata (heute Almaty)',
-      erklaert: '1991-12-16', erklaertText: '16. Dezember 1991 (als letzte Republik)',
+      name: 'Kasachstan', ssr: 'Kasachische SSR', hauptstadt: 'Alma-Ata (heute Almaty, Hauptstadt bis 1997)',
+      erklaert: '1991-12-16', erklaertText: '16. Dezember 1991 (als letzte Republik)', quellen: ['w-almaty'],
       label: { gesamt: [67, 48.3], europa: [53.5, 48.5] },
     },
     UZB: {
@@ -83,7 +84,7 @@ window.INHALTE = {
       label: { gesamt: [65.2, 40.9] }, minZoom: { gesamt: 1.5 },
     },
     TKM: {
-      name: 'Turkmenistan', ssr: 'Turkmenische SSR', hauptstadt: 'Aschchabad (heute Aşgabat)',
+      name: 'Turkmenistan', ssr: 'Turkmenische SSR', hauptstadt: 'Aschgabat',
       erklaert: '1991-10-27', erklaertText: '27. Oktober 1991',
       label: { gesamt: [58.6, 39.1] }, minZoom: { gesamt: 1.5 },
     },
@@ -100,7 +101,8 @@ window.INHALTE = {
   },
 
   // Quellen für die Steckbriefe der Republiken
-  republikenQuellen: ['w-zerfall', 'd-bpb-putsch', 'd-litauen', 'd-izpb'],
+  // (Länder mit „quellen“ bekommen zusätzlich ihre eigenen)
+  republikenQuellen: ['w-zerfall', 'd-bpb-putsch'],
 
   // ================================================================ DDR (Steckbrief)
   ddr: {
@@ -187,6 +189,7 @@ window.INHALTE = {
       'Er wollte den Sozialismus nicht abschaffen, sondern verbessern. In Deutschland wurde „Gorbi“ zum Symbol für die Einheit, in Russland verbinden ihn viele vor allem mit dem Zerfall.',
     ],
     quellen: ['d-lemo', 'w-gorbatschow', 'd-izpb', 'd-kas-borchard', 'd-riefer'],
+    quellenKurz: ['d-lemo', 'w-gorbatschow'],
     lebenslauf: [
       ['1931', 'geboren in Priwolnoje (Südrussland)'],
       ['1952', 'Eintritt in die KPdSU'],
@@ -223,7 +226,7 @@ window.INHALTE = {
         { text: 'Nordpolarmeer', lon: 85, lat: 79, klasse: 'meer-lbl' },
         { text: 'Pazifik', lon: 163, lat: 46, klasse: 'meer-lbl' },
         { text: 'Schwarzes Meer', lon: 34.5, lat: 43.2, klasse: 'meer-lbl', minZ: 2.2 },
-        { text: 'Kaspisches\nMeer', lon: 50.8, lat: 41.8, klasse: 'meer-lbl', minZ: 2.2 },
+        { text: 'Kaspisches\nMeer', lon: 51.2, lat: 39.9, klasse: 'meer-lbl', minZ: 2.2 },
         { text: 'Ostsee', lon: 19.5, lat: 57.8, klasse: 'meer-lbl', minZ: 2.5 },
       ],
       stationen: [
@@ -262,7 +265,7 @@ window.INHALTE = {
           titel: 'Die Katastrophe von Tschernobyl', ort: 'Tschernobyl (Ukraine)',
           lon: 30.1, lat: 51.39, zoom: 3.4,
           punkte: [
-            'Im Kernkraftwerk Tschernobyl explodiert ein Reaktor. Es ist der bis dahin schwerste Atomunfall.',
+            'Im Kernkraftwerk Tschernobyl explodiert ein Reaktor. Es ist bis heute der schwerste Unfall in einem Atomkraftwerk.',
             'Die Regierung hält Informationen zurück. Die nahe Stadt Prypjat wird erst nach anderthalb Tagen geräumt.',
             'Bis zu 350.000 Menschen müssen ihre Heimat verlassen.',
             'Die Vertuschung wird scharf kritisiert. Danach berichten die Medien offener.',
@@ -299,12 +302,12 @@ window.INHALTE = {
           quellen: ['d-izpb', 'd-karabach'],
         },
         {
-          id: 'versorgung', datum: '1988-10-01', datumText: '1987/88', zeitText: '1987/88', kurz: 'Leere Regale',
+          id: 'versorgung', datum: '1988-10-01', datumText: 'Herbst 1988', zeitText: '1988', kurz: 'Leere Regale',
           titel: 'Leere Regale', ort: 'Leningrad (heute Sankt Petersburg), Moskau und andere Städte',
           lon: 30.31, lat: 59.94, zoom: 2.8,
           punkte: [
             'Die Reformen bringen keinen Aufschwung, die Planwirtschaft funktioniert immer schlechter.',
-            'In Moskau und Leningrad sind im Sommer die Obst- und Gemüseregale leer.',
+            'Schon in den Sommern 1987 und 1988 sind in Moskau und Leningrad die Obst- und Gemüseregale leer.',
             'Herbst 1988: In 8 von 15 Republiken gibt es Grundnahrungsmittel nur noch auf Lebensmittelkarten (Bezugsscheine mit fester Menge pro Person).',
             'Schon eine Kampagne gegen Alkohol ab 1985 hatte dem Staat große Verluste gebracht.',
           ],
@@ -362,10 +365,10 @@ window.INHALTE = {
           lon: 25.28, lat: 54.69, blickLat: 55.6, zoom: 4.2,
           punkte: [
             'Litauen erklärt als erste Sowjetrepublik seine Unabhängigkeit.',
-            'Estland folgt am 30. März, Lettland am 4. Mai 1990.',
+            'Estland ruft am 30. März eine Übergangszeit zur Unabhängigkeit aus. Lettland erklärt am 4. Mai 1990 seine Unabhängigkeit, ebenfalls mit einer Übergangszeit.',
             'Moskau antwortet mit einer Wirtschaftsblockade (wichtige Lieferungen werden gestoppt) und droht mit dem Militär.',
           ],
-          quellen: ['d-litauen', 'w-zerfall'],
+          quellen: ['d-litauen', 'w-zerfall', 'w-est1990'],
         },
         {
           id: 'vilnius-1991', datum: '1991-01-13', datumText: '13. Januar 1991', kurz: 'Blutsonntag',
@@ -442,7 +445,7 @@ window.INHALTE = {
           quellen: ['d-gus', 'd-chronik-1991'],
         },
         {
-          id: 'ruecktritt', kurzversion: true, datum: '1991-12-25', datumText: '25. Dezember 1991', kurz: 'Ende der UdSSR',
+          id: 'ruecktritt', kurzversion: true, datum: '1991-12-25', kartenDatum: '1991-12-26', datumText: '25. und 26. Dezember 1991', kurz: 'Ende der UdSSR',
           titel: 'Das Ende der Sowjetunion', ort: 'Kreml, Moskau',
           lon: 37.62, lat: 55.75, blickLon: 70, blickLat: 58, zoom: 1,
           punkte: [
@@ -451,9 +454,8 @@ window.INHALTE = {
             'Am 26. Dezember 1991 endet die Sowjetunion. Aus einem Staat sind 15 geworden.',
           ],
           zitat: {
-            text: '„Ich beende meine Tätigkeit im Amt des Präsidenten der UdSSR.“',
-            wer: 'Michail Gorbatschow, 25. Dezember 1991',
-            hinweis: 'übersetzt',
+            text: '„Angesichts der mit der Bildung der »Gemeinschaft Unabhängiger Staaten« entstandenen Situation beende ich meine Präsidentschaft.“',
+            wer: 'Michail Gorbatschow im Fernsehen, 25. Dezember 1991',
             quelle: 'qv-ruecktritt',
           },
           quellen: ['d-chronik-1991', 'd-kas-altrichter', 'w-zerfall', 'qv-ruecktritt'],
@@ -468,7 +470,7 @@ window.INHALTE = {
       kicker: 'Kapitel 3',
       titel: 'Deutschland',
       intro: [
-        'Gorbatschows neue Politik war eine wichtige Voraussetzung für den friedlichen Mauerfall 1989 und die deutsche Einheit 1990. Auf der Karte ist die DDR lila und die BRD blau. Tippe sie an, dann siehst du einen Steckbrief.',
+        'Gorbatschows neue Politik war eine wichtige Voraussetzung für den friedlichen Mauerfall 1989 und die deutsche Einheit 1990. Auf der Karte ist die DDR lila und die BRD blau.',
       ],
       startDatum: '1989-01-01',
       ansicht: { lon: 24, lat: 50.5, z: 1 },
@@ -494,7 +496,7 @@ window.INHALTE = {
         { text: 'SCHWEDEN', lon: 15.2, lat: 61.5 },
         { text: 'Ostsee', lon: 18.6, lat: 55.7, klasse: 'meer-lbl' },
         { text: 'Schwarzes Meer', lon: 34, lat: 43.3, klasse: 'meer-lbl' },
-        { text: 'Bonn', lon: 7.1, lat: 50.73, klasse: 'stadt' },
+        { text: 'Bonn', lon: 7.1, lat: 50.73, klasse: 'stadt', bis: '1990-10-03' },
       ],
       stationen: [
         {
@@ -532,10 +534,10 @@ window.INHALTE = {
           punkte: [
             'Nach einer Pressekonferenz werden am Abend die Grenzübergänge in Berlin geöffnet. Tausende gehen noch in der Nacht nach West-Berlin.',
             'Die sowjetischen Soldaten in der DDR greifen nicht ein.',
-            'Anders war es 1953 in der DDR, 1956 in Ungarn und 1968 in der Tschechoslowakei: Dort schlugen sowjetische Truppen Aufstände nieder.',
+            'Anders war es 1953 in der DDR und 1956 in Ungarn: Dort schlugen sowjetische Truppen Aufstände nieder. 1968 beendeten Truppen des Warschauer Pakts den Prager Frühling, eine Reformbewegung in der Tschechoslowakei.',
             'Der deutschen Einheit stimmt Gorbatschow aber erst nach einigem Zögern zu.',
           ],
-          quellen: ['w-mauer', 'd-goertemaker', 'w-17juni', 'w-ungarn', 'w-breschnew', 'd-kas-borchard'],
+          quellen: ['w-mauer', 'd-goertemaker', 'w-17juni', 'w-ungarn', 'w-prag', 'd-kas-borchard'],
         },
         {
           id: 'kaukasus', datum: '1990-07-15', datumText: '15. und 16. Juli 1990', kurz: 'Kaukasus',
@@ -555,7 +557,7 @@ window.INHALTE = {
           lon: 37.62, lat: 55.75, blickLon: 25, blickLat: 53, zoom: 1.3,
           punkte: [
             'Die beiden deutschen Staaten und die vier Siegermächte unterschreiben in Moskau den Zwei-plus-Vier-Vertrag.',
-            'Deutschland wird voll souverän (unabhängig), die Rechte der Siegermächte enden.',
+            'Deutschland wird voll souverän (es bestimmt selbst über sich), die Rechte der Siegermächte enden.',
             'Am 3. Oktober 1990 tritt die DDR der Bundesrepublik bei. Deutschland ist wiedervereinigt.',
           ],
           quellen: ['qv-2plus4', 'd-2plus4'],
@@ -722,7 +724,7 @@ window.INHALTE = {
           },
           {
             titel: 'Unabhängigkeitsbewegungen',
-            text: ['Ab 1988 erklärten sich immer mehr Republiken für souverän (ihre eigenen Gesetze gehen vor), zuerst Estland, 1990 sogar Russland unter Boris Jelzin.'],
+            text: ['Ab 1988 erklärten sich immer mehr Republiken für souverän (sie wollten selbst über sich bestimmen, ihre Gesetze sollten vorgehen), zuerst Estland, 1990 sogar Russland unter Boris Jelzin.'],
             station: 'litauen',
             quellen: ['d-schroeder', 'd-izpb'],
           },
@@ -791,10 +793,10 @@ window.INHALTE = {
         wer: 'Michail Gorbatschow',
         wann: 'Rücktrittsrede, 1991',
         zitat: {
-          text: '„Diese Gesellschaft hat die Freiheit erlangt […]. Der Kalte Krieg ist beendet, das Wettrüsten gestoppt.“',
-          wer: 'Michail Gorbatschow', hinweis: 'übersetzt', quelle: 'qv-ruecktritt',
+          text: '„Die Gesellschaft erhielt Freiheit; sie wurde politisch und geistig von Fesseln befreit. […] Beendet wurde der »kalte Krieg«; aufgehalten wurde das Wettrüsten […].“',
+          wer: 'Michail Gorbatschow', quelle: 'qv-ruecktritt',
         },
-        text: ['Sein Ziel, die Union zu erhalten, hat er aber nicht erreicht.'],
+        text: ['Er sagt aber auch, er sei dafür gewesen, „dass die Einheit des Unionsstaates erhalten bleibt“. Das hat er nicht erreicht.'],
         quellen: ['qv-ruecktritt'],
       },
       {
@@ -851,7 +853,7 @@ window.INHALTE = {
         'Eher verursacht.',
         'Beides ein bisschen.',
         'Eher nicht verursacht.',
-        'Die Ursachen lagen tiefer.',
+        'Er hat den Zerfall nur nicht aufgehalten.',
       ],
       auftraege: [
         'Begründe deine Meinung mit zwei Beispielen aus der Chronik.',
@@ -875,6 +877,10 @@ window.INHALTE = {
     ],
     staatenKurz: 5,
     // Aufgaben am Ende des Quiz
+    aufgabenKurz: [
+      'Welche der drei Ursachen hältst du für die wichtigste? Begründe.',
+      'War der Zerfall schon 1985 nicht mehr aufzuhalten?',
+    ],
     aufgaben: [
       'Welche drei Ursachen hältst du für am wichtigsten? Begründe.',
       'War der Zerfall schon 1985 nicht mehr aufzuhalten?',
@@ -888,10 +894,10 @@ window.INHALTE = {
       { kurzversion: true, text: 'Gründung der GUS', wann: 'Dezember 1991', datum: '1991-12-08' },
     ],
     einordnen: [
-      { kurzversion: true, text: 'Die Planwirtschaft bot kaum Anreize für Neues.', kategorie: 'lang', erklaerung: 'Das gab es schon seit Jahrzehnten.' },
-      { text: 'Das Baltikum gehörte nicht freiwillig zur Sowjetunion.', kategorie: 'lang', erklaerung: 'Das belastete die Union seit 1940.' },
-      { text: 'Die Sowjetunion gab sehr viel Geld für das Militär aus.', kategorie: 'lang', erklaerung: 'Das ging über Jahrzehnte so.' },
-      { kurzversion: true, text: 'Der Ölpreis brach ein, dem Staat fehlten Milliarden.', kategorie: 'kurz', erklaerung: 'Das passierte ab 1985/86.' },
+      { kurzversion: true, text: 'Die Planwirtschaft bot kaum Anreize für Neues.', kategorie: 'lang', erklaerung: 'Die Planwirtschaft gab es schon seit Jahrzehnten.' },
+      { text: 'Das Baltikum gehörte nicht freiwillig zur Sowjetunion.', kategorie: 'lang', erklaerung: 'Die Angliederung von 1940 belastete die Union über Jahrzehnte.' },
+      { text: 'Die Sowjetunion gab sehr viel Geld für das Militär aus.', kategorie: 'lang', erklaerung: 'Die hohen Ausgaben gab es über Jahrzehnte.' },
+      { kurzversion: true, text: 'Der Ölpreis brach ein, dem Staat fehlten Milliarden.', kategorie: 'kurz', erklaerung: 'Der Ölpreis fiel ab 1985/86.' },
       { text: 'Durch Glasnost wurden Missstände öffentlich.', kategorie: 'kurz', erklaerung: 'Glasnost begann 1985/86.' },
       { kurzversion: true, text: 'Hardliner versuchten im August 1991, Gorbatschow zu stürzen.', kategorie: 'ausloeser', erklaerung: 'Der Putsch gab den letzten Anstoß.' },
     ],
@@ -901,39 +907,39 @@ window.INHALTE = {
         kurzversion: true,
         frage: 'Was bedeutet „Glasnost“?',
         antworten: ['Offenheit', 'Umbau', 'Beschleunigung', 'Abrüstung'],
-        erklaerung: '„Umbau“ ist Perestroika.',
+        erklaerung: 'Glasnost bedeutet Offenheit. „Umbau“ heißt auf Russisch Perestroika.',
         station: '#chronik/gorbatschow',
       },
       {
         frage: 'Welche Republik erklärte als erste ihre Unabhängigkeit?',
         antworten: ['Litauen', 'Ukraine', 'Georgien', 'Kasachstan'],
-        erklaerung: 'Litauen am 11. März 1990. Kasachstan war die letzte.',
+        erklaerung: 'Litauen erklärte am 11. März 1990 seine Unabhängigkeit. Kasachstan war die letzte Republik.',
         station: '#chronik/litauen',
       },
       {
         frage: 'Wo stimmte Gorbatschow 1990 zu, dass Deutschland in der NATO bleiben darf?',
         antworten: ['In Moskau und im Kaukasus', 'In Ost-Berlin', 'In Warschau', 'In Bonn'],
-        erklaerung: 'Beim Treffen mit Kohl und Genscher im Juli 1990.',
+        erklaerung: 'In Moskau und im Kaukasus, beim Treffen mit Kohl und Genscher im Juli 1990.',
         station: '#deutschland/kaukasus',
       },
       {
         frage: 'Bis wann sollten die sowjetischen Truppen Deutschland verlassen?',
         antworten: ['Bis Ende 1994', 'Bis Ende 1990', 'Bis 2000', 'Gar nicht'],
-        erklaerung: 'So steht es im Zwei-plus-Vier-Vertrag. Sie gingen schon im August 1994.',
+        erklaerung: 'Der Zwei-plus-Vier-Vertrag nennt das Ende des Jahres 1994. Die letzten Soldaten gingen schon im August 1994.',
         station: '#deutschland/abzug',
       },
       {
         kurzversion: true,
         frage: 'Wie viele der 15 Republiken waren Ende 1991 in der GUS?',
         antworten: ['11', '15', '3', '8'],
-        erklaerung: 'Alle außer den drei baltischen Staaten und Georgien.',
+        erklaerung: 'Elf Republiken, alle außer den drei baltischen Staaten und Georgien.',
         station: '#chronik/alma-ata',
       },
       {
         kurzversion: true,
         frage: 'Wer stellte sich 1991 auf einem Panzer gegen die Putschisten?',
         antworten: ['Boris Jelzin', 'Michail Gorbatschow', 'Wladimir Putin', 'Erich Honecker'],
-        erklaerung: 'Jelzin war damals Präsident Russlands.',
+        erklaerung: 'Boris Jelzin war damals Präsident Russlands.',
         station: '#chronik/putsch',
       },
       {
@@ -945,7 +951,7 @@ window.INHALTE = {
       {
         frage: 'Wofür bekam Gorbatschow 1990 den Friedensnobelpreis?',
         antworten: ['Für seine Rolle bei den Veränderungen zwischen Ost und West', 'Für die Auflösung der Sowjetunion', 'Für die Perestroika', 'Für die Gründung der GUS'],
-        erklaerung: '1990 gab es die Sowjetunion ja noch.',
+        erklaerung: 'Für seine Rolle bei den Veränderungen zwischen Ost und West. 1990 gab es die Sowjetunion ja noch.',
         station: '#sichtweisen',
       },
     ],
@@ -973,10 +979,10 @@ window.INHALTE = {
     {
       id: 'qv-ruecktritt', gruppe: 'quelle',
       autor: 'Michail Gorbatschow',
-      titel: 'Rücktrittsrede als Präsident der UdSSR, 25. Dezember 1991',
-      details: 'englische Fassung im Marxists Internet Archive',
-      url: 'https://www.marxists.org/archive/gorbachev/1991/december-25.htm',
-      abruf: '01.12.2026',
+      titel: 'Fernsehansprache an die Bürger der Sowjetunion, 25. Dezember 1991',
+      details: 'Deutsche Übersetzung in: Rosa-Luxemburg-Stiftung Sachsen (Hg.): Diskurs, Heft 39, Leipzig 2013, Anlage 8',
+      url: 'https://bayern.rosalux.de/fileadmin/ls_sachsen/dokumente/Publikationen/Diskurs/Diskurs_39_2013.pdf',
+      abruf: '06.12.2026',
     },
     {
       id: 'qv-gorbi-2006', gruppe: 'quelle',
@@ -990,7 +996,7 @@ window.INHALTE = {
       id: 'qv-nobel', gruppe: 'quelle',
       autor: 'Norwegisches Nobelkomitee',
       titel: 'The Nobel Peace Prize 1990 – Mikhail Gorbachev',
-      details: 'nobelprize.org',
+      details: 'Offizielle Website der Nobelpreise',
       url: 'https://www.nobelprize.org/prizes/peace/1990/summary/',
       abruf: '01.12.2026',
     },
@@ -1006,7 +1012,7 @@ window.INHALTE = {
       id: 'qv-steinmeier', gruppe: 'quelle',
       autor: 'Frank-Walter Steinmeier',
       titel: 'Äußerung zum Tod Michail Gorbatschows, 31. August 2022',
-      details: 'zitiert nach t-online: „Steinmeier über Gorbatschow: Deutschland bleibt ihm verbunden“',
+      details: 'Zitiert nach t-online: „Steinmeier über Gorbatschow: Deutschland bleibt ihm verbunden“',
       url: 'https://www.t-online.de/nachrichten/ausland/id_100046282/steinmeier-ueber-gorbatschow-deutschland-bleibt-ihm-verbunden-.html',
       abruf: '01.12.2026',
     },
@@ -1119,9 +1125,9 @@ window.INHALTE = {
       id: 'd-gaidar', gruppe: 'darstellung',
       autor: 'Jegor Gaidar',
       titel: 'The Soviet Collapse: Grain and Oil',
-      details: 'American Enterprise Institute, April 2007',
-      url: 'https://msuweb.montclair.edu/~lebelp/GaidarAEISovietCollapseApril2007.pdf',
-      abruf: '01.12.2026',
+      details: 'American Enterprise Institute, On the Issues, April 2007',
+      url: 'https://aei.org/wp-content/uploads/2011/10/20070419_Gaidar.pdf',
+      abruf: '06.12.2026',
     },
     {
       id: 'd-tiflis', gruppe: 'darstellung',
@@ -1255,7 +1261,7 @@ window.INHALTE = {
       id: 'w-wahl1989', gruppe: 'darstellung',
       autor: 'Wikipedia',
       titel: '1989 Soviet Union legislative election',
-      details: 'englische Wikipedia',
+      details: 'Englische Wikipedia',
       url: 'https://en.wikipedia.org/wiki/1989_Soviet_Union_legislative_election',
       abruf: '04.12.2026',
     },
@@ -1337,12 +1343,51 @@ window.INHALTE = {
       abruf: '04.12.2026',
     },
 
+    {
+      id: 'w-est1990', gruppe: 'darstellung',
+      autor: 'Wikipedia',
+      titel: '1990 Estonian Supreme Soviet election',
+      details: 'Englische Wikipedia',
+      url: 'https://en.wikipedia.org/wiki/1990_Estonian_Supreme_Soviet_election',
+      abruf: '06.12.2026',
+    },
+    {
+      id: 'w-aze1991', gruppe: 'darstellung',
+      autor: 'Wikipedia',
+      titel: 'Constitutional Act on State Independence of the Republic of Azerbaijan',
+      details: 'Englische Wikipedia',
+      url: 'https://en.wikipedia.org/wiki/Constitutional_Act_on_State_Independence_of_the_Republic_of_Azerbaijan',
+      abruf: '06.12.2026',
+    },
+    {
+      id: 'w-arm1991', gruppe: 'darstellung',
+      autor: 'Wikipedia',
+      titel: '1991 Armenian independence referendum',
+      details: 'Englische Wikipedia',
+      url: 'https://en.wikipedia.org/wiki/1991_Armenian_independence_referendum',
+      abruf: '06.12.2026',
+    },
+    {
+      id: 'w-almaty', gruppe: 'darstellung',
+      autor: 'Wikipedia',
+      titel: 'Almaty',
+      url: 'https://de.wikipedia.org/wiki/Almaty',
+      abruf: '06.12.2026',
+    },
+    {
+      id: 'w-prag', gruppe: 'darstellung',
+      autor: 'Wikipedia',
+      titel: 'Prager Frühling',
+      url: 'https://de.wikipedia.org/wiki/Prager_Fr%C3%BChling',
+      abruf: '06.12.2026',
+    },
+
     // ---------------------------------------------------------------- Karte
     {
       id: 'k-naturalearth', gruppe: 'karte',
       autor: 'Natural Earth',
       titel: 'Ländergrenzen (1:50 Mio.) und Bundesländer (1:10 Mio.)',
-      details: 'gemeinfrei',
+      details: 'Gemeinfrei',
       url: 'https://www.naturalearthdata.com/',
       abruf: '01.12.2026',
       hinweis: 'Die Krim ist der Ukraine zugeordnet.',
