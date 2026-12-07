@@ -7,87 +7,35 @@
   <link rel="icon" href="bilder/icon.svg" type="image/svg+xml">
   <link rel="icon" href="bilder/favicon-32.png" type="image/png" sizes="32x32">
   <style>
-    :root {
-      color-scheme: light;
-      --tinte: #221c16;
-      --tinte-2: #4b4238;
-      --grau: #6f655a;
-      --linie: #e6ddcd;
-      --rot: #9b2a1c;
-      --rot-dunkel: #7a1f14;
-      --box: #f6ebe2;
-      --box-linie: #e2c6b8;
-      --papier: #f4eee3;
-      --baltikum: #3b8a7f;
-      --osteuropa: #d9a441;
-      --russland: #e6d6bd;
-      --russland-rand: #b59c74;
-      --kaukasus: #c0533f;
-      --zentralasien: #6f8fb5;
-      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Caladea, Cambria, Georgia, serif;
-      --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    }
     * { box-sizing: border-box; }
     html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    body { margin: 0; background: #d9d2c6; color: var(--tinte); font: 11pt/1.4 var(--sans); }
-    .blatt {
-      width: 210mm; height: 297mm; margin: 10mm auto; padding: 12mm 14mm 11mm;
-      background: #fff; box-shadow: 0 4px 20px rgba(40, 28, 16, .18);
-      display: flex; flex-direction: column; gap: 5.5mm; overflow: hidden;
-    }
-    h1, h2 { font-family: var(--serif); margin: 0; line-height: 1.15; }
-    h2 { font-size: 15pt; color: var(--rot-dunkel); margin-bottom: 2.6mm; }
-    p { margin: 0; }
-    b { font-weight: 650; }
+    body { margin: 0; background: #ccc; color: #000; font: 11.5pt/1.3 Calibri, Carlito, Arial, sans-serif; }
+    .blatt { width: 210mm; height: 297mm; margin: 10mm auto; padding: 18mm 20mm 15mm; background: #fff; overflow: hidden; }
+    h1 { font-size: 21pt; margin: 0; }
+    h2 { font-size: 14pt; margin: 16pt 0 5pt; color: #1f3864; }
+    p { margin: 0 0 6pt; }
+    ul { margin: 0; padding-left: 18pt; }
+    li { margin-bottom: 2pt; }
 
-    /* Kopf */
-    .kopf { display: flex; gap: 6mm; align-items: center; border-bottom: .7mm solid var(--rot-dunkel); padding-bottom: 3mm; }
-    .kopf-text { flex: 1; }
-    h1 { font-size: 27pt; letter-spacing: -.01em; }
-    .unter { font-size: 13pt; color: var(--tinte-2); margin-top: 1.4mm; }
+    .kopf { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid #000; padding-bottom: 6pt; margin-bottom: 10pt; }
+    .kopf p { margin: 3pt 0 0; }
+    .qr { text-align: center; font-size: 8pt; }
+    .qr img { width: 22mm; height: 22mm; display: block; margin: 0 auto 2pt; }
 
-    /* Kasten mit Zahlen */
-    .kurz { background: var(--box); border: .35mm solid var(--box-linie); border-left: 1.8mm solid var(--rot-dunkel); border-radius: 2.5mm; padding: 4mm 5mm; }
-    .kurz p { font-size: 11.5pt; }
-    .zahlen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.4mm; margin-top: 3.4mm; }
-    .zahlen div { background: #fff; border-radius: 2mm; padding: 2mm 2.6mm; font-size: 9.5pt; line-height: 1.25; color: var(--tinte-2); }
-    .zahlen strong { display: block; font: 700 17pt/1.05 var(--serif); color: var(--rot-dunkel); margin-bottom: .6mm; }
+    table { border-collapse: collapse; width: 100%; }
+    td, th { border: 1px solid #000; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+    th { background: #d9d9d9; }
+    td:first-child { width: 24mm; white-space: nowrap; }
 
-    /* Spalten */
-    .spalten { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
-
-    /* Zeitleiste */
-    .zeit { list-style: none; padding: 0; margin: 0; }
-    .zeit li { display: grid; grid-template-columns: 17mm 1fr; gap: 2.6mm; padding: 1.7mm 0; border-top: .25mm solid var(--linie); }
-    .zeit li:first-child { border-top: 0; padding-top: 0; }
-    .zeit .d { font: 700 13pt/1.1 var(--serif); color: var(--rot-dunkel); }
-    .zeit .d small { display: block; font: 600 8pt/1.2 var(--sans); color: var(--grau); margin-top: .4mm; }
-
-    /* Ursachen */
-    .ursachen { display: grid; gap: 2mm; }
-    .ursache { background: var(--papier); border-radius: 2mm; padding: 1.9mm 3mm; }
-    .ursache.ausloeser { background: var(--box); }
-    .ursache b { display: block; color: var(--rot-dunkel); }
-    .ursache .art { float: right; font-size: 8pt; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--grau); margin-top: .5mm; }
-
-    /* Karte */
-    .staaten-block { display: grid; grid-template-columns: 1.35fr 1fr; gap: 6mm; align-items: center; }
-    .staaten-block img { width: 100%; height: auto; display: block; border-radius: 2mm; border: .3mm solid var(--linie); }
-    .staaten { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.6mm; font-size: 10pt; line-height: 1.3; }
-    .staaten .reg { display: flex; align-items: center; gap: 1.6mm; font-weight: 700; }
-    .staaten .reg i { width: 3.4mm; height: 2.8mm; border-radius: .6mm; flex: none; }
-    .staaten span:last-child { display: block; padding-left: 5mm; color: var(--tinte-2); }
-
-    /* QR-Code im Kopf */
-    .qr { display: flex; align-items: center; gap: 2.6mm; flex: none; }
-    .qr img { width: 23mm; height: 23mm; display: block; }
-    .qr span { font-size: 8pt; line-height: 1.3; color: var(--tinte-2); }
-    .qr strong { display: block; font-size: 9.5pt; color: var(--rot-dunkel); margin-bottom: .6mm; }
+    .staaten { display: flex; gap: 8mm; align-items: flex-start; }
+    .staaten img { width: 92mm; height: auto; display: block; }
+    .staaten ol { margin: 0; padding-left: 18pt; font-size: 10.5pt; }
+    .staaten li { margin-bottom: 0; }
 
     @page { size: A4; margin: 0; }
     @media print {
       body { background: #fff; }
-      .blatt { margin: 0; box-shadow: none; }
+      .blatt { margin: 0; }
     }
     @media screen and (max-width: 220mm) {
       body { zoom: .5; }
@@ -96,67 +44,63 @@
 </head>
 <body>
 
-<section class="blatt">
-  <header class="kopf">
-    <div class="kopf-text">
-      <h1>Der Zerfall der Sowjetunion</h1>
-      <p class="unter">1985 bis 1991: Wie aus einem Staat 15 wurden</p>
+<div class="blatt">
+  <div class="kopf">
+    <div>
+      <h1>Der Zerfall der Sowjetunion (1985–1991)</h1>
+      <p>Geschichte, Klasse 10</p>
     </div>
     <div class="qr">
       <img src="bilder/qr-code.svg" alt="QR-Code zur Website">
-      <span><strong>Karte, Chronik<br>und Quiz</strong>rafaelo28.github.io/<br>karte-zerfall-udssr</span>
+      Karte und Quiz
     </div>
-  </header>
-
-  <section class="kurz">
-    <p>1985 kam <b>Michail Gorbatschow</b> an die Macht und wollte die Sowjetunion reformieren. Keine sieben Jahre später gab es das Land nicht mehr.</p>
-    <div class="zahlen">
-      <div><strong>1922</strong>gegründet als UdSSR</div>
-      <div><strong>15</strong>Republiken</div>
-      <div><strong>1</strong>Partei: die KPdSU</div>
-      <div><strong>1991</strong>Ende der Sowjetunion</div>
-    </div>
-  </section>
-
-  <div class="spalten">
-    <section>
-      <h2>Sechs Daten</h2>
-      <ol class="zeit">
-        <li><span class="d">1985</span><span>Gorbatschow kommt an die Macht. Seine Reformen: <b>Glasnost</b> (Offenheit) und <b>Perestroika</b> (Umbau).</span></li>
-        <li><span class="d">1986</span><span>Atomunfall in <b>Tschernobyl</b>. Die Regierung hält Informationen zurück.</span></li>
-        <li><span class="d">1989</span><span>Die <b>Mauer fällt</b>. Moskau greift nicht ein.</span></li>
-        <li><span class="d">1990</span><span><b>Deutsche Einheit</b> am 3. Oktober</span></li>
-        <li><span class="d">1991<small>August</small></span><span>Der <b>Putsch</b> gegen Gorbatschow scheitert. Fast alle Republiken erklären sich unabhängig.</span></li>
-        <li><span class="d">1991<small>Dezember</small></span><span>Gorbatschow tritt zurück. Die <b>Sowjetunion endet</b>.</span></li>
-      </ol>
-    </section>
-
-    <section>
-      <h2>Warum zerfiel sie?</h2>
-      <div class="ursachen">
-        <div class="ursache"><span class="art">langfristig</span><b>Schwache Wirtschaft</b>Die Planwirtschaft kommt nicht voran.</div>
-        <div class="ursache"><span class="art">langfristig</span><b>Viele Völker</b>Die Republiken wollen selbst bestimmen, zuerst das Baltikum.</div>
-        <div class="ursache"><span class="art">ab 1985</span><b>Ölpreis und Versorgung</b>Der Ölpreis fällt, Lebensmittel werden knapp.</div>
-        <div class="ursache"><span class="art">ab 1985</span><b>Glasnost</b>Missstände werden öffentlich, die Partei verliert Vertrauen.</div>
-        <div class="ursache ausloeser"><span class="art">Auslöser</span><b>Augustputsch 1991</b>Danach hält die Union nicht mehr zusammen.</div>
-      </div>
-    </section>
   </div>
 
-  <section>
-    <h2>Aus einem Staat werden 15</h2>
-    <div class="staaten-block">
-      <img src="bilder/handout-karte.svg" alt="Karte der 15 Nachfolgestaaten der Sowjetunion mit Nummern">
-      <ul class="staaten">
-        <li><span class="reg"><i style="background: var(--baltikum)"></i>Baltikum</span><span>1 Estland, 2 Lettland, 3 Litauen</span></li>
-        <li><span class="reg"><i style="background: var(--osteuropa)"></i>Osteuropa</span><span>4 Belarus, 5 Ukraine, 6 Moldau</span></li>
-        <li><span class="reg"><i style="background: var(--russland); outline: .2mm solid var(--russland-rand)"></i>Russland</span><span>7 Russland</span></li>
-        <li><span class="reg"><i style="background: var(--kaukasus)"></i>Kaukasus</span><span>8 Georgien, 9 Armenien, 10&nbsp;Aserbaidschan</span></li>
-        <li><span class="reg"><i style="background: var(--zentralasien)"></i>Zentralasien</span><span>11 Kasachstan, 12 Usbekistan, 13&nbsp;Turkmenistan, 14 Kirgisistan, 15&nbsp;Tadschikistan</span></li>
-      </ul>
-    </div>
-  </section>
-</section>
+  <h2>Was war die Sowjetunion?</h2>
+  <p>Die Sowjetunion (UdSSR) wurde 1922 gegründet. Sie bestand aus 15 Republiken und wurde von einer einzigen Partei regiert, der KPdSU. 1985 kam Michail Gorbatschow an die Macht und wollte das Land reformieren. Keine sieben Jahre später gab es die Sowjetunion nicht mehr.</p>
+
+  <h2>Wichtige Daten</h2>
+  <table>
+    <tr><th>Wann?</th><th>Was?</th></tr>
+    <tr><td>1985</td><td>Gorbatschow kommt an die Macht. Reformen: Glasnost (Offenheit) und Perestroika (Umbau)</td></tr>
+    <tr><td>1986</td><td>Atomunfall in Tschernobyl</td></tr>
+    <tr><td>1989</td><td>Fall der Berliner Mauer</td></tr>
+    <tr><td>3.10.1990</td><td>Deutsche Einheit</td></tr>
+    <tr><td>August 1991</td><td>Putsch gegen Gorbatschow scheitert, fast alle Republiken erklären sich unabhängig</td></tr>
+    <tr><td>Dezember 1991</td><td>Gorbatschow tritt zurück, die Sowjetunion endet</td></tr>
+  </table>
+
+  <h2>Warum ist die Sowjetunion zerfallen?</h2>
+  <ul>
+    <li>Die Wirtschaft war schwach (Planwirtschaft).</li>
+    <li>Der Ölpreis fiel, Lebensmittel wurden knapp.</li>
+    <li>Durch Glasnost wurden Probleme öffentlich und die Partei verlor Vertrauen.</li>
+    <li>Viele Völker wollten unabhängig sein, zuerst im Baltikum.</li>
+    <li>Auslöser war der gescheiterte Augustputsch 1991.</li>
+  </ul>
+
+  <h2>Aus einem Staat werden 15</h2>
+  <div class="staaten">
+    <img src="bilder/handout-karte.svg" alt="Karte der 15 Nachfolgestaaten der Sowjetunion mit Nummern">
+    <ol>
+      <li>Estland</li>
+      <li>Lettland</li>
+      <li>Litauen</li>
+      <li>Belarus</li>
+      <li>Ukraine</li>
+      <li>Moldau</li>
+      <li>Russland</li>
+      <li>Georgien</li>
+      <li>Armenien</li>
+      <li>Aserbaidschan</li>
+      <li>Kasachstan</li>
+      <li>Usbekistan</li>
+      <li>Turkmenistan</li>
+      <li>Kirgisistan</li>
+      <li>Tadschikistan</li>
+    </ol>
+  </div>
+</div>
 
 </body>
 </html>
