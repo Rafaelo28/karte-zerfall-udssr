@@ -29,23 +29,22 @@
     }
     * { box-sizing: border-box; }
     html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    body { margin: 0; background: #d9d2c6; color: var(--tinte); font: 8.2pt/1.34 var(--sans); }
+    body { margin: 0; background: #d9d2c6; color: var(--tinte); font: 8.7pt/1.35 var(--sans); }
     .blatt {
       width: 210mm; height: 297mm; margin: 10mm auto; padding: 9mm 11mm 10mm;
       background: #fff; box-shadow: 0 4px 20px rgba(40, 28, 16, .18);
       display: flex; flex-direction: column; gap: 3.2mm; overflow: hidden; position: relative;
     }
     h1, h2, h3 { font-family: var(--serif); margin: 0; line-height: 1.15; }
-    h2 { font-size: 11pt; color: var(--rot-dunkel); display: flex; align-items: center; gap: 1.6mm; margin-bottom: 1.3mm; }
+    h2 { font-size: 11.6pt; color: var(--rot-dunkel); display: flex; align-items: center; gap: 1.6mm; margin-bottom: 1.3mm; }
     h2 .nr { font: 700 7pt/1 var(--sans); color: #fff; background: var(--rot-dunkel); border-radius: 50%; width: 4.2mm; height: 4.2mm; display: inline-flex; align-items: center; justify-content: center; flex: none; }
-    h3 { font: 700 7.4pt/1.2 var(--sans); text-transform: uppercase; letter-spacing: .04em; color: var(--tinte-2); margin: 1.6mm 0 .6mm; }
+    h3 { font: 700 8pt/1.2 var(--sans); text-transform: uppercase; letter-spacing: .04em; color: var(--tinte-2); margin: 1.6mm 0 .6mm; }
     h3:first-of-type { margin-top: 0; }
     p { margin: 0 0 1mm; }
     ul { margin: 0; padding: 0 0 0 3.4mm; }
     li { margin: 0 0 .5mm; }
     li::marker { color: var(--rot); }
     b { font-weight: 650; }
-    .q { color: var(--grau); font-size: 6pt; font-weight: 500; white-space: nowrap; vertical-align: .8pt; margin-left: .3mm; }
 
     /* Kopf */
     .kopf { display: flex; gap: 5mm; align-items: center; border-bottom: .6mm solid var(--rot-dunkel); padding-bottom: 2.4mm; }
@@ -61,11 +60,11 @@
 
     /* Kasten: das Wichtigste */
     .kurz { background: var(--box); border: .35mm solid var(--box-linie); border-left: 1.6mm solid var(--rot-dunkel); border-radius: 2.5mm; padding: 3mm 3.6mm 2.8mm 4mm; }
-    .kurz h2 { font-size: 12pt; margin-bottom: 1.6mm; }
-    .kurz ul { padding-left: 3.6mm; font-size: 8.6pt; line-height: 1.38; }
+    .kurz h2 { font-size: 12.4pt; margin-bottom: 1.6mm; }
+    .kurz ul { padding-left: 3.6mm; font-size: 9pt; line-height: 1.38; }
     .kurz li { margin-bottom: .5mm; }
     .kurz li:last-child { margin-bottom: 0; }
-    .vorab { font-size: 8.6pt; margin: 0 0 1.2mm; padding-bottom: 1.2mm; border-bottom: .3mm dashed var(--box-linie); }
+    .vorab { font-size: 9pt; margin: 0 0 1.2mm; padding-bottom: 1.2mm; border-bottom: .3mm dashed var(--box-linie); }
     .eck { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6mm; margin-top: 2.2mm; }
     .eck div { background: #fff; border-radius: 1.6mm; padding: 1.2mm 2mm 1mm; font-size: 6.9pt; line-height: 1.2; color: var(--tinte-2); }
     .eck strong { font: 700 10.5pt/1.05 var(--serif); color: var(--rot-dunkel); margin-right: 1mm; }
@@ -75,13 +74,13 @@
     .spalten > div { display: flex; flex-direction: column; gap: 3mm; min-width: 0; }
 
     /* Lebenslauf, Zeitleisten */
-    .leben { display: grid; grid-template-columns: 8mm 1fr; gap: .2mm 1.8mm; margin: 0 0 1.4mm; }
+    .leben { display: grid; grid-template-columns: 8.8mm 1fr; gap: .2mm 1.8mm; margin: 0 0 1.4mm; }
     .leben dt { font-weight: 700; color: var(--rot-dunkel); }
     .leben dd { margin: 0; }
     .zeit { list-style: none; padding: 0; margin: 0; }
-    .zeit li { display: grid; grid-template-columns: 19mm 1fr; gap: 1.6mm; margin: 0; padding: .55mm 0; border-top: .2mm solid var(--linie); }
+    .zeit li { display: grid; grid-template-columns: 20mm 1fr; gap: 1.6mm; margin: 0; padding: .55mm 0; border-top: .2mm solid var(--linie); }
     .zeit li:first-child { border-top: 0; padding-top: 0; }
-    .zeit .d { font-weight: 700; color: var(--rot-dunkel); font-size: 7.6pt; line-height: 1.42; white-space: nowrap; }
+    .zeit .d { font-weight: 700; color: var(--rot-dunkel); font-size: 8pt; line-height: 1.42; white-space: nowrap; }
 
     /* Ursachen */
     .ursachen { display: grid; gap: 1.3mm; }
@@ -95,21 +94,16 @@
     .karte { margin: 0; }
     .karte img { width: 90%; margin: 0 auto; height: auto; display: block; border-radius: 1.6mm; border: .3mm solid var(--linie); }
     .staaten { list-style: none; padding: 0; margin: 1.4mm 0 0; display: grid; gap: .5mm; }
-    .staaten li { display: grid; grid-template-columns: 22.5mm 1fr; gap: 1.4mm; margin: 0; }
+    .staaten li { display: grid; grid-template-columns: 23.5mm 1fr; gap: 1.4mm; margin: 0; }
     .staaten .reg { display: flex; align-items: center; gap: 1.2mm; font-weight: 700; }
     .staaten .reg i { width: 3mm; height: 2.4mm; border-radius: .6mm; flex: none; }
-    .klein { font-size: 7pt; color: var(--tinte-2); }
+    .klein { font-size: 7.4pt; color: var(--tinte-2); }
 
     /* Sichtweisen */
-    .sicht { display: grid; grid-template-columns: 17.5mm 1fr; gap: .6mm 1.6mm; margin: 0; }
+    .sicht { display: grid; grid-template-columns: 19.5mm 1fr; gap: .6mm 1.6mm; margin: 0; }
     .sicht dt { font-weight: 700; color: var(--rot-dunkel); }
     .sicht dd { margin: 0; }
 
-    /* Quellen */
-    .quellen { border-top: .3mm solid var(--linie); padding-top: 1.6mm; font-size: 5.8pt; line-height: 1.32; color: var(--tinte-2); }
-    .quellen p { margin: 0; }
-    .quellen strong { font-family: var(--serif); font-size: 7.6pt; color: var(--rot-dunkel); margin-right: 1mm; }
-    .quellen span.n { font-weight: 700; color: var(--grau); }
     .fuss { position: absolute; bottom: 4.5mm; left: 11mm; right: 11mm; display: flex; justify-content: space-between; font-size: 6pt; color: var(--grau); }
 
     @page { size: A4; margin: 0; }
@@ -140,20 +134,20 @@
   <!-- Kurzer Kasten mit dem Wichtigsten -->
   <section class="kurz">
     <h2>Das Wichtigste in Kürze</h2>
-    <p class="vorab"><b>Sowjetunion (UdSSR), 1922–1991:</b> 15 Republiken, eine Partei (KPdSU), Planwirtschaft (der Staat plant alles) <span class="q">[17, 19]</span></p>
+    <p class="vorab"><b>Sowjetunion (UdSSR), 1922–1991:</b> 15 Republiken, eine Partei (KPdSU), Planwirtschaft (der Staat plant alles)</p>
     <ul>
-      <li>Ab 1985 will <b>Michail Gorbatschow</b> die Sowjetunion mit <b>Glasnost</b> (Offenheit) und <b>Perestroika</b> (Umbau) reformieren. <span class="q">[11, 16]</span></li>
-      <li>Aber die <b>Wirtschaft</b> steckt in der Krise, Missstände werden öffentlich, viele <b>Republiken wollen unabhängig</b> sein. <span class="q">[16, 17]</span></li>
-      <li>Moskau greift im Ostblock nicht mehr ein: <b>1989 fällt die Mauer</b>, <b>1990 wird Deutschland vereint</b>. <span class="q">[8, 10]</span></li>
-      <li>Nach dem gescheiterten <b>Augustputsch 1991</b> erklären fast alle Republiken ihre Unabhängigkeit. <span class="q">[6]</span></li>
-      <li>Am <b>26. Dezember 1991</b> endet die Sowjetunion. Aus einem Staat werden <b>15</b>. <span class="q">[4]</span></li>
+      <li>Ab 1985 will <b>Michail Gorbatschow</b> die Sowjetunion mit <b>Glasnost</b> (Offenheit) und <b>Perestroika</b> (Umbau) reformieren.</li>
+      <li>Aber die <b>Wirtschaft</b> steckt in der Krise, Missstände werden öffentlich, viele <b>Republiken wollen unabhängig</b> sein.</li>
+      <li>Moskau greift im Ostblock nicht mehr ein: <b>1989 fällt die Mauer</b>, <b>1990 wird Deutschland vereint</b>.</li>
+      <li>Nach dem gescheiterten <b>Augustputsch 1991</b> erklären fast alle Republiken ihre Unabhängigkeit.</li>
+      <li>Am <b>26. Dezember 1991</b> endet die Sowjetunion. Aus einem Staat werden <b>15</b>.</li>
     </ul>
   </section>
 
   <div class="spalten">
     <div>
       <section>
-        <h2><span class="nr">1</span>Wer war Michail Gorbatschow? <span class="q">[11, 19]</span></h2>
+        <h2><span class="nr">1</span>Wer war Michail Gorbatschow?</h2>
         <dl class="leben">
           <dt>1931</dt><dd>geboren in Südrussland in einer Bauernfamilie</dd>
           <dt>1952</dt><dd>Eintritt in die KPdSU, Jurastudium in Moskau</dd>
@@ -163,24 +157,24 @@
           <dt>2022</dt><dd>gestorben mit 91 Jahren in Moskau</dd>
         </dl>
         <ul>
-          <li><b>Glasnost</b> (Offenheit): Medien berichten offener. <span class="q">[1, 16]</span></li>
-          <li><b>Perestroika</b> (Umbau): Wirtschaft und Staat modernisieren <span class="q">[16, 17]</span></li>
+          <li><b>Glasnost</b> (Offenheit): Medien berichten offener.</li>
+          <li><b>Perestroika</b> (Umbau): Wirtschaft und Staat modernisieren</li>
         </ul>
       </section>
 
       <section>
         <h2><span class="nr">2</span>Chronik 1985 bis 1991</h2>
         <ol class="zeit">
-          <li><span class="d">11.3.1985</span><span>Gorbatschow kommt an die Macht. <span class="q">[6, 11]</span></span></li>
-          <li><span class="d">1985/86</span><span>Der Ölpreis bricht ein, das Land macht Schulden. <span class="q">[9]</span></span></li>
-          <li><span class="d">26.4.1986</span><span>Tschernobyl: Infos werden zurückgehalten. <span class="q">[1]</span></span></li>
-          <li><span class="d">23.8.1989</span><span>„Baltischer Weg“ mit über 2 Mio. Menschen <span class="q">[7]</span></span></li>
-          <li><span class="d">11.3.1990</span><span>Litauen erklärt sich als Erste unabhängig. <span class="q">[3]</span></span></li>
-          <li><span class="d">13.1.1991</span><span>Blutsonntag in Vilnius: 14 Tote <span class="q">[3]</span></span></li>
-          <li><span class="d">19.–21.8.1991</span><span>Augustputsch scheitert, Jelzin führt den Widerstand. <span class="q">[6, 17]</span></span></li>
-          <li><span class="d">1.12.1991</span><span>Ukraine: über 90 % für Unabhängigkeit <span class="q">[5]</span></span></li>
-          <li><span class="d">8.12.1991</span><span>Russland, Ukraine, Belarus gründen die GUS. <span class="q">[5]</span></span></li>
-          <li><span class="d">25./26.12.1991</span><span>Rücktritt Gorbatschows, Ende der UdSSR <span class="q">[4]</span></span></li>
+          <li><span class="d">11.3.1985</span><span>Gorbatschow kommt an die Macht.</span></li>
+          <li><span class="d">1985/86</span><span>Der Ölpreis bricht ein, das Land macht Schulden.</span></li>
+          <li><span class="d">26.4.1986</span><span>Tschernobyl: Infos werden zurückgehalten.</span></li>
+          <li><span class="d">23.8.1989</span><span>„Baltischer Weg“ mit über 2 Mio. Menschen</span></li>
+          <li><span class="d">11.3.1990</span><span>Litauen erklärt sich als Erste unabhängig.</span></li>
+          <li><span class="d">13.1.1991</span><span>Blutsonntag in Vilnius: 14 Tote</span></li>
+          <li><span class="d">19.–21.8.1991</span><span>Augustputsch scheitert, Jelzin führt den Widerstand.</span></li>
+          <li><span class="d">1.12.1991</span><span>Ukraine: über 90 % für Unabhängigkeit</span></li>
+          <li><span class="d">8.12.1991</span><span>Russland, Ukraine, Belarus gründen die GUS.</span></li>
+          <li><span class="d">25./26.12.1991</span><span>Rücktritt Gorbatschows, Ende der UdSSR</span></li>
         </ol>
       </section>
 
@@ -190,25 +184,25 @@
           <div class="ursache">
             <h3>Langfristige Ursachen <small>über Jahrzehnte</small></h3>
             <ul>
-              <li><b>Planwirtschaft:</b> kaum Anreize für Neues <span class="q">[17]</span></li>
-              <li><b>Viele Völker, wenig Mitsprache</b>, z. B. im Baltikum <span class="q">[7, 16]</span></li>
-              <li><b>Hohe Militärausgaben:</b> Wettrüsten, Afghanistan <span class="q">[2, 17]</span></li>
+              <li><b>Planwirtschaft:</b> kaum Anreize für Neues</li>
+              <li><b>Viele Völker, wenig Mitsprache</b>, z. B. im Baltikum</li>
+              <li><b>Hohe Militärausgaben:</b> Wettrüsten, Afghanistan</li>
             </ul>
           </div>
           <div class="ursache">
             <h3>Kurzfristige Ursachen <small>ab 1985</small></h3>
             <ul>
-              <li><b>Ölpreis fällt:</b> ca. 20 Mrd. Dollar fehlen pro Jahr <span class="q">[9]</span></li>
-              <li><b>Glasnost:</b> Die Partei verliert Glaubwürdigkeit. <span class="q">[16]</span></li>
-              <li><b>Versorgungskrise:</b> Lebensmittel werden knapp. <span class="q">[16]</span></li>
-              <li><b>Unabhängigkeitsbewegungen</b> in den Republiken <span class="q">[16, 17]</span></li>
+              <li><b>Ölpreis fällt:</b> ca. 20 Mrd. Dollar fehlen pro Jahr</li>
+              <li><b>Glasnost:</b> Die Partei verliert Glaubwürdigkeit.</li>
+              <li><b>Versorgungskrise:</b> Lebensmittel werden knapp.</li>
+              <li><b>Unabhängigkeitsbewegungen</b> in den Republiken</li>
             </ul>
           </div>
           <div class="ursache ausloeser">
             <h3>Auslöser <small>der letzte Anstoß</small></h3>
             <ul>
-              <li><b>Gescheiterter Augustputsch 1991</b> <span class="q">[6, 17]</span></li>
-              <li><b>Nein der Ukraine</b> zur Union im Dezember 1991 <span class="q">[5]</span></li>
+              <li><b>Gescheiterter Augustputsch 1991</b></li>
+              <li><b>Nein der Ukraine</b> zur Union im Dezember 1991</li>
             </ul>
           </div>
         </div>
@@ -219,17 +213,17 @@
       <section>
         <h2><span class="nr">4</span>Gorbatschow und Deutschland</h2>
         <ol class="zeit">
-          <li><span class="d">Juli 1989</span><span>Ende der Breschnew-Doktrin (Moskaus Recht, im Ostblock einzugreifen) <span class="q">[10, 19]</span></span></li>
-          <li><span class="d">9.11.1989</span><span>Mauerfall, Sowjetsoldaten greifen nicht ein <span class="q">[10, 19]</span></span></li>
-          <li><span class="d">Juli 1990</span><span>Vereintes Deutschland darf in der NATO bleiben <span class="q">[4]</span></span></li>
-          <li><span class="d">12.9.1990</span><span>Zwei-plus-Vier-Vertrag: Deutschland ist souverän (selbstbestimmt). <span class="q">[8]</span></span></li>
-          <li><span class="d">3.10.1990</span><span>Deutsche Einheit <span class="q">[8]</span></span></li>
-          <li><span class="d">31.8.1994</span><span>Die letzten russischen Soldaten gehen. <span class="q">[4]</span></span></li>
+          <li><span class="d">Juli 1989</span><span>Ende der Breschnew-Doktrin (Moskaus Recht, im Ostblock einzugreifen)</span></li>
+          <li><span class="d">9.11.1989</span><span>Mauerfall, Sowjetsoldaten greifen nicht ein</span></li>
+          <li><span class="d">Juli 1990</span><span>Vereintes Deutschland darf in der NATO bleiben</span></li>
+          <li><span class="d">12.9.1990</span><span>Zwei-plus-Vier-Vertrag: Deutschland ist souverän (selbstbestimmt).</span></li>
+          <li><span class="d">3.10.1990</span><span>Deutsche Einheit</span></li>
+          <li><span class="d">31.8.1994</span><span>Die letzten russischen Soldaten gehen.</span></li>
         </ol>
       </section>
 
       <section>
-        <h2><span class="nr">5</span>Aus einem Staat werden 15 <span class="q">[4, 5, 19, 20]</span></h2>
+        <h2><span class="nr">5</span>Aus einem Staat werden 15</h2>
         <figure class="karte"><img src="bilder/handout-karte.svg" alt="Karte der 15 Nachfolgestaaten der Sowjetunion mit Nummern"></figure>
         <ul class="staaten">
           <li><span class="reg"><i style="background: var(--baltikum)"></i>Baltikum</span><span>1 Estland, 2 Lettland, 3 Litauen</span></li>
@@ -244,39 +238,15 @@
       <section>
         <h2><span class="nr">6</span>Sichtweisen und Folgen</h2>
         <dl class="sicht">
-          <dt>Westen</dt><dd>Friedensnobelpreis 1990, Ende des Kalten Krieges <span class="q">[10, 12]</span></dd>
-          <dt>Deutschland</dt><dd>Steinmeier 2022: Dank für seinen Beitrag zur Einheit <span class="q">[18]</span></dd>
-          <dt>Russland</dt><dd>Putin 2005: „größte geopolitische Katastrophe des 20. Jahrhunderts“ <span class="q">[15]</span></dd>
-          <dt>Bis heute</dt><dd>2004 Baltikum in EU und NATO, 2014 Annexion der Krim, 2022 Krieg gegen die Ukraine <span class="q">[13, 14, 19]</span></dd>
+          <dt>Westen</dt><dd>Friedensnobelpreis 1990, Ende des Kalten Krieges</dd>
+          <dt>Deutschland</dt><dd>Steinmeier 2022: Dank für seinen Beitrag zur Einheit</dd>
+          <dt>Russland</dt><dd>Putin 2005: „größte geopolitische Katastrophe des 20. Jahrhunderts“</dd>
+          <dt>Bis heute</dt><dd>2004 Baltikum in EU und NATO, 2014 Annexion der Krim, 2022 Krieg gegen die Ukraine</dd>
         </dl>
       </section>
     </div>
   </div>
 
-  <footer class="quellen">
-    <p><strong>Quellen</strong>
-      <span class="n">[1]</span> bpb: Reaktorkatastrophe von Tschernobyl, 2026 ·
-      <span class="n">[2]</span> bpb: Sowjetischer Abzug aus Afghanistan, 2014 ·
-      <span class="n">[3]</span> bpb: Litauens Unabhängigkeit, 2020 ·
-      <span class="n">[4]</span> bpb: Deutschland-Chronik bis 2000 (15./16.7.1990, 25.12.1991, 31.8.1994) ·
-      <span class="n">[5]</span> bpb: Die GUS: 30 Jahre nach Gründung, 2021 ·
-      <span class="n">[6]</span> bpb: Gorbatschow tritt als Generalsekretär zurück, 2021 ·
-      <span class="n">[7]</span> bpb: Menschenkette „Baltischer Weg“, 2019 ·
-      <span class="n">[8]</span> bpb: Zwei-plus-Vier-Vertrag ·
-      <span class="n">[9]</span> Gaidar, Jegor: The Soviet Collapse: Grain and Oil, AEI, 2007 ·
-      <span class="n">[10]</span> Görtemaker, Manfred: Die demokratische Revolution in Osteuropa, IzpB, bpb, 2004 ·
-      <span class="n">[11]</span> LeMO, Haus der Geschichte: Biografie Michail Gorbatschow, 2022 ·
-      <span class="n">[12]</span> Nobelkomitee: The Nobel Peace Prize 1990 ·
-      <span class="n">[13]</span> Nüssel, Belinda: Russlands Krieg gegen die Ukraine, bpb, 2023 ·
-      <span class="n">[14]</span> Õispuu, J.: Baltikum, Das Europalexikon, bpb, 2020 ·
-      <span class="n">[15]</span> Riefer, Felix: Die Erzählung vom Ende der Sowjetunion, APuZ, bpb, 2017 ·
-      <span class="n">[16]</span> Schattenberg, Susanne; Lehmann, Maike: Perestrojka und Glasnost, IzpB, bpb, 2014 ·
-      <span class="n">[17]</span> Schröder, Hans-Henning: Stagnation, Entspannung, Perestroika und Zerfall (1964–1991), bpb, 2018 ·
-      <span class="n">[18]</span> Steinmeier, Frank-Walter, 31.8.2022, zitiert nach t-online ·
-      <span class="n">[19]</span> Wikipedia: Zerfall der Sowjetunion; Sowjetunion; Michail Gorbatschow; Breschnew-Doktrin; Berliner Mauer; Annexion der Krim 2014 ·
-      <span class="n">[20]</span> Karte: Natural Earth (gemeinfrei).
-      Alle Angaben mit Links im Quellenverzeichnis der Website, abgerufen am 06.12.2026.</p>
-  </footer>
 
   <div class="fuss"><span>Der Zerfall der Sowjetunion · Handout</span><span>Geschichte, Klasse 10</span></div>
 </section>
