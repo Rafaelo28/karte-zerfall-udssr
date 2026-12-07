@@ -7,6 +7,7 @@ Digitales Exponat für unser Geschichtsprojekt (Klasse 10).
 - Online: <https://rafaelo28.github.io/karte-zerfall-udssr/>
 - QR-Code zum Ausdrucken: <https://rafaelo28.github.io/karte-zerfall-udssr/qr.html>
 - Handout (eine Seite A4): [`handout.pdf`](handout.pdf), Quelltext in `handout.html`
+- Kurzes Handout (eine Seite A4, weniger Text): [`handout-kurz.pdf`](handout-kurz.pdf), Quelltext in `handout-kurz.html`
 
 ## Zwei Versionen
 
