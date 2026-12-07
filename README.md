@@ -6,6 +6,7 @@ Digitales Exponat für unser Geschichtsprojekt (Klasse 10).
 
 - Online: <https://rafaelo28.github.io/karte-zerfall-udssr/>
 - QR-Code zum Ausdrucken: <https://rafaelo28.github.io/karte-zerfall-udssr/qr.html>
+- Handout (A4, Vorder- und Rückseite): [`handout.pdf`](handout.pdf), Quelltext in `handout.html`
 
 ## Zwei Versionen
 
@@ -32,3 +33,5 @@ Alle Texte stehen in `js/inhalte.js`. Die Datei kann man auf GitHub direkt über
 ## Karte
 
 Die Kartendaten kommen von [Natural Earth](https://www.naturalearthdata.com/) (gemeinfrei) und werden mit `tools/build-map.mjs` erzeugt (`cd tools && npm install && npm run karte`). Die Krim ist der Ukraine zugeordnet.
+
+Die kleine Karte im Handout (`bilder/handout-karte.svg`) entsteht mit `cd tools && node handout-karte.mjs`.
