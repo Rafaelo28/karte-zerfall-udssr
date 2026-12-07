@@ -29,16 +29,16 @@
     }
     * { box-sizing: border-box; }
     html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    body { margin: 0; background: #d9d2c6; color: var(--tinte); font: 8.7pt/1.35 var(--sans); }
+    body { margin: 0; background: #d9d2c6; color: var(--tinte); font: 9.4pt/1.35 var(--sans); }
     .blatt {
-      width: 210mm; height: 297mm; margin: 10mm auto; padding: 9mm 11mm 10mm;
+      width: 210mm; height: 297mm; margin: 10mm auto; padding: 9mm 11mm 8mm;
       background: #fff; box-shadow: 0 4px 20px rgba(40, 28, 16, .18);
       display: flex; flex-direction: column; gap: 3.2mm; overflow: hidden; position: relative;
     }
     h1, h2, h3 { font-family: var(--serif); margin: 0; line-height: 1.15; }
-    h2 { font-size: 11.6pt; color: var(--rot-dunkel); display: flex; align-items: center; gap: 1.6mm; margin-bottom: 1.3mm; }
+    h2 { font-size: 12.2pt; color: var(--rot-dunkel); display: flex; align-items: center; gap: 1.6mm; margin-bottom: 1.3mm; }
     h2 .nr { font: 700 7pt/1 var(--sans); color: #fff; background: var(--rot-dunkel); border-radius: 50%; width: 4.2mm; height: 4.2mm; display: inline-flex; align-items: center; justify-content: center; flex: none; }
-    h3 { font: 700 8pt/1.2 var(--sans); text-transform: uppercase; letter-spacing: .04em; color: var(--tinte-2); margin: 1.6mm 0 .6mm; }
+    h3 { font: 700 8.6pt/1.2 var(--sans); text-transform: uppercase; letter-spacing: .04em; color: var(--tinte-2); margin: 1.6mm 0 .6mm; }
     h3:first-of-type { margin-top: 0; }
     p { margin: 0 0 1mm; }
     ul { margin: 0; padding: 0 0 0 3.4mm; }
@@ -49,22 +49,18 @@
     /* Kopf */
     .kopf { display: flex; gap: 5mm; align-items: center; border-bottom: .6mm solid var(--rot-dunkel); padding-bottom: 2.4mm; }
     .kopf-text { flex: 1; }
-    .kicker { display: flex; align-items: center; gap: 1.8mm; font: 700 7pt/1 var(--sans); letter-spacing: .05em; text-transform: uppercase; color: var(--rot); margin: 0 0 1.4mm; }
-    .kicker img { width: 4.4mm; height: 4.4mm; }
-    h1 { font-size: 21pt; letter-spacing: -.01em; }
-    .leitfrage { font-family: var(--serif); font-style: italic; font-size: 10.6pt; color: var(--tinte-2); margin: 1.2mm 0 0; }
-    .leitfrage b { font-style: normal; font-family: var(--sans); font-size: 6.8pt; text-transform: uppercase; letter-spacing: .05em; color: var(--rot); margin-right: 1.4mm; }
+    h1 { font-size: 25pt; letter-spacing: -.01em; }
     .qr { display: flex; align-items: center; gap: 2mm; font-size: 6.2pt; line-height: 1.3; color: var(--tinte-2); flex: none; }
     .qr img { width: 17mm; height: 17mm; display: block; }
     .qr strong { display: block; color: var(--tinte); font-size: 6.8pt; }
 
     /* Kasten: das Wichtigste */
     .kurz { background: var(--box); border: .35mm solid var(--box-linie); border-left: 1.6mm solid var(--rot-dunkel); border-radius: 2.5mm; padding: 3mm 3.6mm 2.8mm 4mm; }
-    .kurz h2 { font-size: 12.4pt; margin-bottom: 1.6mm; }
-    .kurz ul { padding-left: 3.6mm; font-size: 9pt; line-height: 1.38; }
+    .kurz h2 { font-size: 13pt; margin-bottom: 1.6mm; }
+    .kurz ul { padding-left: 3.6mm; font-size: 9.6pt; line-height: 1.38; }
     .kurz li { margin-bottom: .5mm; }
     .kurz li:last-child { margin-bottom: 0; }
-    .vorab { font-size: 9pt; margin: 0 0 1.2mm; padding-bottom: 1.2mm; border-bottom: .3mm dashed var(--box-linie); }
+    .vorab { font-size: 9.6pt; margin: 0 0 1.2mm; padding-bottom: 1.2mm; border-bottom: .3mm dashed var(--box-linie); }
     .eck { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6mm; margin-top: 2.2mm; }
     .eck div { background: #fff; border-radius: 1.6mm; padding: 1.2mm 2mm 1mm; font-size: 6.9pt; line-height: 1.2; color: var(--tinte-2); }
     .eck strong { font: 700 10.5pt/1.05 var(--serif); color: var(--rot-dunkel); margin-right: 1mm; }
@@ -74,13 +70,13 @@
     .spalten > div { display: flex; flex-direction: column; gap: 3mm; min-width: 0; }
 
     /* Lebenslauf, Zeitleisten */
-    .leben { display: grid; grid-template-columns: 8.8mm 1fr; gap: .2mm 1.8mm; margin: 0 0 1.4mm; }
+    .leben { display: grid; grid-template-columns: 9.6mm 1fr; gap: .2mm 1.8mm; margin: 0 0 1.4mm; }
     .leben dt { font-weight: 700; color: var(--rot-dunkel); }
     .leben dd { margin: 0; }
     .zeit { list-style: none; padding: 0; margin: 0; }
-    .zeit li { display: grid; grid-template-columns: 20mm 1fr; gap: 1.6mm; margin: 0; padding: .55mm 0; border-top: .2mm solid var(--linie); }
+    .zeit li { display: grid; grid-template-columns: 21mm 1fr; gap: 1.6mm; margin: 0; padding: .55mm 0; border-top: .2mm solid var(--linie); }
     .zeit li:first-child { border-top: 0; padding-top: 0; }
-    .zeit .d { font-weight: 700; color: var(--rot-dunkel); font-size: 8pt; line-height: 1.42; white-space: nowrap; }
+    .zeit .d { font-weight: 700; color: var(--rot-dunkel); font-size: 8.4pt; line-height: 1.42; white-space: nowrap; }
 
     /* Ursachen */
     .ursachen { display: grid; gap: 1.3mm; }
@@ -94,17 +90,16 @@
     .karte { margin: 0; }
     .karte img { width: 90%; margin: 0 auto; height: auto; display: block; border-radius: 1.6mm; border: .3mm solid var(--linie); }
     .staaten { list-style: none; padding: 0; margin: 1.4mm 0 0; display: grid; gap: .5mm; }
-    .staaten li { display: grid; grid-template-columns: 23.5mm 1fr; gap: 1.4mm; margin: 0; }
+    .staaten li { display: grid; grid-template-columns: 24.5mm 1fr; gap: 1.4mm; margin: 0; }
     .staaten .reg { display: flex; align-items: center; gap: 1.2mm; font-weight: 700; }
     .staaten .reg i { width: 3mm; height: 2.4mm; border-radius: .6mm; flex: none; }
-    .klein { font-size: 7.4pt; color: var(--tinte-2); }
+    .klein { font-size: 7.8pt; color: var(--tinte-2); }
 
     /* Sichtweisen */
-    .sicht { display: grid; grid-template-columns: 19.5mm 1fr; gap: .6mm 1.6mm; margin: 0; }
+    .sicht { display: grid; grid-template-columns: 21.5mm 1fr; gap: .6mm 1.6mm; margin: 0; }
     .sicht dt { font-weight: 700; color: var(--rot-dunkel); }
     .sicht dd { margin: 0; }
 
-    .fuss { position: absolute; bottom: 4.5mm; left: 11mm; right: 11mm; display: flex; justify-content: space-between; font-size: 6pt; color: var(--grau); }
 
     @page { size: A4; margin: 0; }
     @media print {
@@ -121,9 +116,7 @@
 <section class="blatt">
   <header class="kopf">
     <div class="kopf-text">
-      <p class="kicker"><img src="bilder/logo.svg" alt="">Geschichte · Klasse 10 · Handout</p>
       <h1>Der Zerfall der Sowjetunion</h1>
-      <p class="leitfrage"><b>Leitfrage</b>Wer war Michail Gorbatschow und warum zerfiel die Sowjetunion 1991?</p>
     </div>
     <div class="qr">
       <img src="bilder/qr-code.svg" alt="QR-Code zur Website">
@@ -136,8 +129,8 @@
     <h2>Das Wichtigste in Kürze</h2>
     <p class="vorab"><b>Sowjetunion (UdSSR), 1922–1991:</b> 15 Republiken, eine Partei (KPdSU), Planwirtschaft (der Staat plant alles)</p>
     <ul>
-      <li>Ab 1985 will <b>Michail Gorbatschow</b> die Sowjetunion mit <b>Glasnost</b> (Offenheit) und <b>Perestroika</b> (Umbau) reformieren.</li>
-      <li>Aber die <b>Wirtschaft</b> steckt in der Krise, Missstände werden öffentlich, viele <b>Republiken wollen unabhängig</b> sein.</li>
+      <li>Ab 1985 will <b>Michail Gorbatschow</b> das Land mit <b>Glasnost</b> (Offenheit) und <b>Perestroika</b> (Umbau) reformieren.</li>
+      <li>Doch die <b>Wirtschaft</b> kriselt, Missstände werden öffentlich, viele <b>Republiken wollen unabhängig</b> sein.</li>
       <li>Moskau greift im Ostblock nicht mehr ein: <b>1989 fällt die Mauer</b>, <b>1990 wird Deutschland vereint</b>.</li>
       <li>Nach dem gescheiterten <b>Augustputsch 1991</b> erklären fast alle Republiken ihre Unabhängigkeit.</li>
       <li>Am <b>26. Dezember 1991</b> endet die Sowjetunion. Aus einem Staat werden <b>15</b>.</li>
@@ -151,14 +144,14 @@
         <dl class="leben">
           <dt>1931</dt><dd>geboren in Südrussland in einer Bauernfamilie</dd>
           <dt>1952</dt><dd>Eintritt in die KPdSU, Jurastudium in Moskau</dd>
-          <dt>1985</dt><dd>mit 54 Jahren Generalsekretär, also mächtigster Politiker</dd>
+          <dt>1985</dt><dd>Generalsekretär, also Chef des Landes</dd>
           <dt>1990</dt><dd>Präsident der Sowjetunion, Friedensnobelpreis</dd>
           <dt>1991</dt><dd>Rücktritt am 25. Dezember</dd>
           <dt>2022</dt><dd>gestorben mit 91 Jahren in Moskau</dd>
         </dl>
         <ul>
           <li><b>Glasnost</b> (Offenheit): Medien berichten offener.</li>
-          <li><b>Perestroika</b> (Umbau): Wirtschaft und Staat modernisieren</li>
+          <li><b>Perestroika</b> (Umbau): Wirtschaft modernisieren</li>
         </ul>
       </section>
 
@@ -166,15 +159,15 @@
         <h2><span class="nr">2</span>Chronik 1985 bis 1991</h2>
         <ol class="zeit">
           <li><span class="d">11.3.1985</span><span>Gorbatschow kommt an die Macht.</span></li>
-          <li><span class="d">1985/86</span><span>Der Ölpreis bricht ein, das Land macht Schulden.</span></li>
-          <li><span class="d">26.4.1986</span><span>Tschernobyl: Infos werden zurückgehalten.</span></li>
-          <li><span class="d">23.8.1989</span><span>„Baltischer Weg“ mit über 2 Mio. Menschen</span></li>
-          <li><span class="d">11.3.1990</span><span>Litauen erklärt sich als Erste unabhängig.</span></li>
+          <li><span class="d">1985/86</span><span>Der Ölpreis bricht ein.</span></li>
+          <li><span class="d">26.4.1986</span><span>Tschernobyl: Infos zurückgehalten</span></li>
+          <li><span class="d">23.8.1989</span><span>Menschenkette „Baltischer Weg“</span></li>
+          <li><span class="d">11.3.1990</span><span>Litauen erklärt sich unabhängig.</span></li>
           <li><span class="d">13.1.1991</span><span>Blutsonntag in Vilnius: 14 Tote</span></li>
-          <li><span class="d">19.–21.8.1991</span><span>Augustputsch scheitert, Jelzin führt den Widerstand.</span></li>
+          <li><span class="d">19.–21.8.1991</span><span>Augustputsch scheitert</span></li>
           <li><span class="d">1.12.1991</span><span>Ukraine: über 90 % für Unabhängigkeit</span></li>
-          <li><span class="d">8.12.1991</span><span>Russland, Ukraine, Belarus gründen die GUS.</span></li>
-          <li><span class="d">25./26.12.1991</span><span>Rücktritt Gorbatschows, Ende der UdSSR</span></li>
+          <li><span class="d">8.12.1991</span><span>Gründung der GUS</span></li>
+          <li><span class="d">25./26.12.1991</span><span>Rücktritt, Ende der UdSSR</span></li>
         </ol>
       </section>
 
@@ -213,12 +206,12 @@
       <section>
         <h2><span class="nr">4</span>Gorbatschow und Deutschland</h2>
         <ol class="zeit">
-          <li><span class="d">Juli 1989</span><span>Ende der Breschnew-Doktrin (Moskaus Recht, im Ostblock einzugreifen)</span></li>
-          <li><span class="d">9.11.1989</span><span>Mauerfall, Sowjetsoldaten greifen nicht ein</span></li>
-          <li><span class="d">Juli 1990</span><span>Vereintes Deutschland darf in der NATO bleiben</span></li>
-          <li><span class="d">12.9.1990</span><span>Zwei-plus-Vier-Vertrag: Deutschland ist souverän (selbstbestimmt).</span></li>
+          <li><span class="d">Juli 1989</span><span>Ende der Breschnew-Doktrin (Moskaus Recht einzugreifen)</span></li>
+          <li><span class="d">9.11.1989</span><span>Mauerfall, Moskau greift nicht ein</span></li>
+          <li><span class="d">Juli 1990</span><span>Deutschland darf in der NATO bleiben.</span></li>
+          <li><span class="d">12.9.1990</span><span>Zwei-plus-Vier-Vertrag</span></li>
           <li><span class="d">3.10.1990</span><span>Deutsche Einheit</span></li>
-          <li><span class="d">31.8.1994</span><span>Die letzten russischen Soldaten gehen.</span></li>
+          <li><span class="d">31.8.1994</span><span>Letzte russische Soldaten gehen.</span></li>
         </ol>
       </section>
 
@@ -228,9 +221,9 @@
         <ul class="staaten">
           <li><span class="reg"><i style="background: var(--baltikum)"></i>Baltikum</span><span>1 Estland, 2 Lettland, 3 Litauen</span></li>
           <li><span class="reg"><i style="background: var(--osteuropa)"></i>Osteuropa</span><span>4 Belarus, 5 Ukraine, 6 Moldau</span></li>
-          <li><span class="reg"><i style="background: var(--russland); outline: .2mm solid var(--russland-rand)"></i>Russland</span><span>7 Russland (übernimmt den UN-Sitz der UdSSR)</span></li>
-          <li><span class="reg"><i style="background: var(--kaukasus)"></i>Kaukasus</span><span>8 Georgien, 9 Armenien, 10 Aserbaidschan</span></li>
-          <li><span class="reg"><i style="background: var(--zentralasien)"></i>Zentralasien</span><span>11 Kasachstan, 12 Usbekistan, 13 Turkmenistan, 14 Kirgisistan, 15 Tadschikistan</span></li>
+          <li><span class="reg"><i style="background: var(--russland); outline: .2mm solid var(--russland-rand)"></i>Russland</span><span>7 Russland (UN-Sitz der UdSSR)</span></li>
+          <li><span class="reg"><i style="background: var(--kaukasus)"></i>Kaukasus</span><span>8&nbsp;Georgien, 9&nbsp;Armenien, 10&nbsp;Aserbaidschan</span></li>
+          <li><span class="reg"><i style="background: var(--zentralasien)"></i>Zentralasien</span><span>11&nbsp;Kasachstan, 12&nbsp;Usbekistan, 13&nbsp;Turkmenistan, 14&nbsp;Kirgisistan, 15&nbsp;Tadschikistan</span></li>
         </ul>
         <p class="klein" style="margin-top: .8mm">GUS (Gemeinschaft Unabhängiger Staaten): alle außer Baltikum und Georgien</p>
       </section>
@@ -238,8 +231,8 @@
       <section>
         <h2><span class="nr">6</span>Sichtweisen und Folgen</h2>
         <dl class="sicht">
-          <dt>Westen</dt><dd>Friedensnobelpreis 1990, Ende des Kalten Krieges</dd>
-          <dt>Deutschland</dt><dd>Steinmeier 2022: Dank für seinen Beitrag zur Einheit</dd>
+          <dt>Westen</dt><dd>Friedensnobelpreis 1990</dd>
+          <dt>Deutschland</dt><dd>Dank für die Einheit</dd>
           <dt>Russland</dt><dd>Putin 2005: „größte geopolitische Katastrophe des 20. Jahrhunderts“</dd>
           <dt>Bis heute</dt><dd>2004 Baltikum in EU und NATO, 2014 Annexion der Krim, 2022 Krieg gegen die Ukraine</dd>
         </dl>
@@ -248,7 +241,6 @@
   </div>
 
 
-  <div class="fuss"><span>Der Zerfall der Sowjetunion · Handout</span><span>Geschichte, Klasse 10</span></div>
 </section>
 
 </body>
