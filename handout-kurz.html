@@ -7,30 +7,67 @@
   <link rel="icon" href="bilder/icon.svg" type="image/svg+xml">
   <link rel="icon" href="bilder/favicon-32.png" type="image/png" sizes="32x32">
   <style>
+    @font-face { font-family: "Montserrat"; font-weight: 500; src: url("schriften/montserrat-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Montserrat"; font-weight: 700; src: url("schriften/montserrat-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Montserrat"; font-weight: 800; src: url("schriften/montserrat-latin-800-normal.woff2") format("woff2"); }
+    :root {
+      --rot: #7a1f14;
+      --rot-hell: #9b2a1c;
+      --creme: #f4eee3;
+      --creme-dunkel: #e6d6bd;
+      --ocker: #d9a441;
+      --tinte: #221c16;
+      --tinte-2: #4b4238;
+    }
     * { box-sizing: border-box; }
     html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    body { margin: 0; background: #ccc; color: #000; font: 11.5pt/1.3 Calibri, Carlito, Arial, sans-serif; }
-    .blatt { width: 210mm; height: 297mm; margin: 10mm auto; padding: 18mm 20mm 15mm; background: #fff; overflow: hidden; }
-    h1 { font-size: 21pt; margin: 0; }
-    h2 { font-size: 14pt; margin: 16pt 0 5pt; color: #1f3864; }
-    p { margin: 0 0 6pt; }
-    ul { margin: 0; padding-left: 18pt; }
-    li { margin-bottom: 2pt; }
+    body { margin: 0; background: #ccc; color: var(--tinte); font: 500 10.5pt/1.4 Montserrat, Arial, sans-serif; }
+    .blatt { width: 210mm; height: 297mm; margin: 10mm auto; background: #fff; overflow: hidden; display: flex; flex-direction: column; }
+    p { margin: 0; }
+    b { font-weight: 700; }
 
-    .kopf { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid #000; padding-bottom: 6pt; margin-bottom: 10pt; }
-    .kopf p { margin: 3pt 0 0; }
-    .qr { text-align: center; font-size: 8pt; }
-    .qr img { width: 22mm; height: 22mm; display: block; margin: 0 auto 2pt; }
+    /* Kopfbalken */
+    .band { flex: none; position: relative; overflow: hidden; background: var(--rot); color: #fff; padding: 9.5mm 14mm 9mm 16mm; display: flex; align-items: center; gap: 8mm; }
+    .band::before, .band::after { content: ""; position: absolute; border-radius: 50%; }
+    .band::before { width: 70mm; height: 70mm; right: -18mm; top: -30mm; background: rgba(255, 255, 255, .07); }
+    .band::after { width: 26mm; height: 26mm; left: -13mm; bottom: -13mm; background: var(--ocker); }
+    .band-text { flex: 1; position: relative; z-index: 1; }
+    .pille { display: inline-block; background: var(--ocker); color: var(--rot); font: 800 8pt/1 Montserrat, sans-serif; letter-spacing: .12em; text-transform: uppercase; padding: 1.6mm 3mm; border-radius: 99px; }
+    h1 { font: 800 27pt/1.05 Montserrat, sans-serif; margin: 3.5mm 0 2mm; letter-spacing: -.01em; }
+    .jahre { font: 700 14pt/1 Montserrat, sans-serif; color: var(--creme-dunkel); }
+    .qr { position: relative; z-index: 1; background: #fff; color: var(--rot); border-radius: 4mm; padding: 2.6mm 2.6mm 2mm; text-align: center; font: 800 8pt/1.2 Montserrat, sans-serif; }
+    .qr img { width: 24mm; height: 24mm; display: block; margin-bottom: 1.4mm; }
 
-    table { border-collapse: collapse; width: 100%; }
-    td, th { border: 1px solid #000; padding: 3pt 5pt; vertical-align: top; text-align: left; }
-    th { background: #d9d9d9; }
-    td:first-child { width: 24mm; white-space: nowrap; }
+    /* Inhalt */
+    main { flex: 1; min-height: 0; padding: 7mm 14mm 0; display: flex; flex-direction: column; gap: 5mm; }
+    h2 { font: 800 13pt/1.2 Montserrat, sans-serif; color: var(--rot); margin: 0 0 3.6mm; }
+    h2::after { content: ""; display: block; width: 12mm; height: 1.2mm; border-radius: 1mm; background: var(--ocker); margin-top: 1.6mm; }
 
-    .staaten { display: flex; gap: 8mm; align-items: flex-start; }
-    .staaten img { width: 92mm; height: auto; display: block; }
-    .staaten ol { margin: 0; padding-left: 18pt; font-size: 10.5pt; }
-    .staaten li { margin-bottom: 0; }
+    .intro { background: var(--creme); border-radius: 5mm; padding: 5mm 6mm; display: grid; grid-template-columns: 1fr auto; gap: 6mm; align-items: center; }
+    .zahlen { display: grid; grid-template-columns: repeat(2, 24mm); gap: 2mm; }
+    .zahlen div { background: #fff; border-radius: 3mm; padding: 2mm 2.4mm; font-size: 7.5pt; line-height: 1.2; color: var(--tinte-2); text-align: center; }
+    .zahlen strong { display: block; font: 800 15pt/1.1 Montserrat, sans-serif; color: var(--rot-hell); }
+
+    .spalten { display: grid; grid-template-columns: 1fr 1fr; gap: 9mm; }
+
+    .zeit { list-style: none; margin: 0; padding: 0 0 0 4mm; border-left: .8mm solid var(--creme-dunkel); }
+    .zeit li { position: relative; padding: 0 0 3mm 4mm; display: grid; grid-template-columns: 19mm 1fr; gap: 2.4mm; align-items: start; }
+    .zeit li:last-child { padding-bottom: 0; }
+    .zeit li::before { content: ""; position: absolute; left: -6.2mm; top: 1mm; width: 3.2mm; height: 3.2mm; border-radius: 50%; background: var(--rot); border: .8mm solid #fff; }
+    .jahr { justify-self: start; background: var(--rot); color: #fff; font: 800 8.5pt/1 Montserrat, sans-serif; padding: 1.2mm 2.4mm; border-radius: 99px; margin-top: .3mm; white-space: nowrap; }
+
+    .gruende { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.4mm; counter-reset: g; }
+    .gruende li { counter-increment: g; display: grid; grid-template-columns: 7mm 1fr; gap: 2.6mm; align-items: center; background: var(--creme); border-radius: 3.5mm; padding: 2.4mm 3mm; }
+    .gruende li::before { content: counter(g); width: 7mm; height: 7mm; border-radius: 50%; background: var(--rot); color: #fff; font: 800 10pt/7mm Montserrat, sans-serif; text-align: center; }
+    .gruende li.ausloeser { background: var(--ocker); }
+    .gruende li.ausloeser::before { content: "!"; background: #fff; color: var(--rot); }
+
+    .staaten { display: grid; grid-template-columns: 1.25fr 1fr; gap: 6mm; align-items: center; background: var(--creme); border-radius: 5mm; padding: 4mm 5mm; }
+    .staaten img { width: 100%; height: auto; display: block; border-radius: 3mm; }
+    .staaten ol { margin: 0; padding-left: 6mm; columns: 2; column-gap: 4mm; font-size: 9pt; line-height: 1.55; }
+    .staaten li::marker { color: var(--rot); font-weight: 800; }
+
+    footer { background: var(--rot); color: var(--creme-dunkel); font: 700 8pt/1 Montserrat, sans-serif; letter-spacing: .06em; padding: 3.4mm 14mm; display: flex; justify-content: space-between; flex: none; }
 
     @page { size: A4; margin: 0; }
     @media print {
@@ -45,61 +82,83 @@
 <body>
 
 <div class="blatt">
-  <div class="kopf">
-    <div>
-      <h1>Der Zerfall der Sowjetunion (1985–1991)</h1>
-      <p>Geschichte, Klasse 10</p>
+  <header class="band">
+    <div class="band-text">
+      <span class="pille">Geschichte · Klasse 10</span>
+      <h1>Der Zerfall der Sowjetunion</h1>
+      <p class="jahre">1985 – 1991</p>
     </div>
     <div class="qr">
       <img src="bilder/qr-code.svg" alt="QR-Code zur Website">
-      Karte und Quiz
+      Scan mich!<br>Karte &amp; Quiz
     </div>
-  </div>
+  </header>
 
-  <h2>Was war die Sowjetunion?</h2>
-  <p>Die Sowjetunion (UdSSR) wurde 1922 gegründet. Sie bestand aus 15 Republiken und wurde von einer einzigen Partei regiert, der KPdSU. 1985 kam Michail Gorbatschow an die Macht und wollte das Land reformieren. Keine sieben Jahre später gab es die Sowjetunion nicht mehr.</p>
+  <main>
+    <section class="intro">
+      <p>Die Sowjetunion (UdSSR) wurde von einer einzigen Partei regiert, der KPdSU. 1985 kam <b>Michail Gorbatschow</b> an die Macht und wollte das Land reformieren. Keine sieben Jahre später gab es die Sowjetunion nicht mehr.</p>
+      <div class="zahlen">
+        <div><strong>1922</strong>gegründet</div>
+        <div><strong>15</strong>Republiken</div>
+        <div><strong>1</strong>Partei</div>
+        <div><strong>1991</strong>Ende</div>
+      </div>
+    </section>
 
-  <h2>Wichtige Daten</h2>
-  <table>
-    <tr><th>Wann?</th><th>Was?</th></tr>
-    <tr><td>1985</td><td>Gorbatschow kommt an die Macht. Reformen: Glasnost (Offenheit) und Perestroika (Umbau)</td></tr>
-    <tr><td>1986</td><td>Atomunfall in Tschernobyl</td></tr>
-    <tr><td>1989</td><td>Fall der Berliner Mauer</td></tr>
-    <tr><td>3.10.1990</td><td>Deutsche Einheit</td></tr>
-    <tr><td>August 1991</td><td>Putsch gegen Gorbatschow scheitert, fast alle Republiken erklären sich unabhängig</td></tr>
-    <tr><td>Dezember 1991</td><td>Gorbatschow tritt zurück, die Sowjetunion endet</td></tr>
-  </table>
+    <div class="spalten">
+      <section>
+        <h2>Wichtige Daten</h2>
+        <ol class="zeit">
+          <li><span class="jahr">1985</span><p>Gorbatschow kommt an die Macht. Reformen: <b>Glasnost</b> (Offenheit) und <b>Perestroika</b> (Umbau)</p></li>
+          <li><span class="jahr">1986</span><p>Atomunfall in Tschernobyl</p></li>
+          <li><span class="jahr">1989</span><p>Fall der Berliner Mauer</p></li>
+          <li><span class="jahr">3.10.1990</span><p>Deutsche Einheit</p></li>
+          <li><span class="jahr">Aug. 1991</span><p>Putsch gegen Gorbatschow scheitert, fast alle Republiken erklären sich unabhängig</p></li>
+          <li><span class="jahr">Dez. 1991</span><p>Gorbatschow tritt zurück, die Sowjetunion endet</p></li>
+        </ol>
+      </section>
 
-  <h2>Warum ist die Sowjetunion zerfallen?</h2>
-  <ul>
-    <li>Die Wirtschaft war schwach (Planwirtschaft).</li>
-    <li>Der Ölpreis fiel, Lebensmittel wurden knapp.</li>
-    <li>Durch Glasnost wurden Probleme öffentlich und die Partei verlor Vertrauen.</li>
-    <li>Viele Völker wollten unabhängig sein, zuerst im Baltikum.</li>
-    <li>Auslöser war der gescheiterte Augustputsch 1991.</li>
-  </ul>
+      <section>
+        <h2>Warum zerfiel sie?</h2>
+        <ol class="gruende">
+          <li><span>Die <b>Wirtschaft</b> war schwach (Planwirtschaft).</span></li>
+          <li><span>Der <b>Ölpreis</b> fiel, Lebensmittel wurden knapp.</span></li>
+          <li><span>Durch <b>Glasnost</b> wurden Probleme öffentlich, die Partei verlor Vertrauen.</span></li>
+          <li><span><b>Viele Völker</b> wollten unabhängig sein, zuerst im Baltikum.</span></li>
+          <li class="ausloeser"><span><b>Auslöser:</b> der gescheiterte Augustputsch 1991</span></li>
+        </ol>
+      </section>
+    </div>
 
-  <h2>Aus einem Staat werden 15</h2>
-  <div class="staaten">
-    <img src="bilder/handout-karte.svg" alt="Karte der 15 Nachfolgestaaten der Sowjetunion mit Nummern">
-    <ol>
-      <li>Estland</li>
-      <li>Lettland</li>
-      <li>Litauen</li>
-      <li>Belarus</li>
-      <li>Ukraine</li>
-      <li>Moldau</li>
-      <li>Russland</li>
-      <li>Georgien</li>
-      <li>Armenien</li>
-      <li>Aserbaidschan</li>
-      <li>Kasachstan</li>
-      <li>Usbekistan</li>
-      <li>Turkmenistan</li>
-      <li>Kirgisistan</li>
-      <li>Tadschikistan</li>
-    </ol>
-  </div>
+    <section>
+      <h2>Aus einem Staat werden 15</h2>
+      <div class="staaten">
+        <img src="bilder/handout-karte.svg" alt="Karte der 15 Nachfolgestaaten der Sowjetunion mit Nummern">
+        <ol>
+          <li>Estland</li>
+          <li>Lettland</li>
+          <li>Litauen</li>
+          <li>Belarus</li>
+          <li>Ukraine</li>
+          <li>Moldau</li>
+          <li>Russland</li>
+          <li>Georgien</li>
+          <li>Armenien</li>
+          <li>Aserbaidschan</li>
+          <li>Kasachstan</li>
+          <li>Usbekistan</li>
+          <li>Turkmenistan</li>
+          <li>Kirgisistan</li>
+          <li>Tadschikistan</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>AUSSTELLUNG ZUM KALTEN KRIEG</span>
+    <span>rafaelo28.github.io/karte-zerfall-udssr</span>
+  </footer>
 </div>
 
 </body>
