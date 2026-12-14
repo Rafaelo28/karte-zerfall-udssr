@@ -965,6 +965,7 @@ window.INHALTE = {
     { id: 'quelle', titel: 'Quellen', info: 'Manche Quellen zitieren wir nach einer Darstellung („zitiert nach …“).' },
     { id: 'darstellung', titel: 'Darstellungen' },
     { id: 'karte', titel: 'Karte und Icon' },
+    { id: 'hilfsmittel', titel: 'Hilfsmittel' },
   ],
   quellen: [
     // ---------------------------------------------------------------- Quellen
@@ -1407,6 +1408,16 @@ window.INHALTE = {
       details: 'ISC-Lizenz',
       url: 'https://lucide.dev/icons/map',
       abruf: '06.12.2026',
+    },
+
+    // ---------------------------------------------------------------- Hilfsmittel
+    {
+      id: 'h-claude', gruppe: 'hilfsmittel',
+      autor: 'Anthropic',
+      titel: 'Claude Opus (KI-Assistent)',
+      details: 'Genutzt im Dezember 2026 zur Visualisierung (Karte, Gestaltung der Website und des Handouts) und zum Verständnis der Inhalte',
+      url: 'https://claude.ai',
+      hinweis: 'Die Fakten sind mit den Quellen oben belegt.',
     },
   ],
 };
